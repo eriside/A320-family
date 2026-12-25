@@ -16,12 +16,12 @@
 						<property>/position/altitude-ft</property>
 						<table>
 							<property>/fdm/jsbsim/velocities/mach</property>
-							<entry><ind>0.09</ind><dep>0.1</dep></entry>
+							<entry><ind>0.10</ind><dep>0.1</dep></entry>
 							<entry><ind>0.15</ind><dep>1.0</dep></entry>
 						</table>
 					</product>
 					<entry><ind>    0</ind><dep>0.6183</dep></entry>
-					<entry><ind>45000</ind><dep>1.1781</dep></entry>
+					<entry><ind>45000</ind><dep>1.1172</dep></entry>
 				</table>
 			</expression>
 		</input>
@@ -34,26 +34,18 @@
 		<gain>1.0</gain>
 		<input>
 			<expression>
-				<difference>
-					<table>
-						<product>
-							<property>/position/altitude-ft</property>
-							<table>
-								<property>/fdm/jsbsim/velocities/mach</property>
-								<entry><ind>0.09</ind><dep>0.1</dep></entry>
-								<entry><ind>0.15</ind><dep>1.0</dep></entry>
-							</table>
-						</product>
-						<entry><ind>    0</ind><dep>0.9861</dep></entry>
-						<entry><ind>45000</ind><dep>0.7107</dep></entry>
-					</table>
-					<table>
+				<table>
+					<product>
 						<property>/fdm/jsbsim/velocities/mach</property>
-						<entry><ind>0.09</ind><dep>0.000</dep></entry>
-						<entry><ind>0.15</ind><dep>0.017</dep></entry>
-						<entry><ind>0.22</ind><dep>0.023</dep></entry>
-					</table>
-				</difference>
+						<table>
+							<property>/position/altitude-ft</property>
+							<entry><ind>    0</ind><dep>0.5</dep></entry>
+							<entry><ind>45000</ind><dep>1.0</dep></entry>
+						</table>
+					</product>
+					<entry><ind>0.01</ind><dep>0.9861</dep></entry>
+					<entry><ind>1.00</ind><dep>0.6801</dep></entry>
+				</table>
 			</expression>
 		</input>
 		<output>/systems/fadec/epr/c2-raw</output>
@@ -689,18 +681,21 @@
 	
 	<filter>
 		<name>Left Door</name>
-		<type>gain</type>
-		<gain>1.0</gain>
+		<type>noise-spike</type>
+		<max-rate-of-change>0.6</max-rate-of-change>
 		<update-interval-secs>0.05</update-interval-secs>
 		<input>
 			<expression>
-				<table>
-					<property>/gear/gear[1]/position-norm</property>
-					<entry><ind>0.00</ind><dep>0</dep></entry>
-					<entry><ind>0.19</ind><dep>1</dep></entry>
-					<entry><ind>0.81</ind><dep>1</dep></entry>
-					<entry><ind>1.00</ind><dep>0</dep></entry>
-				</table>
+				<max>
+					<property>/controls/hydraulic/switches/gear-gravity-ext</property>
+					<table>
+						<property>/gear/gear[1]/position-norm</property>
+						<entry><ind>0.00</ind><dep>0</dep></entry>
+						<entry><ind>0.19</ind><dep>1</dep></entry>
+						<entry><ind>0.81</ind><dep>1</dep></entry>
+						<entry><ind>1.00</ind><dep>0</dep></entry>
+					</table>
+				</max>
 			</expression>
 		</input>
 		<output>/systems/hydraulic/gear/door-left</output>
@@ -725,18 +720,21 @@
 	
 	<filter>
 		<name>Right Door</name>
-		<type>gain</type>
-		<gain>1.0</gain>
+		<type>noise-spike</type>
+		<max-rate-of-change>0.6</max-rate-of-change>
 		<update-interval-secs>0.05</update-interval-secs>
 		<input>
 			<expression>
-				<table>
-					<property>/gear/gear[2]/position-norm</property>
-					<entry><ind>0.00</ind><dep>0</dep></entry>
-					<entry><ind>0.19</ind><dep>1</dep></entry>
-					<entry><ind>0.81</ind><dep>1</dep></entry>
-					<entry><ind>1.00</ind><dep>0</dep></entry>
-				</table>
+				<max>
+					<property>/controls/hydraulic/switches/gear-gravity-ext</property>
+					<table>
+						<property>/gear/gear[2]/position-norm</property>
+						<entry><ind>0.00</ind><dep>0</dep></entry>
+						<entry><ind>0.19</ind><dep>1</dep></entry>
+						<entry><ind>0.81</ind><dep>1</dep></entry>
+						<entry><ind>1.00</ind><dep>0</dep></entry>
+					</table>
+				</max>
 			</expression>
 		</input>
 		<output>/systems/hydraulic/gear/door-right</output>
@@ -761,18 +759,21 @@
 	
 	<filter>
 		<name>Nose Door</name>
-		<type>gain</type>
-		<gain>1.0</gain>
+		<type>noise-spike</type>
+		<max-rate-of-change>0.6</max-rate-of-change>
 		<update-interval-secs>0.05</update-interval-secs>
 		<input>
 			<expression>
-				<table>
-					<property>/gear/gear[0]/position-norm</property>
-					<entry><ind>0.00</ind><dep>0</dep></entry>
-					<entry><ind>0.19</ind><dep>1</dep></entry>
-					<entry><ind>0.81</ind><dep>1</dep></entry>
-					<entry><ind>1.00</ind><dep>0</dep></entry>
-				</table>
+				<max>
+					<property>/controls/hydraulic/switches/gear-gravity-ext</property>
+					<table>
+						<property>/gear/gear[0]/position-norm</property>
+						<entry><ind>0.00</ind><dep>0</dep></entry>
+						<entry><ind>0.19</ind><dep>1</dep></entry>
+						<entry><ind>0.81</ind><dep>1</dep></entry>
+						<entry><ind>1.00</ind><dep>0</dep></entry>
+					</table>
+				</max>
 			</expression>
 		</input>
 		<output>/systems/hydraulic/gear/door-nose</output>

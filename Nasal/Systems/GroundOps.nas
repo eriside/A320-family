@@ -330,7 +330,7 @@ var onGroundStopped = func {
 
 var Ground = {
 	door: func(name, open) {
-		var d = libraries[name];
+		var d = core[name];
 		if (d == nil) return;
 		var pos = getprop("/sim/model/door-positions/" ~ name ~ "/position-norm") or 0;
 		if (open and pos < 0.5) d.open();

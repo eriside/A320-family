@@ -71,6 +71,7 @@ setprop("/systems/acconfig/options/nd-rate", 1);
 setprop("/systems/acconfig/options/dcdu-rate", 1);
 setprop("/systems/acconfig/options/autopush/show-route", 1);
 setprop("/systems/acconfig/options/autopush/show-wingtip", 1);
+setprop("/systems/acconfig/options/controls/draims/enabled", 0);
 var main_dlg = gui.Dialog.new("/sim/gui/dialogs/acconfig/main/dialog", "Aircraft/A320-family/AircraftConfig/main.xml");
 var welcome_dlg = gui.Dialog.new("/sim/gui/dialogs/acconfig/welcome/dialog", "Aircraft/A320-family/AircraftConfig/welcome.xml");
 var ps_load_dlg = gui.Dialog.new("/sim/gui/dialogs/acconfig/psload/dialog", "Aircraft/A320-family/AircraftConfig/psload.xml");
@@ -257,6 +258,7 @@ var readSettings = func {
 	setprop("/systems/atsu/atis-server", getprop("/systems/acconfig/options/atis-server"));
 	setprop("/systems/atsu/wxr-server", getprop("/systems/acconfig/options/wxr-server"));
 	setprop("/options/hide-canvas-outside", getprop("/systems/acconfig/options/hide-canvas-outside"));
+	setprop("/controls/draims/enabled", getprop("/systems/acconfig/options/controls/draims/enabled"));
 }
 
 var writeSettings = func {
@@ -275,6 +277,7 @@ var writeSettings = func {
 	setprop("/systems/acconfig/options/atis-server", getprop("/systems/atsu/atis-server"));
 	setprop("/systems/acconfig/options/wxr-server", getprop("/systems/atsu/wxr-server"));
 	setprop("/systems/acconfig/options/hide-canvas-outside", getprop("/options/hide-canvas-outside"));
+	setprop("/systems/acconfig/options/controls/draims/enabled", getprop("/controls/draims/enabled"));
 	io.write_properties(pts.Sim.fgHome.getValue() ~ "/Export/A320-family-config.xml", "/systems/acconfig/options");
 }
 
@@ -323,7 +326,7 @@ var colddark = func {
 		setprop("/controls/lighting/main-panel-knb", 0);
 		setprop("/controls/lighting/overhead-panel-knb", 0);
 		atc.transponderPanel.modeSwitch(1);
-		libraries.systemsInit();
+		core.systemsInit();
 		cockpit.variousReset();
 		failResetOld();
 		if (getprop("/engines/engine[1]/n2-actual") < 2) {
@@ -370,7 +373,7 @@ var beforestart = func {
 		setprop("/controls/flight/speedbrake", 0);
 		setprop("/controls/gear/lever", 1);
 		setprop("/controls/flight/elevator-trim", 0);
-		libraries.systemsInit();
+		core.systemsInit();
 		cockpit.variousReset();
 		setprop("/controls/oxygen/cockpit-oxygen-supply-pb", 1);
 		failResetOld();
@@ -467,7 +470,7 @@ var taxi = func {
 		setprop("/controls/flight/speedbrake", 0);
 		setprop("/controls/gear/lever", 1);
 		setprop("/controls/flight/elevator-trim", 0);
-		libraries.systemsInit();
+		core.systemsInit();
 		cockpit.variousReset();
 		setprop("/controls/oxygen/cockpit-oxygen-supply-pb", 1);
 		failResetOld();
@@ -543,7 +546,7 @@ var taxi_b = func {
 	setprop("/controls/switches/landing-lights-l", 0.5);
 	setprop("/controls/switches/landing-lights-r", 0.5);
 	if (pts.Instrumentation.Altimeter.std.getBoolValue()) {
-		libraries.toggleSTD();
+		core.toggleSTD();
 	}
 	setprop("/instrumentation/altimeter[0]/setting-inhg", getprop("/environment/metar[0]/pressure-inhg") or 29.92);
 	setprop("/instrumentation/altimeter[6]/setting-inhg", getprop("/environment/metar[0]/pressure-inhg") or 29.92);

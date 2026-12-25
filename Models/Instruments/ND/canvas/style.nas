@@ -74,7 +74,7 @@ canvas.NDStyles["Airbus"] = {
 			dest_rwy: "/autopilot/route-manager/destination/runway",
 			wp_count: "/autopilot/route-manager/route/num",
 			level_off_alt: "/autopilot/route-manager/vnav/level-off-alt",
-			vert_managed: "/it-autoflight/custom/vert-managed",
+			vert_managed: "/it-autoflight/internal/managed-mode-on",
 			lnav_arm: "/it-autoflight/output/lnav-arm",
 			athr: "/it-autoflight/output/athr",
 			app_mode: "/instrumentation/nd/app-mode",

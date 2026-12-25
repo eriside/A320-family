@@ -34,6 +34,8 @@ var windHdg = 0;
 var windSpeed = 0;
 var windsDidChange = 0;
 var tempOverspeed = nil;
+var lastConstraintSpeed = 1000000000000000000000000000;
+var adjustment = 0;
 
 setprop("/position/gear-agl-ft", 0);
 setprop("/it-autoflight/settings/accel-ft", 1500); #eventually set to 1500 above runway
@@ -640,6 +642,8 @@ var masterFMGC = maketimer(0.2, func {
 			systems.PNEU.pressMode.setValue("TO");
 		}
 	} elsif (FMGCInternal.phase == 2) {
+		fmgc.geoWptIndex = nil;
+		lastConstraintSpeed = 1000000000;
 		if ((Modes.PFD.FMA.pitchMode == "ALT CRZ" or Modes.PFD.FMA.pitchMode == "ALT CRZ*")) {
 			newphase = 3;
 			systems.PNEU.pressMode.setValue("CR");
@@ -668,6 +672,8 @@ var masterFMGC = maketimer(0.2, func {
 			Input.toga.setValue(1);
 		}
 	} elsif (FMGCInternal.phase == 6) {
+		fmgc.geoWptIndex = nil;
+		lastConstraintSpeed = 1000000000;
 		if (alt >= accel_agl_ft) { # todo when insert altn or new dest
 			newphase = 2;
 		}
@@ -1105,13 +1111,21 @@ var ManagedSPD = maketimer(0.25, func {
 			# Phase: 0 is Preflight 1 is Takeoff 2 is Climb 3 is Cruise 4 is Descent 5 is Decel/Approach 6 is Go Around 7 is Done
 			if (pts.Instrumentation.AirspeedIndicator.indicatedMach.getValue() > mng_alt_mach and (FMGCInternal.phase == 2 or FMGCInternal.phase == 3)) {
 				FMGCInternal.machSwitchover = 1;
-			} elsif (pts.Instrumentation.AirspeedIndicator.indicatedSpdKt.getValue() > mng_alt_spd and (FMGCInternal.phase == 4 or FMGCInternal.phase == 5)) {
+			#minus adjustment is to counter managed descent ECON range, does not affect open descent
+			} elsif ((pts.Instrumentation.AirspeedIndicator.indicatedSpdKt.getValue() - adjustment > mng_alt_spd) and (FMGCInternal.phase == 4 or FMGCInternal.phase == 5)) {
 				FMGCInternal.machSwitchover = 0;
 			}
 			
 			var waypoint = flightPlanController.flightplans[2].getWP(FPLN.currentWP.getValue());
 			var constraintSpeed = nil;
-		
+			var distanceToWpt = fmgc.flightPlanController.distToWpt.getValue();
+			var currentSpeed = fmgc.Velocities.indicatedAirspeedKt.getValue();
+			var nextApproachSpdConst = fmgc.flightPlanController.getNextDecelSpdConst(0)[0];
+			var minSpeed = FMGCInternal.minspeed;
+			if (nextApproachSpdConst > minSpeed and nextApproachSpdConst <= 346) {
+				minSpeed = nextApproachSpdConst;
+			}
+			Input.minSpeed.setValue(minSpeed);
 			if (waypoint != nil) {
 				constraintSpeed = flightPlanController.flightplans[2].getWP(FPLN.currentWP.getValue()).speed_cstr;
 			}
@@ -1128,40 +1142,38 @@ var ManagedSPD = maketimer(0.25, func {
 			} elsif ((mngPhase == 2 or mngPhase == 3) and altitude <= FMGCInternal.clbSpdLimAlt) {
 				# Speed is maximum of greendot / climb speed limit
 				FMGCInternal.mngKtsMach = 0;
-				
-				if (constraintSpeed != nil and constraintSpeed != 0) {
-					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? FMGCInternal.minspeed : math.clamp(math.min(FMGCInternal.clbSpdLim, constraintSpeed), FMGCInternal.clean, 999);
-				} else {
-					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? FMGCInternal.minspeed : math.clamp(FMGCInternal.clbSpdLim, FMGCInternal.clean, 999);
-				}
-			} elsif ((mngPhase == 2 or mngPhase == 3) and altitude > (FMGCInternal.clbSpdLimAlt + 20)) {
+				nextSpdConst = fmgc.flightPlanController.getNextClbSpdConst(1)[0];
+				FMGCInternal.mngSpdCmd = FMGCInternal.decel ? minSpeed : math.clamp(math.min(FMGCInternal.clbSpdLim, nextSpdConst), FMGCInternal.vls_min, 999);
+			} elsif ((mngPhase == 2 or mngPhase == 3) and altitude > (FMGCInternal.clbSpdLimAlt)) {
 				FMGCInternal.mngKtsMach = FMGCInternal.machSwitchover ? 1 : 0;
-				
-				if (constraintSpeed != nil and constraintSpeed != 0) {
-					FMGCInternal.mngSpdCmd = FMGCInternal.machSwitchover ? math.min(mng_alt_mach, ktsToMach(constraintSpeed)) : math.min(mng_alt_spd, constraintSpeed);
-				} else {
-					FMGCInternal.mngSpdCmd = FMGCInternal.machSwitchover ? mng_alt_mach : mng_alt_spd;
-				}
-			} elsif ((FMGCInternal.phase >= 4  and FMGCInternal.phase <= 6) and altitude > (FMGCInternal.desSpdLimAlt + 20)) {
+				nextSpdConst = fmgc.flightPlanController.getNextClbSpdConst(1)[0];
+				FMGCInternal.mngSpdCmd = FMGCInternal.machSwitchover ? math.min(mng_alt_mach, ktsToMach(nextSpdConst)) : math.min(mng_alt_spd, nextSpdConst);
+			} elsif ((FMGCInternal.phase >= 4  and FMGCInternal.phase <= 6) and altitude > (FMGCInternal.desSpdLimAlt + 1000)) {
 				if (FMGCInternal.decel) {
 					FMGCInternal.mngKtsMach = 0;
-					FMGCInternal.mngSpdCmd = FMGCInternal.minspeed;
+					FMGCInternal.mngSpdCmd = minSpeed;
 				} else {
 					FMGCInternal.mngKtsMach = FMGCInternal.machSwitchover ? 1 : 0;
-					if (constraintSpeed != nil and constraintSpeed != 0) {
+					
+					if (constraintSpeed != nil and constraintSpeed != 0 and (distanceToWpt - math.max((currentSpeed - constraintSpeed)/10,0) <= 2) and (distanceToWpt >= 2)) {
 						FMGCInternal.mngSpdCmd = FMGCInternal.machSwitchover ? math.min(mng_alt_mach, ktsToMach(constraintSpeed)) : math.min(mng_alt_spd, constraintSpeed);
+						lastConstraintSpeed = constraintSpeed;
 					} else {
-						FMGCInternal.mngSpdCmd = FMGCInternal.machSwitchover ? mng_alt_mach : mng_alt_spd;
+						FMGCInternal.mngSpdCmd = FMGCInternal.machSwitchover ? math.min(mng_alt_mach, ktsToMach(lastConstraintSpeed)) : math.min(mng_alt_spd, lastConstraintSpeed);
+					
 					}
 				}
-			} elsif ((FMGCInternal.phase >= 4 and FMGCInternal.phase <= 6) and altitude <= FMGCInternal.desSpdLimAlt) {
+			} elsif ((FMGCInternal.phase >= 4 and FMGCInternal.phase <= 6) and altitude <= FMGCInternal.desSpdLimAlt + 1000) {
 				# Speed is maximum of greendot / descent speed limit
 				FMGCInternal.mngKtsMach = 0;
-				
-				if (constraintSpeed != nil and constraintSpeed != 0) {
-					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? FMGCInternal.minspeed : math.clamp(math.min(FMGCInternal.desSpdLim, constraintSpeed), FMGCInternal.clean, 999);
+				if (constraintSpeed != nil and constraintSpeed != 0 and ((distanceToWpt - math.max((currentSpeed - constraintSpeed)/10,0) <= 2 and distanceToWpt >= 1 and distanceToWpt <= 1000) or FMGCInternal.decel)) {
+					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? minSpeed : math.clamp(math.min(FMGCInternal.desSpdLim, constraintSpeed), FMGCInternal.clean, 999);
+					lastConstraintSpeed = constraintSpeed;
 				} else {
-					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? FMGCInternal.minspeed : math.clamp(FMGCInternal.desSpdLim, FMGCInternal.clean, 999);
+					if (lastConstraintSpeed > 250) {
+						lastConstraintSpeed = 250;
+					}
+					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? minSpeed : math.clamp(math.min(FMGCInternal.desSpdLim, lastConstraintSpeed), FMGCInternal.clean, 999);
 				}
 			}
 			
@@ -1194,12 +1206,45 @@ var ManagedSPD = maketimer(0.25, func {
 			} elsif (!ktsmach and FMGCInternal.mngKtsMach) {
 				Input.ktsMach.setValue(1);
 			}
-			
+			if (Output.vert.getValue() == 8) {
+				adjustment = fmgc.ITAF.calculateVdev()/50;
+			} else {
+				adjustment = 0;
+			}
+			#This is to set ECON range during descent to be equal to vdev/50.
+			adjustment = math.clamp(adjustment, -20, 20);
+			if ((constraintSpeed != 0 and constraintSpeed != nil and distanceToWpt - math.max((currentSpeed - constraintSpeed)/10,0) <= 1 and distanceToWpt >= 1 and distanceToWpt <= 1000) or FMGCInternal.decel or lastConstraintSpeed <= 346) {
+				adjustment = math.clamp(adjustment, -20, 5);
+				Internal.econMarginReduced.setBoolValue(1);
+			} else {
+				Internal.econMarginReduced.setBoolValue(0);
+			}
 			# Set target speed
-			if (Input.kts.getValue() != FMGCInternal.mngSpd and !ktsmach) {
-				Input.kts.setValue(FMGCInternal.mngSpd);
-			} elsif (Input.mach.getValue() != FMGCInternal.mngSpd and ktsmach) {
-				Input.mach.setValue(FMGCInternal.mngSpd);
+			if (!ktsmach) {
+				if (Input.idleDescent.getBoolValue()) {
+					#kts is the value to actually use for idle descent target FPM, ktsshow is to be displayed on the PFD
+					Input.kts.setValue(math.clamp(FMGCInternal.mngSpd + adjustment, FMGCNodes.minspeed.getValue(), FMGCInternal.maxspeed));
+					Input.ktsShow.setValue(FMGCInternal.mngSpd);
+				} else {
+					Input.kts.setValue(FMGCInternal.mngSpd);
+				}
+			} elsif (ktsmach) {
+				if (Input.idleDescent.getBoolValue()) {
+					#mach used for target FPM, machshow used for PFD display
+					Input.mach.setValue(math.clamp(FMGCInternal.mngSpd + ktsToMach(adjustment), ktsToMach(FMGCNodes.minspeed.getValue()), ktsToMach(FMGCInternal.maxspeed)));
+					Input.machShow.setValue(FMGCInternal.mngSpd);
+				} else {
+					Input.mach.setValue(FMGCInternal.mngSpd);
+				}
+			}
+
+			# Update preview properties to track the managed target (only when not actively adjusting the knob)
+			if (!Custom.showSpd.getBoolValue()) {
+				if (Input.ktsPreview.getValue() != FMGCInternal.mngSpd and !ktsmach) {
+					Input.ktsPreview.setValue(FMGCInternal.mngSpd);
+				} elsif (Input.machPreview.getValue() != FMGCInternal.mngSpd and ktsmach) {
+					Input.machPreview.setValue(FMGCInternal.mngSpd);
+				}
 			}
 		} else {
 			ManagedSPD.stop();

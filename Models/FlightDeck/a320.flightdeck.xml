@@ -254,22 +254,6 @@
 		
 		<!-- Overhead panel -->
 		
-		<object-name>AftCargoIsoBtn1F</object-name>
-		<object-name>AftCargoIsoBtn2O</object-name>
-		<object-name>BlueElecPump1F</object-name>
-		<object-name>BlueElecPump2O</object-name>
-		<object-name>CargoHotAirBtn1F</object-name>
-		<object-name>CargoHotAirBtn2O</object-name>
-		<object-name>CommercialBtn2O</object-name>
-		<object-name>GalleyPwrBtn1F</object-name>
-		<object-name>GalleyPwrBtn2O</object-name>
-		<object-name>FuelXFeedBtn1O</object-name>
-		<object-name>FuelXFeedBtn2O</object-name>
-		<object-name>LFuelTank1Btn1F</object-name>
-		<object-name>LFuelTank1Btn2O</object-name>
-		<object-name>RFuelTank1Btn1F</object-name>
-		<object-name>RFuelTank1Btn2O</object-name>
-		
 		<object-name>OVH_button_labels.092</object-name>
 		<object-name>OVH_button_labels.093</object-name>
 		
@@ -322,33 +306,8 @@
 		
 		<!-- Overhead panel -->
 		
-		<object-name>APUFireAgtBtn1S</object-name>
-		<object-name>APUFireAgtBtn2D</object-name>
-		<object-name>APUGenBtn1F</object-name>
-		<object-name>APUGenBtn2O</object-name>
-		<object-name>BatteryBtn11F</object-name>
-		<object-name>BatteryBtn21F</object-name>
-		<object-name>BusTieBtn2O</object-name>
-		<object-name>ELAC1Btn1F</object-name>
-		<object-name>ELAC1Btn2O</object-name>
-		<object-name>Eng1FireAgt1Btn1S</object-name>
-		<object-name>Eng1FireAgt1Btn2D</object-name>
-		<object-name>Eng2FireAgt1Btn1S</object-name>
-		<object-name>Eng2FireAgt1Btn2D</object-name>
-		<object-name>Eng1FireAgt2Btn1S</object-name>
-		<object-name>Eng1FireAgt2Btn2D</object-name>
-		<object-name>Eng2FireAgt2Btn1S</object-name>
-		<object-name>Eng2FireAgt2Btn2D</object-name>
 		<object-name>Eng1ManStartBtn2O</object-name>
 		<object-name>Eng2ManStartBtn2O</object-name>
-		<object-name>FAC1Btn1F</object-name>
-		<object-name>FAC1Btn2O</object-name>
-		<object-name>Gen1Btn2O</object-name>
-		<object-name>Gen2Btn2O</object-name>
-		<object-name>IDG1Btn1F</object-name>
-		<object-name>IDG2Btn1F</object-name>
-		<object-name>SEC1Btn1F.001</object-name>
-		<object-name>SEC1Btn2O.001</object-name>
 		<object-name>VentBlowBtn1F</object-name>
 		<object-name>VentBlowBtn2O</object-name>
 		<object-name>VentExtractBtn1F</object-name>
@@ -367,59 +326,11 @@
 		</condition>
 	</animation>
 	
-	<animation>
-		<type>select</type>
-		<object-name>BatteryBtn12O</object-name>
-		<condition>
-			<greater-than-equals>
-				<property>systems/electrical/bus/dc-bat</property>
-				<value>25</value>
-			</greater-than-equals>
-		</condition>
-	</animation>
-	
-	<animation>
-		<type>select</type>
-		<object-name>BatteryBtn22O</object-name>
-		<condition>
-			<greater-than-equals>
-				<property>systems/electrical/bus/dc-bat</property>
-				<value>25</value>
-			</greater-than-equals>
-		</condition>
-	</animation>
-	
 	<!-- 36LP AC 2 202XP 5VAC transformer -->
 	<animation>
 		<type>select</type>
 		<!-- Overhead panel -->
 		
-		<object-name>ACESSFeedBtn1F</object-name>
-		<object-name>ACESSFeedBtn2A</object-name>
-		<object-name>CFuelTank1Btn1F</object-name>
-		<object-name>CFuelTank1Btn2O</object-name>
-		<object-name>ELAC2Btn1F</object-name>
-		<object-name>ELAC2Btn2O</object-name>
-		<object-name>FAC2Btn1F</object-name>
-		<object-name>FAC2Btn2O</object-name>
-		<object-name>LFuelTank2Btn1F</object-name>
-		<object-name>LFuelTank2Btn2O</object-name>
-		<object-name>PTU21F</object-name>
-		<object-name>PTU22O</object-name>
-		<object-name>RFuelTank2Btn1F</object-name>
-		<object-name>RFuelTank2Btn2O</object-name>
-		<object-name>SEC2Btn1F</object-name>
-		<object-name>SEC2Btn2O</object-name>
-		<object-name>SEC3Btn1F</object-name>
-		<object-name>SEC3Btn2O</object-name>
-		<object-name>ToiletBtn1O</object-name>
-		<object-name>YellowElecPump1F</object-name>
-		<object-name>YellowElecPump2O</object-name>
-		<object-name>YellowEngPump1F</object-name>
-		<object-name>YellowEngPump2O</object-name>
-		
-		<object-name>OVH_button_labels.009</object-name>
-		<object-name>OVH_button_labels.012</object-name>
 		<object-name>OVH_button_labels.053</object-name>
 		<object-name>OVH_button_labels.059</object-name>
 		<object-name>OVH_button_labels.061</object-name>
@@ -447,32 +358,13 @@
 		
 		<!-- Overhead panel -->
 		
-		<object-name>ADR1Btn1F</object-name>
-		<object-name>ADR1Btn2O</object-name>
-		<object-name>ADR2Btn1F</object-name>
-		<object-name>ADR2Btn2O</object-name>
-		<object-name>ADR3Btn1F</object-name>
-		<object-name>ADR3Btn2O</object-name>
 		<object-name>AftCargoSmkBtn1S</object-name>
 		<object-name>AftCargoSmkBtn2D</object-name>
 		<object-name>CabinFansBtn2O</object-name>
-		<object-name>CFuelTank2Btn1F</object-name>
-		<object-name>CFuelTank2Btn2O</object-name>
-		<object-name>ExtPwrBtn2O</object-name>
-		<object-name>FuelModeBtn1F</object-name>
-		<object-name>FuelModeBtn2O</object-name>
 		<object-name>FwdCargoSmokeBtn1S</object-name>
 		<object-name>FwdCargoSmokeBtn2D</object-name>
-		<object-name>GreenEngPump21F</object-name>
-		<object-name>GreenEngPump22O</object-name>
 		<object-name>HotAirBtn1F</object-name>
 		<object-name>HotAirBtn2O</object-name>
-		<object-name>IR1Btn1F</object-name>
-		<object-name>IR1Btn2O</object-name>
-		<object-name>IR2Btn1F</object-name>
-		<object-name>IR2Btn2O</object-name>
-		<object-name>IR3Btn1F</object-name>
-		<object-name>IR3Btn2O</object-name>
 		
 		<object-name>OVH_button_labels.051</object-name>
 		<object-name>OVH_button_labels.055</object-name>
@@ -483,44 +375,6 @@
 				<property>/systems/electrical/bus/ac-1</property>
 				<value>110</value>
 			</greater-than>
-		</condition>
-	</animation>
-	
-	<!-- Special for EXT pwr AVAIL light -->
-	<animation>
-		<type>select</type>
-		<object-name>ExtPwrBtn1A</object-name>
-		<condition>	
-			<or>
-				<and>
-					<or>
-						<greater-than-equals>
-							<property>systems/electrical/bus/ac-si-bus</property>
-							<value>110</value>
-						</greater-than-equals>
-						<greater-than-equals>
-							<property>systems/electrical/bus/ac-ess-shed</property>
-							<value>110</value>
-						</greater-than-equals>
-					</or>
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-ess</property>
-						<value>110</value>
-					</greater-than-equals>
-				</and>
-				<and>
-					<greater-than>
-						<property>/systems/electrical/sources/ext/output-volt</property>
-						<value>110</value>
-					</greater-than>
-					<not>
-						<greater-than-equals>
-							<property>systems/electrical/bus/ac-ess</property>
-							<value>110</value>
-						</greater-than-equals>
-					</not>
-				</and>
-			</or>
 		</condition>
 	</animation>
 	
@@ -567,17 +421,12 @@
 		
 		<!-- Overhead Panel -->
 		
-		<object-name>AftCargoIsoBtn1F</object-name>
-		<object-name>AftCargoIsoBtn2O</object-name>
 		<object-name>CargoHotAirBtn1F</object-name>
 		<object-name>CargoHotAirBtn2O</object-name>
-		<object-name>CommercialBtn2O</object-name>
-		<object-name>ToiletBtn1O</object-name>
 		<object-name>VentBlowBtn2O</object-name>
 		<object-name>VentExtractBtn1F</object-name>
 		<object-name>VentExtractBtn2O</object-name>
 		
-		<object-name>OVH_button_labels.012</object-name>
 		<object-name>OVH_button_labels.055</object-name>
 		<object-name>OVH_button_labels.059</object-name>
 		<object-name>OVH_button_labels.061</object-name>
@@ -1516,7 +1365,7 @@
 		<axis-alignment>xy-plane</axis-alignment>
 		<type type="string">number-value</type>
 		<format type="string">%3.0f</format>
-		<property>it-autoflight/input/kts</property>
+		<property>it-autoflight/input/kts-display</property>
 		<truncate>false</truncate>
 		<font type="string">Airbus7Seg.ttf</font>
 		<draw-text>true</draw-text>
@@ -1542,7 +1391,7 @@
 		<axis-alignment>xy-plane</axis-alignment>
 		<type type="string">number-value</type>
 		<format type="string">%0.3f</format>
-		<property>it-autoflight/input/mach</property>
+		<property>it-autoflight/input/mach-display</property>
 		<truncate>false</truncate>
 		<font type="string">Airbus7Seg.ttf</font>
 		<draw-text>true</draw-text>
@@ -2897,7 +2746,7 @@
 			<and>
 				<not><property>controls/switches/annun-test</property></not>
 				<not><property>it-autoflight/input/kts-mach</property></not>
-				<not><property>it-autoflight/input/spd-managed</property></not>
+				<property>it-autoflight/custom/show-spd</property>
 				<property>FMGC/FCU-working</property>
 			</and>
 		</condition>
@@ -2910,7 +2759,7 @@
 			<and>
 				<not><property>controls/switches/annun-test</property></not>
 				<property>it-autoflight/input/kts-mach</property>
-				<not><property>it-autoflight/input/spd-managed</property></not>
+				<property>it-autoflight/custom/show-spd</property>
 				<property>FMGC/FCU-working</property>
 			</and>
 		</condition>
@@ -3342,7 +3191,7 @@
 			<binding>
 				<command>nasal</command>
 				<script>
-				 libraries.triggerDoor(libraries.windowLeft, "windowLeft", "left window");
+				 core.triggerDoor(core.windowLeft, "windowLeft", "left window");
 				</script>
 			</binding>
 		</action>
@@ -3357,7 +3206,7 @@
 			<binding>
 				<command>nasal</command>
 				<script>
-				 libraries.triggerDoor(libraries.windowRight, "windowRight", "right window");
+				 core.triggerDoor(core.windowRight, "windowRight", "right window");
 				</script>
 			</binding>
 		</action>
@@ -3666,6 +3515,23 @@
 		<type>pick</type>
 		<object-name>tiller</object-name>
 		<object-name>tillerFo</object-name>
+		<!-- Temporary PEDAL DISC functional test -->
+		<action>
+			<button>1</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-assign</command>
+				<property>controls/gear/pedal-disc</property>
+				<value type="bool">true</value>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/gear/pedal-disc</property>
+					<value type="bool">false</value>
+				</binding>
+			</mod-up>
+		</action>
 		<action>
 			<button>3</button>
 			<repeatable>true</repeatable>
@@ -3704,7 +3570,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>tiller</object-name>
-		<property>controls/cockpit/tiller-handle</property>
+		<property>controls/gear/steering</property>
 		<factor>-75</factor>
 		<axis>
 			<object-name>tiller.axis</object-name>
@@ -3714,7 +3580,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>tillerFo</object-name>
-		<property>controls/cockpit/tiller-handle</property>
+		<property>controls/gear/steering[1]</property>
 		<factor>-75</factor>
 		<axis>
 			<object-name>tillerFo.axis</object-name>
@@ -4187,7 +4053,7 @@
 				</condition>
 				<command>nasal</command>
 				<script>
-				libraries.toggleSTD();
+				core.toggleSTD();
 				</script>
 			</binding>
 			<binding>
@@ -4359,7 +4225,7 @@
 				</condition>
 				<command>nasal</command>
 				<script>
-				libraries.toggleSTD();
+				core.toggleSTD();
 				</script>
 			</binding>
 			<binding>
@@ -7829,16 +7695,16 @@
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
        </action>
-        <!-- Release action, limit to 0 and 1. 2 is spring loaded reset position -->
+	<!-- Release action, limit to 0 and 1. 2 is spring loaded reset position -->
 		<release>
-            <binding>
-                <command>property-adjust</command>
-                <property>instrumentation/clock/et/et-selector</property>
-                <step>0</step>
-                <min>0</min>
-                <max>1</max>
-            </binding>
-        </release>
+	    <binding>
+		<command>property-adjust</command>
+		<property>instrumentation/clock/et/et-selector</property>
+		<step>0</step>
+		<min>0</min>
+		<max>1</max>
+	    </binding>
+	</release>
 		<hovered>
 			<binding>
 				<condition>
@@ -8026,7 +7892,7 @@
 				</condition>
 				<command>nasal</command>
 				<script>
-				libraries.toggleSTDIESI();
+				core.toggleSTDIESI();
 				</script>
 			</binding>
 			<binding>
@@ -8165,7 +8031,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -8228,7 +8094,7 @@
 				</binding>
 				<binding>
 					<command>nasal</command>
-					<script>libraries.pushbutton();</script>
+					<script>core.pushbutton();</script>
 				</binding>
 			</mod-up>
 		</action>
@@ -8285,7 +8151,7 @@
 				</binding>
 				<binding>
 					<command>nasal</command>
-					<script>libraries.pushbutton();</script>
+					<script>core.pushbutton();</script>
 				</binding>
 			</mod-up>
 		</action>
@@ -10177,7 +10043,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -10239,7 +10105,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -10330,7 +10196,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -10447,7 +10313,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -10516,7 +10382,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -10585,7 +10451,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -10906,15 +10772,15 @@
 	</animation>
 
 	 <animation>
-        <type>pick</type>
+	<type>pick</type>
 		<object-name>tray0-cpt</object-name>
 		<object-name>tray1-cpt</object-name>
 		<object-name>tray2-cpt</object-name>
-        <action>
+	<action>
 			<button>0</button>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.lTray();</script>
+				<script>core.lTray();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -10930,15 +10796,15 @@
     </animation>
 
 	<animation>
-        <type>pick</type>
+	<type>pick</type>
 		<object-name>tray0-fo</object-name>
 		<object-name>tray1-fo</object-name>
 		<object-name>tray2-fo</object-name>
-        <action>
+	<action>
 			<button>0</button>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.rTray();</script>
+				<script>core.rTray();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -10963,7 +10829,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.lFootrest();</script>
+				<script>core.lFootrest();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -10985,7 +10851,7 @@
 		<property>controls/footrest-cpt</property>
 		<factor>50</factor>
 		<axis>
-         <object-name>footrest_cpt.axis</object-name>
+	 <object-name>footrest_cpt.axis</object-name>
 		</axis>
 	</animation>
 	
@@ -10998,7 +10864,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.rFootrest();</script>
+				<script>core.rFootrest();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -11020,7 +10886,7 @@
 		<property>controls/footrest-fo</property>
 		<factor>50</factor>
 		<axis>
-         <object-name>footrest_cpt.axis</object-name>
+	 <object-name>footrest_cpt.axis</object-name>
 		</axis>
 	</animation>
 	
@@ -11490,8 +11356,8 @@
 	<!-- Console Lighting Switches -->
 	<animation>
 		<type>rotate</type>
-        <object-name>light_console_cpt_sw</object-name>
-        <property>controls/lighting/console-floor-light-sw-pos</property>
+	<object-name>light_console_cpt_sw</object-name>
+	<property>controls/lighting/console-floor-light-sw-pos</property>
 		<offset-deg>-30</offset-deg>
 		<factor>60</factor>
 		<axis>
@@ -11500,39 +11366,39 @@
 	</animation>
 	<animation>
 		<type>pick</type>
-        <object-name>light_console_cpt_sw</object-name>
-        <action>
+	<object-name>light_console_cpt_sw</object-name>
+	<action>
 			<button>0</button>
 			<button>3</button>
 			<repeatable>false</repeatable>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/lighting/console-floor-light-sw</property>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/lighting/console-floor-light-sw</property>
 				<value>0</value>
 				<value>0.5</value>
 				<value>1</value>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
-        <action>
+	</action>
+	<action>
 			<button>1</button>
 			<button>4</button>
 			<repeatable>false</repeatable>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/lighting/console-floor-light-sw</property>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/lighting/console-floor-light-sw</property>
 				<value>1</value>
 				<value>0.5</value>
 				<value>0</value>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -11547,8 +11413,8 @@
 
 	<animation>
 		<type>rotate</type>
-        <object-name>light_console_fo_sw</object-name>
-        <property>controls/lighting/console-floor-light-sw-right-pos</property>
+	<object-name>light_console_fo_sw</object-name>
+	<property>controls/lighting/console-floor-light-sw-right-pos</property>
 		<offset-deg>-30</offset-deg>
 		<factor>60</factor>
 		<axis>
@@ -11557,39 +11423,39 @@
 	</animation>
 	<animation>
 		<type>pick</type>
-        <object-name>light_console_fo_sw</object-name>
-        <action>
+	<object-name>light_console_fo_sw</object-name>
+	<action>
 			<button>0</button>
 			<button>3</button>
 			<repeatable>false</repeatable>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/lighting/console-floor-light-sw-right</property>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/lighting/console-floor-light-sw-right</property>
 				<value>0</value>
 				<value>0.5</value>
 				<value>1</value>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
-        <action>
+	</action>
+	<action>
 			<button>1</button>
 			<button>4</button>
 			<repeatable>false</repeatable>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/lighting/console-floor-light-sw-right</property>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/lighting/console-floor-light-sw-right</property>
 				<value>1</value>
 				<value>0.5</value>
 				<value>0</value>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -11662,7 +11528,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -11734,7 +11600,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -11994,7 +11860,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12200,7 +12066,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12265,7 +12131,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12330,7 +12196,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12395,7 +12261,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12460,7 +12326,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12525,7 +12391,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12590,7 +12456,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12655,7 +12521,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12720,7 +12586,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12785,7 +12651,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12850,7 +12716,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12905,7 +12771,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -12969,7 +12835,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -13034,7 +12900,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -13102,7 +12968,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -13169,7 +13035,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -13224,13 +13090,13 @@
 		<increase>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.slewPitchWheel(1);</script>
+				<script>core.slewPitchWheel(1);</script>
 			</binding>
 		</increase>
 		<decrease>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.slewPitchWheel(-1);</script>
+				<script>core.slewPitchWheel(-1);</script>
 			</binding>
 		</decrease>
 		<hovered>
@@ -15504,7 +15370,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -15568,7 +15434,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -15631,7 +15497,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -15695,7 +15561,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -15758,7 +15624,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -15831,7 +15697,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -15894,7 +15760,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16238,7 +16104,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16303,7 +16169,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16367,7 +16233,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16431,7 +16297,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16498,7 +16364,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16575,31 +16441,31 @@
 			<object-name>audio_int_rad.axis.cpt</object-name>
 		</axis>
 		<action>
-            <binding>
-                <command>property-adjust</command>
+	    <binding>
+		<command>property-adjust</command>
 				<property>controls/audio/acp[0]/int-rad</property>
-                <min>0</min>
-                <max>2</max>
+		<min>0</min>
+		<max>2</max>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
-        <release>
-            <binding>
-                <command>property-adjust</command>
+	</action>
+	<release>
+	    <binding>
+		<command>property-adjust</command>
 				<property>controls/audio/acp[0]/int-rad</property>
 				<step>0</step>
-                <min>1</min>
-                <max>2</max>
-            </binding>
+		<min>1</min>
+		<max>2</max>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </release>
+	</release>
 		<hovered>
 			<binding>
 				<condition>
@@ -16625,7 +16491,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16661,15 +16527,18 @@
 		<type>select</type>
 		<object-name>OVH_button_labels.009</object-name>
 		<condition>
-			<or>
-				<property>systems/audio/acp[0]/pa</property>
-				<property>systems/audio/acp[1]/pa</property>
-				<property>systems/audio/acp[2]/pa</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/pa</property>
 		</condition>
 	</animation>
-	
+
+	<animation>
+		<type>select</type>
+		<object-name>OVH_button_labels.012</object-name>
+		<condition>
+			<property>/controls/indicators/door-video-off</property>
+		</condition>
+	</animation>
+
 	<animation>
 		<type>translate</type>
 		<object-name>audio_pa.cpt</object-name>
@@ -16719,7 +16588,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -16769,12 +16638,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>vhf1</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>vhf1</value>
 						</not-equals>
 						<greater-than-equals>
@@ -16786,7 +16655,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16806,12 +16675,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>vhf1</value>
 						</equals>
 						<greater-than-equals>
@@ -16869,12 +16738,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>vhf2</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>vhf2</value>
 						</not-equals>
 						<greater-than-equals>
@@ -16886,7 +16755,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -16906,12 +16775,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>vhf2</value>
 						</equals>
 						<greater-than-equals>
@@ -16969,12 +16838,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>vhf3</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>vhf3</value>
 						</not-equals>
 						<greater-than-equals>
@@ -16986,7 +16855,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -17006,12 +16875,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>vhf3</value>
 						</equals>
 						<greater-than-equals>
@@ -17069,12 +16938,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>hf1</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>hf1</value>
 						</not-equals>
 						<greater-than-equals>
@@ -17086,7 +16955,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -17106,12 +16975,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>hf1</value>
 						</equals>
 						<greater-than-equals>
@@ -17169,12 +17038,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>hf2</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>hf2</value>
 						</not-equals>
 						<greater-than-equals>
@@ -17186,7 +17055,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -17206,12 +17075,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>hf2</value>
 						</equals>
 						<greater-than-equals>
@@ -17269,12 +17138,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>mech</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>mech</value>
 						</not-equals>
 						<greater-than-equals>
@@ -17286,7 +17155,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -17306,12 +17175,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>mech</value>
 						</equals>
 						<greater-than-equals>
@@ -17369,12 +17238,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value>att</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>att</value>
 						</not-equals>
 						<greater-than-equals>
@@ -17386,7 +17255,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -17406,12 +17275,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[0]/call_chan</property>
+				<property>systems/audio/acp[0]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[0]/call_chan</property>
+							<property>systems/audio/acp[0]/transmitChannel</property>
 							<value>att</value>
 						</equals>
 						<greater-than-equals>
@@ -17479,7 +17348,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -17533,7 +17402,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">vhf1</value>
 					</equals>
 				</and>
@@ -17553,7 +17422,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">vhf2</value>
 					</equals>
 				</and>
@@ -17573,7 +17442,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">vhf3</value>
 					</equals>
 				</and>
@@ -17593,7 +17462,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">hf1</value>
 					</equals>
 				</and>
@@ -17613,7 +17482,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">hf2</value>
 					</equals>
 				</and>
@@ -17633,7 +17502,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">mech</value>
 					</equals>
 				</and>
@@ -17653,7 +17522,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[0]/call_chan</property>
+						<property>systems/audio/acp[0]/transmitChannel</property>
 						<value type="string">att</value>
 					</equals>
 				</and>
@@ -17689,7 +17558,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/vhf1-recive</property>
+				<property>controls/audio/acp[0]/vhf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -17733,7 +17602,7 @@
 		<object-name>audio_vhf1_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/vhf1-recive</property>
+				<property>controls/audio/acp[0]/vhf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -17747,7 +17616,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/vhf2-recive</property>
+				<property>controls/audio/acp[0]/vhf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -17791,7 +17660,7 @@
 		<object-name>audio_vhf2_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/vhf2-recive</property>
+				<property>controls/audio/acp[0]/vhf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -17805,7 +17674,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/vhf3-recive</property>
+				<property>controls/audio/acp[0]/vhf3-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -17849,7 +17718,7 @@
 		<object-name>audio_vhf3_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/vhf3-recive</property>
+				<property>controls/audio/acp[0]/vhf3-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -17863,7 +17732,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/hf1-recive</property>
+				<property>controls/audio/acp[0]/hf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -17907,7 +17776,7 @@
 		<object-name>audio_hf1_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/hf1-recive</property>
+				<property>controls/audio/acp[0]/hf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -17921,7 +17790,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/hf2-recive</property>
+				<property>controls/audio/acp[0]/hf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -17965,7 +17834,7 @@
 		<object-name>audio_hf2_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/hf2-recive</property>
+				<property>controls/audio/acp[0]/hf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -17979,7 +17848,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/int-recive</property>
+				<property>controls/audio/acp[0]/int-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18023,7 +17892,7 @@
 		<object-name>audio_int_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/int-recive</property>
+				<property>controls/audio/acp[0]/int-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18037,7 +17906,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/cab-recive</property>
+				<property>controls/audio/acp[0]/cab-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18081,7 +17950,7 @@
 		<object-name>audio_cab_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/cab-recive</property>
+				<property>controls/audio/acp[0]/cab-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18095,7 +17964,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/pa-recive</property>
+				<property>controls/audio/acp[0]/pa-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18139,7 +18008,7 @@
 		<object-name>audio_pa_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/pa-recive</property>
+				<property>controls/audio/acp[0]/pa-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18153,7 +18022,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/vor1-recive</property>
+				<property>controls/audio/acp[0]/vor1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18197,7 +18066,7 @@
 		<object-name>audio_vor1_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/vor1-recive</property>
+				<property>controls/audio/acp[0]/vor1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18212,7 +18081,7 @@
 
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/vor2-recive</property>
+				<property>controls/audio/acp[0]/vor2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18258,7 +18127,7 @@
 		<object-name>audio_vor2_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/vor2-recive</property>
+				<property>controls/audio/acp[0]/vor2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18272,7 +18141,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/mkr-recive</property>
+				<property>controls/audio/acp[0]/mkr-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18316,7 +18185,7 @@
 		<object-name>audio_mkr_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/mkr-recive</property>
+				<property>controls/audio/acp[0]/mkr-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18330,7 +18199,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/ils-recive</property>
+				<property>controls/audio/acp[0]/ils-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18374,7 +18243,7 @@
 		<object-name>audio_ils_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/ils-recive</property>
+				<property>controls/audio/acp[0]/ils-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18388,7 +18257,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/mls-recive</property>
+				<property>controls/audio/acp[0]/mls-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18432,7 +18301,7 @@
 		<object-name>audio_mls_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/mls-recive</property>
+				<property>controls/audio/acp[0]/mls-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18447,7 +18316,7 @@
 
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/adf1-recive</property>
+				<property>controls/audio/acp[0]/adf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18493,7 +18362,7 @@
 		<object-name>audio_adf1_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/adf1-recive</property>
+				<property>controls/audio/acp[0]/adf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18507,7 +18376,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[0]/adf2-recive</property>
+				<property>controls/audio/acp[0]/adf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -18551,7 +18420,7 @@
 		<object-name>audio_adf2_glare.cpt</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[0]/adf2-recive</property>
+				<property>controls/audio/acp[0]/adf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -18562,7 +18431,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf1.cpt</object-name>
 		<object-name>audio_vhf1_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/vhf1-recive</property>
+		<property>controls/audio/acp[0]/vhf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18590,7 +18459,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf2.cpt</object-name>
 		<object-name>audio_vhf2_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/vhf2-recive</property>
+		<property>controls/audio/acp[0]/vhf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18618,7 +18487,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf3.cpt</object-name>
 		<object-name>audio_vhf3_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/vhf3-recive</property>
+		<property>controls/audio/acp[0]/vhf3-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18646,7 +18515,7 @@
 		<type>translate</type>
 		<object-name>audio_hf1.cpt</object-name>
 		<object-name>audio_hf1_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/hf1-recive</property>
+		<property>controls/audio/acp[0]/hf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18674,7 +18543,7 @@
 		<type>translate</type>
 		<object-name>audio_hf2.cpt</object-name>
 		<object-name>audio_hf2_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/hf2-recive</property>
+		<property>controls/audio/acp[0]/hf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18702,7 +18571,7 @@
 		<type>translate</type>
 		<object-name>audio_int.cpt</object-name>
 		<object-name>audio_int_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/int-recive</property>
+		<property>controls/audio/acp[0]/int-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18730,7 +18599,7 @@
 		<type>translate</type>
 		<object-name>audio_cab.cpt</object-name>
 		<object-name>audio_cab_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/cab-recive</property>
+		<property>controls/audio/acp[0]/cab-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18758,7 +18627,7 @@
 		<type>translate</type>
 		<object-name>audio_pa_rot.cpt</object-name>
 		<object-name>audio_pa_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/pa-recive</property>
+		<property>controls/audio/acp[0]/pa-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18786,7 +18655,7 @@
 		<type>translate</type>
 		<object-name>audio_vor1.cpt</object-name>
 		<object-name>audio_vor1_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/vor1-recive</property>
+		<property>controls/audio/acp[0]/vor1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18814,7 +18683,7 @@
 		<type>translate</type>
 		<object-name>audio_vor2.cpt</object-name>
 		<object-name>audio_vor2_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/vor2-recive</property>
+		<property>controls/audio/acp[0]/vor2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18842,7 +18711,7 @@
 		<type>translate</type>
 		<object-name>audio_mkr.cpt</object-name>
 		<object-name>audio_mkr_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/mkr-recive</property>
+		<property>controls/audio/acp[0]/mkr-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18870,7 +18739,7 @@
 		<type>translate</type>
 		<object-name>audio_ils.cpt</object-name>
 		<object-name>audio_ils_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/ils-recive</property>
+		<property>controls/audio/acp[0]/ils-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18898,7 +18767,7 @@
 		<type>translate</type>
 		<object-name>audio_mls.cpt</object-name>
 		<object-name>audio_mls_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/mls-recive</property>
+		<property>controls/audio/acp[0]/mls-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18926,7 +18795,7 @@
 		<type>translate</type>
 		<object-name>audio_adf1.cpt</object-name>
 		<object-name>audio_adf1_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/adf1-recive</property>
+		<property>controls/audio/acp[0]/adf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -18954,7 +18823,7 @@
 		<type>translate</type>
 		<object-name>audio_adf2.cpt</object-name>
 		<object-name>audio_adf2_glare.cpt</object-name>
-		<property>controls/audio/acp[0]/adf2-recive</property>
+		<property>controls/audio/acp[0]/adf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -20202,7 +20071,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20265,7 +20134,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20328,7 +20197,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20392,7 +20261,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20455,7 +20324,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20528,7 +20397,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20591,7 +20460,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -20935,7 +20804,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21000,7 +20869,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21064,7 +20933,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21128,7 +20997,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21195,7 +21064,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21249,31 +21118,31 @@
 			<object-name>audio_int_rad.axis.fo</object-name>
 		</axis>
 		<action>
-            <binding>
-                <command>property-adjust</command>
+	    <binding>
+		<command>property-adjust</command>
 				<property>controls/audio/acp[1]/int-rad</property>
-                <min>0</min>
-                <max>2</max>
+		<min>0</min>
+		<max>2</max>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
-        <release>
-            <binding>
-                <command>property-adjust</command>
+	</action>
+	<release>
+	    <binding>
+		<command>property-adjust</command>
 				<property>controls/audio/acp[1]/int-rad</property>
 				<step>0</step>
-                <min>1</min>
-                <max>2</max>
-            </binding>
+		<min>1</min>
+		<max>2</max>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </release>
+	</release>
 		<hovered>
 			<binding>
 				<condition>
@@ -21304,7 +21173,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -21380,7 +21249,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -21430,12 +21299,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>vhf1</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>vhf1</value>
 						</not-equals>
 						<greater-than-equals>
@@ -21447,7 +21316,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21467,12 +21336,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>vhf1</value>
 						</equals>
 						<greater-than-equals>
@@ -21530,12 +21399,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>vhf2</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>vhf2</value>
 						</not-equals>
 						<greater-than-equals>
@@ -21547,7 +21416,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21567,12 +21436,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>vhf2</value>
 						</equals>
 						<greater-than-equals>
@@ -21630,12 +21499,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>vhf3</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>vhf3</value>
 						</not-equals>
 						<greater-than-equals>
@@ -21647,7 +21516,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21667,12 +21536,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>vhf3</value>
 						</equals>
 						<greater-than-equals>
@@ -21730,12 +21599,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>hf1</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>hf1</value>
 						</not-equals>
 						<greater-than-equals>
@@ -21747,7 +21616,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21767,12 +21636,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>hf1</value>
 						</equals>
 						<greater-than-equals>
@@ -21830,12 +21699,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>hf2</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>hf2</value>
 						</not-equals>
 						<greater-than-equals>
@@ -21847,7 +21716,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21867,12 +21736,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>hf2</value>
 						</equals>
 						<greater-than-equals>
@@ -21930,12 +21799,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>mech</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>mech</value>
 						</not-equals>
 						<greater-than-equals>
@@ -21947,7 +21816,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -21967,12 +21836,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>mech</value>
 						</equals>
 						<greater-than-equals>
@@ -22030,12 +21899,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value>att</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>att</value>
 						</not-equals>
 						<greater-than-equals>
@@ -22047,7 +21916,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -22067,12 +21936,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[1]/call_chan</property>
+				<property>systems/audio/acp[1]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[1]/call_chan</property>
+							<property>systems/audio/acp[1]/transmitChannel</property>
 							<value>att</value>
 						</equals>
 						<greater-than-equals>
@@ -22140,7 +22009,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -22194,7 +22063,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">vhf1</value>
 					</equals>
 				</and>
@@ -22214,7 +22083,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">vhf2</value>
 					</equals>
 				</and>
@@ -22234,7 +22103,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">vhf3</value>
 					</equals>
 				</and>
@@ -22255,7 +22124,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">hf1</value>
 					</equals>
 				</and>
@@ -22275,7 +22144,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">hf2</value>
 					</equals>
 				</and>
@@ -22295,7 +22164,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">mech</value>
 					</equals>
 				</and>
@@ -22315,7 +22184,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[1]/call_chan</property>
+						<property>systems/audio/acp[1]/transmitChannel</property>
 						<value type="string">att</value>
 					</equals>
 				</and>
@@ -22351,7 +22220,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/vhf1-recive</property>
+				<property>controls/audio/acp[1]/vhf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22395,7 +22264,7 @@
 		<object-name>audio_vhf1_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/vhf1-recive</property>
+				<property>controls/audio/acp[1]/vhf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22409,7 +22278,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/vhf2-recive</property>
+				<property>controls/audio/acp[1]/vhf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22453,7 +22322,7 @@
 		<object-name>audio_vhf2_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/vhf2-recive</property>
+				<property>controls/audio/acp[1]/vhf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22467,7 +22336,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/vhf3-recive</property>
+				<property>controls/audio/acp[1]/vhf3-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22511,7 +22380,7 @@
 		<object-name>audio_vhf3_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/vhf3-recive</property>
+				<property>controls/audio/acp[1]/vhf3-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22525,7 +22394,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/hf1-recive</property>
+				<property>controls/audio/acp[1]/hf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22569,7 +22438,7 @@
 		<object-name>audio_hf1_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/hf1-recive</property>
+				<property>controls/audio/acp[1]/hf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22583,7 +22452,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/hf2-recive</property>
+				<property>controls/audio/acp[1]/hf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22627,7 +22496,7 @@
 		<object-name>audio_hf2_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/hf2-recive</property>
+				<property>controls/audio/acp[1]/hf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22641,7 +22510,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/int-recive</property>
+				<property>controls/audio/acp[1]/int-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22685,7 +22554,7 @@
 		<object-name>audio_int_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/int-recive</property>
+				<property>controls/audio/acp[1]/int-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22699,7 +22568,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/cab-recive</property>
+				<property>controls/audio/acp[1]/cab-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22743,7 +22612,7 @@
 		<object-name>audio_cab_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/cab-recive</property>
+				<property>controls/audio/acp[1]/cab-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22757,7 +22626,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/pa-recive</property>
+				<property>controls/audio/acp[1]/pa-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22801,7 +22670,7 @@
 		<object-name>audio_pa_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/pa-recive</property>
+				<property>controls/audio/acp[1]/pa-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22815,7 +22684,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/vor1-recive</property>
+				<property>controls/audio/acp[1]/vor1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22859,7 +22728,7 @@
 		<object-name>audio_vor1_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/vor1-recive</property>
+				<property>controls/audio/acp[1]/vor1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22874,7 +22743,7 @@
 
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/vor2-recive</property>
+				<property>controls/audio/acp[1]/vor2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22920,7 +22789,7 @@
 		<object-name>audio_vor2_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/vor2-recive</property>
+				<property>controls/audio/acp[1]/vor2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22934,7 +22803,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/mkr-recive</property>
+				<property>controls/audio/acp[1]/mkr-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -22978,7 +22847,7 @@
 		<object-name>audio_mkr_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/mkr-recive</property>
+				<property>controls/audio/acp[1]/mkr-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -22992,7 +22861,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/ils-recive</property>
+				<property>controls/audio/acp[1]/ils-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -23036,7 +22905,7 @@
 		<object-name>audio_ils_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/ils-recive</property>
+				<property>controls/audio/acp[1]/ils-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -23050,7 +22919,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/mls-recive</property>
+				<property>controls/audio/acp[1]/mls-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -23094,7 +22963,7 @@
 		<object-name>audio_mls_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/mls-recive</property>
+				<property>controls/audio/acp[1]/mls-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -23109,7 +22978,7 @@
 
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/adf1-recive</property>
+				<property>controls/audio/acp[1]/adf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -23155,7 +23024,7 @@
 		<object-name>audio_adf1_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/adf1-recive</property>
+				<property>controls/audio/acp[1]/adf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -23169,7 +23038,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[1]/adf2-recive</property>
+				<property>controls/audio/acp[1]/adf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -23213,7 +23082,7 @@
 		<object-name>audio_adf2_glare.fo</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[1]/adf2-recive</property>
+				<property>controls/audio/acp[1]/adf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -23224,7 +23093,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf1.fo</object-name>
 		<object-name>audio_vhf1_glare.fo</object-name>
-		<property>controls/audio/acp[1]/vhf1-recive</property>
+		<property>controls/audio/acp[1]/vhf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23252,7 +23121,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf2.fo</object-name>
 		<object-name>audio_vhf2_glare.fo</object-name>
-		<property>controls/audio/acp[1]/vhf2-recive</property>
+		<property>controls/audio/acp[1]/vhf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23280,7 +23149,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf3.fo</object-name>
 		<object-name>audio_vhf3_glare.fo</object-name>
-		<property>controls/audio/acp[1]/vhf3-recive</property>
+		<property>controls/audio/acp[1]/vhf3-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23308,7 +23177,7 @@
 		<type>translate</type>
 		<object-name>audio_hf1.fo</object-name>
 		<object-name>audio_hf1_glare.fo</object-name>
-		<property>controls/audio/acp[1]/hf1-recive</property>
+		<property>controls/audio/acp[1]/hf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23336,7 +23205,7 @@
 		<type>translate</type>
 		<object-name>audio_hf2.fo</object-name>
 		<object-name>audio_hf2_glare.fo</object-name>
-		<property>controls/audio/acp[1]/hf2-recive</property>
+		<property>controls/audio/acp[1]/hf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23364,7 +23233,7 @@
 		<type>translate</type>
 		<object-name>audio_int.fo</object-name>
 		<object-name>audio_int_glare.fo</object-name>
-		<property>controls/audio/acp[1]/int-recive</property>
+		<property>controls/audio/acp[1]/int-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23392,7 +23261,7 @@
 		<type>translate</type>
 		<object-name>audio_cab.fo</object-name>
 		<object-name>audio_cab_glare.fo</object-name>
-		<property>controls/audio/acp[1]/cab-recive</property>
+		<property>controls/audio/acp[1]/cab-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23420,7 +23289,7 @@
 		<type>translate</type>
 		<object-name>audio_pa_rot.fo</object-name>
 		<object-name>audio_pa_glare.fo</object-name>
-		<property>controls/audio/acp[1]/pa-recive</property>
+		<property>controls/audio/acp[1]/pa-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23448,7 +23317,7 @@
 		<type>translate</type>
 		<object-name>audio_vor1.fo</object-name>
 		<object-name>audio_vor1_glare.fo</object-name>
-		<property>controls/audio/acp[1]/vor1-recive</property>
+		<property>controls/audio/acp[1]/vor1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23476,7 +23345,7 @@
 		<type>translate</type>
 		<object-name>audio_vor2.fo</object-name>
 		<object-name>audio_vor2_glare.fo</object-name>
-		<property>controls/audio/acp[1]/vor2-recive</property>
+		<property>controls/audio/acp[1]/vor2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23504,7 +23373,7 @@
 		<type>translate</type>
 		<object-name>audio_mkr.fo</object-name>
 		<object-name>audio_mkr_glare.fo</object-name>
-		<property>controls/audio/acp[1]/mkr-recive</property>
+		<property>controls/audio/acp[1]/mkr-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23532,7 +23401,7 @@
 		<type>translate</type>
 		<object-name>audio_ils.fo</object-name>
 		<object-name>audio_ils_glare.fo</object-name>
-		<property>controls/audio/acp[1]/ils-recive</property>
+		<property>controls/audio/acp[1]/ils-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23560,7 +23429,7 @@
 		<type>translate</type>
 		<object-name>audio_mls.fo</object-name>
 		<object-name>audio_mls_glare.fo</object-name>
-		<property>controls/audio/acp[1]/mls-recive</property>
+		<property>controls/audio/acp[1]/mls-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23588,7 +23457,7 @@
 		<type>translate</type>
 		<object-name>audio_adf1.fo</object-name>
 		<object-name>audio_adf1_glare.fo</object-name>
-		<property>controls/audio/acp[1]/adf1-recive</property>
+		<property>controls/audio/acp[1]/adf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23616,7 +23485,7 @@
 		<type>translate</type>
 		<object-name>audio_adf2.fo</object-name>
 		<object-name>audio_adf2_glare.fo</object-name>
-		<property>controls/audio/acp[1]/adf2-recive</property>
+		<property>controls/audio/acp[1]/adf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>-0.20717</x1-m>
@@ -23669,7 +23538,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -23722,7 +23591,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -23775,7 +23644,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -23828,7 +23697,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -23881,7 +23750,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -23934,7 +23803,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -23987,7 +23856,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24040,7 +23909,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24093,7 +23962,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24131,18 +24000,18 @@
 			<object-name>atc_thrt.axis</object-name>
 		</axis>
 		<action>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/atc/thrt-all</property>
-                <value>1</value>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/atc/thrt-all</property>
+		<value>1</value>
 				<value>0</value>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
-                <script>setprop("sim/sound/knb1", 1);</script>
+		<script>setprop("sim/sound/knb1", 1);</script>
 			</binding>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24165,21 +24034,21 @@
 			<object-name>atc_sys.axis</object-name>
 		</axis>
 		<action>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/atc/system-knob</property>
-                <value>0</value>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/atc/system-knob</property>
+		<value>0</value>
 				<value>1</value>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
-                <command>nasal</command>
-                <script>
+		<command>nasal</command>
+		<script>
 					atc.transponderPanel.atcSwitch(getprop("controls/atc/system-knob") + 1);
 					setprop("sim/sound/knb1", 1);
 				</script>
-            </binding>
-        </action>
+	    </binding>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24202,19 +24071,19 @@
 			<object-name>atc_abv.axis</object-name>
 		</axis>
 		<action>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/atc/abv-blw</property>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/atc/abv-blw</property>
 				<value>-1</value>
-                <value>0</value>
+		<value>0</value>
 				<value>1</value>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
-                <script>setprop("sim/sound/knb1", 1);</script>
+		<script>setprop("sim/sound/knb1", 1);</script>
 			</binding>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24251,43 +24120,43 @@
 		</axis>
 		<property>controls/cockpit/atc-mode-knob-pos</property>
 		<increase>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/atc/mode-knob</property>
-                <value>0</value>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/atc/mode-knob</property>
+		<value>0</value>
 				<value>1</value>
 				<value>2</value>
 				<value>3</value>
 				<value>4</value>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
-                <command>nasal</command>
-                <script>
+		<command>nasal</command>
+		<script>
 					atc.transponderPanel.modeSwitch(getprop("controls/atc/mode-knob") + 1);
 					setprop("sim/sound/knb1", 1);
 				</script>
-            </binding>
-        </increase>
+	    </binding>
+	</increase>
 		<decrease>
-            <binding>
-                <command>property-cycle</command>
-                <property>controls/atc/mode-knob</property>
+	    <binding>
+		<command>property-cycle</command>
+		<property>controls/atc/mode-knob</property>
 				<value>4</value>
 				<value>3</value>
 				<value>2</value>
 				<value>1</value>
-                <value>0</value>
+		<value>0</value>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
-                <command>nasal</command>
-                <script>
+		<command>nasal</command>
+		<script>
 					atc.transponderPanel.modeSwitch(getprop("controls/atc/mode-knob") + 1);
 					setprop("sim/sound/knb1", 1);
 				</script>
-            </binding>
-        </decrease>
+	    </binding>
+	</decrease>
 		<hovered>
 			<binding>
 				<condition>
@@ -24312,9 +24181,9 @@
 		<action>
 			<button>0</button>
 			<binding>
-                <command>nasal</command>
-                <script>atc.transponderPanel.identSwitch();</script>
-            </binding>
+		<command>nasal</command>
+		<script>atc.transponderPanel.identSwitch();</script>
+	    </binding>
 			<binding>
 				<command>property-assign</command>
 				<property>controls/cockpit/atc-ident-translate</property>
@@ -24331,7 +24200,7 @@
 					<value>0.0</value>
 				</binding>
 			</mod-up>
-        </action>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -24576,7 +24445,7 @@
 		<type>knob</type>
 		<object-name>CockpitDoorSwitch</object-name>
 		<object-name>CockpitDoorSwitch.mark</object-name>
-        <property>controls/doors/doorc-switch-pos</property>
+	<property>controls/doors/doorc-switch-pos</property>
 		<drag-direction>vertical</drag-direction>
 		<drag-scale-px>15</drag-scale-px>
 		<factor>25</factor>
@@ -24696,7 +24565,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.retractSpeedbrake();</script>
+				<script>core.retractSpeedbrake();</script>
 			</binding>
 		</action>
 		<action>
@@ -24704,7 +24573,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.deploySpeedbrake();</script>
+				<script>core.deploySpeedbrake();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -24945,7 +24814,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -24986,7 +24855,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25056,7 +24925,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25121,7 +24990,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25226,7 +25095,7 @@
 					<property>controls/cockpit/blue-ovrd-guard</property>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -25334,7 +25203,7 @@
 					<property>controls/cockpit/fadec-gnd-pwr-1-guard</property>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -25441,7 +25310,7 @@
 					<property>controls/cockpit/fadec-gnd-pwr-2-guard</property>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -25509,31 +25378,31 @@
 			<object-name>audio_int_rad.axis.ovh</object-name>
 		</axis>
 		<action>
-            <binding>
-                <command>property-adjust</command>
+	    <binding>
+		<command>property-adjust</command>
 				<property>controls/audio/acp[2]/int-rad</property>
-                <min>0</min>
-                <max>2</max>
+		<min>0</min>
+		<max>2</max>
 				<wrap>false</wrap>
-            </binding>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </action>
-        <release>
-            <binding>
-                <command>property-adjust</command>
+	</action>
+	<release>
+	    <binding>
+		<command>property-adjust</command>
 				<property>controls/audio/acp[2]/int-rad</property>
 				<step>0</step>
-                <min>1</min>
-                <max>2</max>
-            </binding>
+		<min>1</min>
+		<max>2</max>
+	    </binding>
 			<binding>
 				<command>nasal</command>
 				<script>setprop("sim/sound/switch1", 1);</script>
 			</binding>
-        </release>
+	</release>
 		<hovered>
 			<binding>
 				<condition>
@@ -25559,7 +25428,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25640,7 +25509,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -25690,12 +25559,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>vhf1</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>vhf1</value>
 						</not-equals>
 						<greater-than-equals>
@@ -25707,7 +25576,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25727,12 +25596,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>vhf1</value>
 						</equals>
 						<greater-than-equals>
@@ -25790,12 +25659,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>vhf2</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>vhf2</value>
 						</not-equals>
 						<greater-than-equals>
@@ -25807,7 +25676,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25827,12 +25696,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>vhf2</value>
 						</equals>
 						<greater-than-equals>
@@ -25890,12 +25759,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>vhf3</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>vhf3</value>
 						</not-equals>
 						<greater-than-equals>
@@ -25907,7 +25776,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -25927,12 +25796,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>vhf3</value>
 						</equals>
 						<greater-than-equals>
@@ -25990,12 +25859,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>hf1</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>hf1</value>
 						</not-equals>
 						<greater-than-equals>
@@ -26007,7 +25876,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -26027,12 +25896,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>hf1</value>
 						</equals>
 						<greater-than-equals>
@@ -26090,12 +25959,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>hf2</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>hf2</value>
 						</not-equals>
 						<greater-than-equals>
@@ -26107,7 +25976,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -26127,12 +25996,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>hf2</value>
 						</equals>
 						<greater-than-equals>
@@ -26190,12 +26059,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>mech</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>mech</value>
 						</not-equals>
 						<greater-than-equals>
@@ -26207,7 +26076,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -26227,12 +26096,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>mech</value>
 						</equals>
 						<greater-than-equals>
@@ -26290,12 +26159,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value>att</value>
 				<condition>
 					<and>
 						<not-equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>att</value>
 						</not-equals>
 						<greater-than-equals>
@@ -26307,7 +26176,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -26327,12 +26196,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-assign</command>
-				<property>systems/audio/acp[2]/call_chan</property>
+				<property>systems/audio/acp[2]/transmitChannel</property>
 				<value></value>
 				<condition>
 					<and>
 						<equals>
-							<property>systems/audio/acp[2]/call_chan</property>
+							<property>systems/audio/acp[2]/transmitChannel</property>
 							<value>att</value>
 						</equals>
 						<greater-than-equals>
@@ -26400,7 +26269,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -26454,7 +26323,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">vhf1</value>
 					</equals>
 				</and>
@@ -26474,7 +26343,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">vhf2</value>
 					</equals>
 				</and>
@@ -26494,7 +26363,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">vhf3</value>
 					</equals>
 				</and>
@@ -26514,7 +26383,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">hf1</value>
 					</equals>
 				</and>
@@ -26534,7 +26403,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">hf2</value>
 					</equals>
 				</and>
@@ -26554,7 +26423,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">mech</value>
 					</equals>
 				</and>
@@ -26574,7 +26443,7 @@
 						<value>25</value>
 					</greater-than-equals>
 					<equals>
-						<property>systems/audio/acp[2]/call_chan</property>
+						<property>systems/audio/acp[2]/transmitChannel</property>
 						<value type="string">att</value>
 					</equals>
 				</and>
@@ -26610,7 +26479,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/vhf1-recive</property>
+				<property>controls/audio/acp[2]/vhf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -26654,7 +26523,7 @@
 		<object-name>audio_vhf1_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/vhf1-recive</property>
+				<property>controls/audio/acp[2]/vhf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -26668,7 +26537,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/vhf2-recive</property>
+				<property>controls/audio/acp[2]/vhf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -26712,7 +26581,7 @@
 		<object-name>audio_vhf2_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/vhf2-recive</property>
+				<property>controls/audio/acp[2]/vhf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -26726,7 +26595,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/vhf3-recive</property>
+				<property>controls/audio/acp[2]/vhf3-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -26770,7 +26639,7 @@
 		<object-name>audio_vhf3_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/vhf3-recive</property>
+				<property>controls/audio/acp[2]/vhf3-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -26784,7 +26653,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/hf1-recive</property>
+				<property>controls/audio/acp[2]/hf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -26828,7 +26697,7 @@
 		<object-name>audio_hf1_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/hf1-recive</property>
+				<property>controls/audio/acp[2]/hf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -26842,7 +26711,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/hf2-recive</property>
+				<property>controls/audio/acp[2]/hf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -26886,7 +26755,7 @@
 		<object-name>audio_hf2_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/hf2-recive</property>
+				<property>controls/audio/acp[2]/hf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -26900,7 +26769,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/int-recive</property>
+				<property>controls/audio/acp[2]/int-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -26944,7 +26813,7 @@
 		<object-name>audio_int_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/int-recive</property>
+				<property>controls/audio/acp[2]/int-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -26958,7 +26827,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/cab-recive</property>
+				<property>controls/audio/acp[2]/cab-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27002,7 +26871,7 @@
 		<object-name>audio_cab_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/cab-recive</property>
+				<property>controls/audio/acp[2]/cab-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27016,7 +26885,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/pa-recive</property>
+				<property>controls/audio/acp[2]/pa-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27060,7 +26929,7 @@
 		<object-name>audio_pa_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/pa-recive</property>
+				<property>controls/audio/acp[2]/pa-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27074,7 +26943,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/vor1-recive</property>
+				<property>controls/audio/acp[2]/vor1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27118,7 +26987,7 @@
 		<object-name>audio_vor1_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/vor1-recive</property>
+				<property>controls/audio/acp[2]/vor1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27133,7 +27002,7 @@
 
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/vor2-recive</property>
+				<property>controls/audio/acp[2]/vor2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27179,7 +27048,7 @@
 		<object-name>audio_vor2_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/vor2-recive</property>
+				<property>controls/audio/acp[2]/vor2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27193,7 +27062,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/mkr-recive</property>
+				<property>controls/audio/acp[2]/mkr-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27237,7 +27106,7 @@
 		<object-name>audio_mkr_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/mkr-recive</property>
+				<property>controls/audio/acp[2]/mkr-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27251,7 +27120,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/ils-recive</property>
+				<property>controls/audio/acp[2]/ils-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27295,7 +27164,7 @@
 		<object-name>audio_ils_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/ils-recive</property>
+				<property>controls/audio/acp[2]/ils-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27309,7 +27178,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/mls-recive</property>
+				<property>controls/audio/acp[2]/mls-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27353,7 +27222,7 @@
 		<object-name>audio_mls_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/mls-recive</property>
+				<property>controls/audio/acp[2]/mls-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27368,7 +27237,7 @@
 
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/adf1-recive</property>
+				<property>controls/audio/acp[2]/adf1-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27414,7 +27283,7 @@
 		<object-name>audio_adf1_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/adf1-recive</property>
+				<property>controls/audio/acp[2]/adf1-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27428,7 +27297,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>property-toggle</command>
-				<property>controls/audio/acp[2]/adf2-recive</property>
+				<property>controls/audio/acp[2]/adf2-receive</property>
 			</binding>
 		</action>
 		<action>
@@ -27472,7 +27341,7 @@
 		<object-name>audio_adf2_glare.ovh</object-name>
 		<condition>
 			<or>
-				<property>controls/audio/acp[2]/adf2-recive</property>
+				<property>controls/audio/acp[2]/adf2-receive</property>
 				<property>controls/switches/annun-test</property>
 			</or>
 		</condition>
@@ -27483,7 +27352,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf1.ovh</object-name>
 		<object-name>audio_vhf1_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/vhf1-recive</property>
+		<property>controls/audio/acp[2]/vhf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27511,7 +27380,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf2.ovh</object-name>
 		<object-name>audio_vhf2_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/vhf2-recive</property>
+		<property>controls/audio/acp[2]/vhf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27539,7 +27408,7 @@
 		<type>translate</type>
 		<object-name>audio_vhf3.ovh</object-name>
 		<object-name>audio_vhf3_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/vhf3-recive</property>
+		<property>controls/audio/acp[2]/vhf3-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27567,7 +27436,7 @@
 		<type>translate</type>
 		<object-name>audio_hf1.ovh</object-name>
 		<object-name>audio_hf1_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/hf1-recive</property>
+		<property>controls/audio/acp[2]/hf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27595,7 +27464,7 @@
 		<type>translate</type>
 		<object-name>audio_hf2.ovh</object-name>
 		<object-name>audio_hf2_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/hf2-recive</property>
+		<property>controls/audio/acp[2]/hf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27623,7 +27492,7 @@
 		<type>translate</type>
 		<object-name>audio_int.ovh</object-name>
 		<object-name>audio_int_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/int-recive</property>
+		<property>controls/audio/acp[2]/int-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27651,7 +27520,7 @@
 		<type>translate</type>
 		<object-name>audio_cab.ovh</object-name>
 		<object-name>audio_cab_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/cab-recive</property>
+		<property>controls/audio/acp[2]/cab-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27679,7 +27548,7 @@
 		<type>translate</type>
 		<object-name>audio_pa_rot.ovh</object-name>
 		<object-name>audio_pa_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/pa-recive</property>
+		<property>controls/audio/acp[2]/pa-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27707,7 +27576,7 @@
 		<type>translate</type>
 		<object-name>audio_vor1.ovh</object-name>
 		<object-name>audio_vor1_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/vor1-recive</property>
+		<property>controls/audio/acp[2]/vor1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27735,7 +27604,7 @@
 		<type>translate</type>
 		<object-name>audio_vor2.ovh</object-name>
 		<object-name>audio_vor2_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/vor2-recive</property>
+		<property>controls/audio/acp[2]/vor2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27763,7 +27632,7 @@
 		<type>translate</type>
 		<object-name>audio_mkr.ovh</object-name>
 		<object-name>audio_mkr_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/mkr-recive</property>
+		<property>controls/audio/acp[2]/mkr-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27791,7 +27660,7 @@
 		<type>translate</type>
 		<object-name>audio_ils.ovh</object-name>
 		<object-name>audio_ils_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/ils-recive</property>
+		<property>controls/audio/acp[2]/ils-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27819,7 +27688,7 @@
 		<type>translate</type>
 		<object-name>audio_mls.ovh</object-name>
 		<object-name>audio_mls_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/mls-recive</property>
+		<property>controls/audio/acp[2]/mls-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27847,7 +27716,7 @@
 		<type>translate</type>
 		<object-name>audio_adf1.ovh</object-name>
 		<object-name>audio_adf1_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/adf1-recive</property>
+		<property>controls/audio/acp[2]/adf1-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27875,7 +27744,7 @@
 		<type>translate</type>
 		<object-name>audio_adf2.ovh</object-name>
 		<object-name>audio_adf2_glare.ovh</object-name>
-		<property>controls/audio/acp[2]/adf2-recive</property>
+		<property>controls/audio/acp[2]/adf2-receive</property>
 		<factor>-0.0025</factor>
 		<axis>
 			<x1-m>0.369388</x1-m>
@@ -27902,24 +27771,24 @@
 	<!-- Reading Light -->
 	<animation>
 		<type>knob</type>
-        <object-name>LReadingLtKnb</object-name>
+	<object-name>LReadingLtKnb</object-name>
 		<object-name>LReadingLtKnb.mark</object-name>
-        <property>controls/lighting/reading-light-left-knb</property>
+	<property>controls/lighting/reading-light-left-knb</property>
 		<factor>180</factor>
 		<offset-deg>-90</offset-deg>
-        <axis>
+	<axis>
 			<object-name>flood_lt_main.axis.005</object-name>
 		</axis>
-        <action>
-            <binding>
-                <command>property-adjust</command>
-                <property>controls/lighting/reading-light-left-knb</property>
-                <factor>0.05</factor>
-                <min>0</min>
-                <max>1</max>                
-                <wrap>false</wrap>
-            </binding>
-        </action>
+	<action>
+	    <binding>
+		<command>property-adjust</command>
+		<property>controls/lighting/reading-light-left-knb</property>
+		<factor>0.05</factor>
+		<min>0</min>
+		<max>1</max>		
+		<wrap>false</wrap>
+	    </binding>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -27934,24 +27803,24 @@
 	
 	<animation>
 		<type>knob</type>
-        <object-name>RReadingLtKnb</object-name>
+	<object-name>RReadingLtKnb</object-name>
 		<object-name>RReadingLtKnb.mark</object-name>
-        <property>controls/lighting/reading-light-right-knb</property>
+	<property>controls/lighting/reading-light-right-knb</property>
 		<factor>180</factor>
 		<offset-deg>-90</offset-deg>
-        <axis>
+	<axis>
 			<object-name>flood_lt_main.axis.001</object-name>
 		</axis>
-        <action>
-            <binding>
-                <command>property-adjust</command>
-                <property>controls/lighting/reading-light-right-knb</property>
-                <factor>0.05</factor>
-                <min>0</min>
-                <max>1</max>                
-                <wrap>false</wrap>
-            </binding>
-        </action>
+	<action>
+	    <binding>
+		<command>property-adjust</command>
+		<property>controls/lighting/reading-light-right-knb</property>
+		<factor>0.05</factor>
+		<min>0</min>
+		<max>1</max>		
+		<wrap>false</wrap>
+	    </binding>
+	</action>
 		<hovered>
 			<binding>
 				<condition>
@@ -28227,7 +28096,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -28389,7 +28258,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -28863,7 +28732,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -28948,7 +28817,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29384,7 +29253,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29464,7 +29333,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29544,7 +29413,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29625,7 +29494,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29688,7 +29557,7 @@
 		<increase>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.increaseManVS();</script>
+				<script>core.increaseManVS();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29699,7 +29568,7 @@
 		<decrease>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.decreaseManVS();</script>
+				<script>core.decreaseManVS();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29750,7 +29619,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -29846,7 +29715,7 @@
 					</equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -29994,20 +29863,14 @@
 		<type>select</type>
 		<object-name>IR1Btn1F</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/ir-1-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ir1-fault</property>
 		</condition>
 	</animation>
 	<animation>
 		<type>select</type>
 		<object-name>IR1Btn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/ir-1-off</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ir1-off</property>
 		</condition>
 	</animation>
 
@@ -30067,20 +29930,14 @@
 		<type>select</type>
 		<object-name>IR2Btn1F</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/ir-2-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ir2-fault</property>
 		</condition>
 	</animation>
 	<animation>
 		<type>select</type>
 		<object-name>IR2Btn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/ir-2-off</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ir2-off</property>
 		</condition>
 	</animation>
 
@@ -30140,20 +29997,14 @@
 		<type>select</type>
 		<object-name>IR3Btn1F</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/ir-3-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ir3-fault</property>
 		</condition>
 	</animation>
 	<animation>
 		<type>select</type>
 		<object-name>IR3Btn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/ir-3-off</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ir3-off</property>
 		</condition>
 	</animation>
 
@@ -30162,10 +30013,7 @@
 		<type>select</type>
 		<object-name>IrsOnBatLightOB</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/on-bat</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/irs-on-bat</property>
 		</condition>
 	</animation>
 
@@ -30190,7 +30038,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -30237,10 +30085,7 @@
 		<type>select</type>
 		<object-name>ADR1Btn1F</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/adr-1-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/adr1-fault</property>
 		</condition>
 	</animation>
 	
@@ -30248,10 +30093,7 @@
 		<type>select</type>
 		<object-name>ADR1Btn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/adr-1-off</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/adr1-off</property>
 		</condition>
 	</animation>
 
@@ -30276,7 +30118,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -30323,10 +30165,7 @@
 		<type>select</type>
 		<object-name>ADR2Btn1F</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/adr-2-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/adr2-fault</property>
 		</condition>
 	</animation>
 	
@@ -30334,10 +30173,7 @@
 		<type>select</type>
 		<object-name>ADR2Btn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/adr-2-off</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/adr2-off</property>
 		</condition>
 	</animation>
 
@@ -30362,7 +30198,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -30409,10 +30245,7 @@
 		<type>select</type>
 		<object-name>ADR3Btn1F</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/adr-3-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/adr3-fault</property>
 		</condition>
 	</animation>
 	
@@ -30420,10 +30253,7 @@
 		<type>select</type>
 		<object-name>ADR3Btn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/navigation/adirscp/lights/adr-3-off</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/adr3-off</property>
 		</condition>
 	</animation>
 	
@@ -30472,7 +30302,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -30725,7 +30555,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -30811,7 +30641,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>=
 			<mod-up>
 				<binding>
@@ -31012,7 +30842,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -31082,7 +30912,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -31201,7 +31031,7 @@
 					</greater-than-equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.CVR_test();</script>
+				<script>core.CVR_test();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -31251,7 +31081,7 @@
 					</greater-than-equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.MechCallFunc();</script>
+				<script>core.MechCallFunc();</script>
 			</binding>
 			<binding>
 				<command>nasal</command>
@@ -31310,7 +31140,7 @@
 					</greater-than-equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.CabinCallFunc();</script>
+				<script>core.CabinCallFunc();</script>
 			</binding>
 			<binding>
 				<command>nasal</command>
@@ -31369,7 +31199,7 @@
 					</greater-than-equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.CabinCallFunc();</script>
+				<script>core.CabinCallFunc();</script>
 			</binding>
 			<binding>
 				<command>nasal</command>
@@ -31428,7 +31258,7 @@
 					</greater-than-equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.CabinCallFunc();</script>
+				<script>core.CabinCallFunc();</script>
 			</binding>
 			<binding>
 				<command>nasal</command>
@@ -31537,7 +31367,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -31620,7 +31450,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -31692,28 +31522,7 @@
 		<type>material</type>
 		<object-name>firebtn1</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>systems/fire/engine1/warning-active</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<or>
-					<!-- 35LP -->
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-si-bus</property>
-						<value>110</value>
-					</greater-than-equals>
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-ess-shed</property>
-						<value>110</value>
-					</greater-than-equals>
-					<!-- 37LP -->
-					<greater-than>
-						<property>/systems/electrical/bus/ac-1</property>
-						<value>110</value>
-					</greater-than>
-				</or>
-			</and>
+			<property>/controls/indicators/fire-eng-1-button</property>
 		</condition>
 		<emission>
 			<red>1.0</red>
@@ -31739,7 +31548,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -31811,28 +31620,7 @@
 		<type>material</type>
 		<object-name>firebtnapu</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>systems/fire/apu/warning-active</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<or>
-					<!-- 35LP -->
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-si-bus</property>
-						<value>110</value>
-					</greater-than-equals>
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-ess-shed</property>
-						<value>110</value>
-					</greater-than-equals>
-					<!-- 37LP -->
-					<greater-than>
-						<property>/systems/electrical/bus/ac-1</property>
-						<value>110</value>
-					</greater-than>
-				</or>
-			</and>
+			<property>/controls/indicators/fire-apu-button</property>
 		</condition>
 		<emission>
 			<red>1.0</red>
@@ -31858,7 +31646,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -31930,28 +31718,7 @@
 		<type>material</type>
 		<object-name>firebtn2</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>systems/fire/engine2/warning-active</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<or>
-					<!-- 35LP -->
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-si-bus</property>
-						<value>110</value>
-					</greater-than-equals>
-					<greater-than-equals>
-						<property>systems/electrical/bus/ac-ess-shed</property>
-						<value>110</value>
-					</greater-than-equals>
-					<!-- 37LP -->
-					<greater-than>
-						<property>/systems/electrical/bus/ac-1</property>
-						<value>110</value>
-					</greater-than>
-				</or>
-			</and>
+			<property>/controls/indicators/fire-eng-2-button</property>
 		</condition>
 		<emission>
 			<red>1.0</red>
@@ -31966,23 +31733,7 @@
 		<type>select</type>
 		<object-name>Eng1FireAgt1Btn1S</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>controls/engines/engine[0]/fire-btn</property>
-					<property>controls/fire/test-btn-1</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<or>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-hot-1</property>
-						<value>25</value>
-					</greater-than-equals>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-hot-2</property>
-						<value>25</value>
-					</greater-than-equals>
-				</or>
-			</and>
+			<property>/controls/indicators/fire-eng-1-agent-1-squib</property>
 		</condition>
 	</animation>
 	
@@ -31990,17 +31741,7 @@
 		<type>select</type>
 		<object-name>Eng1FireAgt2Btn1S</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>controls/engines/engine[0]/fire-btn</property>
-					<property>controls/fire/test-btn-1</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<greater-than-equals>
-					<property>systems/electrical/bus/dc-2</property>
-					<value>25</value>
-				</greater-than-equals>
-			</and>
+			<property>/controls/indicators/fire-eng-1-agent-2-squib</property>
 		</condition>
 	</animation>
 
@@ -32008,11 +31749,7 @@
 		<type>select</type>
 		<object-name>Eng1FireAgt1Btn2D</object-name>
 		<condition>
-			<or>
-				<property>systems/fire/engine1/disch1</property>
-				<property>controls/fire/test-btn-1</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fire-eng-1-agent-1-disch</property>
 		</condition>
 	</animation>
 
@@ -32020,11 +31757,7 @@
 		<type>select</type>
 		<object-name>Eng1FireAgt2Btn2D</object-name>
 		<condition>
-			<or>
-				<property>systems/fire/engine1/disch2</property>
-				<property>controls/fire/test-btn-1</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fire-eng-1-agent-2-disch</property>
 		</condition>
 	</animation>
 
@@ -32032,11 +31765,7 @@
 		<type>select</type>
 		<object-name>APUFireAgtBtn1S</object-name>
 		<condition>
-			<or>
-				<property>controls/apu/fire-btn</property>
-				<property>controls/fire/apu-test-btn</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fire-apu-agent-squib</property>
 		</condition>
 	</animation>
 
@@ -32044,11 +31773,7 @@
 		<type>select</type>
 		<object-name>APUFireAgtBtn2D</object-name>
 		<condition>
-			<or>
-				<property>systems/fire/apu/disch</property>
-				<property>controls/fire/apu-test-btn</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fire-apu-agent-disch</property>
 		</condition>
 	</animation>
 
@@ -32056,23 +31781,7 @@
 		<type>select</type>
 		<object-name>Eng2FireAgt1Btn1S</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>controls/engines/engine[1]/fire-btn</property>
-					<property>controls/fire/test-btn-2</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<or>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-hot-1</property>
-						<value>25</value>
-					</greater-than-equals>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-hot-2</property>
-						<value>25</value>
-					</greater-than-equals>
-				</or>
-			</and>
+			<property>/controls/indicators/fire-eng-2-agent-1-squib</property>
 		</condition>
 	</animation>
 	
@@ -32080,17 +31789,7 @@
 		<type>select</type>
 		<object-name>Eng2FireAgt2Btn1S</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>controls/engines/engine[1]/fire-btn</property>
-					<property>controls/fire/test-btn-2</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<greater-than-equals>
-					<property>systems/electrical/bus/dc-2</property>
-					<value>25</value>
-				</greater-than-equals>
-			</and>
+			<property>/controls/indicators/fire-eng-2-agent-2-squib</property>
 		</condition>
 	</animation>
 
@@ -32098,11 +31797,7 @@
 		<type>select</type>
 		<object-name>Eng2FireAgt1Btn2D</object-name>
 		<condition>
-			<or>
-				<property>systems/fire/engine2/disch1</property>
-				<property>controls/fire/test-btn-2</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fire-eng-2-agent-1-disch</property>
 		</condition>
 	</animation>
 
@@ -32110,11 +31805,7 @@
 		<type>select</type>
 		<object-name>Eng2FireAgt2Btn2D</object-name>
 		<condition>
-			<or>
-				<property>systems/fire/engine2/disch2</property>
-				<property>controls/fire/test-btn-2</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fire-eng-2-agent-2-disch</property>
 		</condition>
 	</animation>
 	
@@ -32155,7 +31846,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -32223,7 +31914,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -32279,7 +31970,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<mod-up>
 				<binding>
@@ -32339,7 +32030,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32393,7 +32084,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32447,7 +32138,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32507,7 +32198,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32561,7 +32252,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32610,7 +32301,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32657,10 +32348,7 @@
 		<type>select</type>
 		<object-name>GreenEngPump21F</object-name>
 		<condition>
-			<or>
-				<property>systems/hydraulic/lights/green-edp-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-green-eng-pump-fault</property>
 		</condition>
 	</animation>
 
@@ -32668,10 +32356,7 @@
 		<type>select</type>
 		<object-name>GreenEngPump22O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/hydraulic/switches/green-edp</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-green-eng-pump-off</property>
 		</condition>
 	</animation>
 
@@ -32689,7 +32374,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32789,7 +32474,7 @@
 					<property>controls/OH/protectors/blueelec</property>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -32873,10 +32558,7 @@
 		<type>select</type>
 		<object-name>BlueElecPump1F</object-name>
 		<condition>
-			<or>
-				<property>systems/hydraulic/lights/blue-elec-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-blue-elec-pump-fault</property>
 		</condition>
 	</animation>
 
@@ -32884,10 +32566,7 @@
 		<type>select</type>
 		<object-name>BlueElecPump2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/hydraulic/switches/blue-elec</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-blue-elec-pump-off</property>
 		</condition>
 	</animation>
 
@@ -32905,7 +32584,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -32952,10 +32631,7 @@
 		<type>select</type>
 		<object-name>PTU21F</object-name>
 		<condition>
-			<or>
-				<property>systems/hydraulic/lights/ptu-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-ptu-fault</property>
 		</condition>
 	</animation>
 
@@ -32963,10 +32639,7 @@
 		<type>select</type>
 		<object-name>PTU22O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/hydraulic/switches/ptu</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-ptu-off</property>
 		</condition>
 	</animation>
 
@@ -32984,7 +32657,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33015,10 +32688,7 @@
 		<type>select</type>
 		<object-name>YellowEngPump1F</object-name>
 		<condition>
-			<or>
-				<property>systems/hydraulic/lights/yellow-edp-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-yellow-eng-pump-fault</property>
 		</condition>
 	</animation>
 
@@ -33026,10 +32696,7 @@
 		<type>select</type>
 		<object-name>YellowEngPump2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/hydraulic/switches/yellow-edp</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-yellow-eng-pump-off</property>
 		</condition>
 	</animation>
 	
@@ -33063,7 +32730,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33094,10 +32761,7 @@
 		<type>select</type>
 		<object-name>YellowElecPump1F</object-name>
 		<condition>
-			<or>
-				<property>systems/hydraulic/lights/yellow-elec-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-yellow-elec-pump-fault</property>
 		</condition>
 	</animation>
 
@@ -33105,10 +32769,7 @@
 		<type>select</type>
 		<object-name>YellowElecPump2O</object-name>
 		<condition>
-			<or>
-				<property>controls/hydraulic/switches/yellow-elec</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/hyd-yellow-elec-pump-on</property>
 		</condition>
 	</animation>
 	
@@ -33149,7 +32810,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33180,13 +32841,7 @@
 		<type>select</type>
 		<object-name>LFuelTank1Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/failures/fuel/left-tank-pump-1</property>
-					<property>controls/fuel/switches/pump-left-1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-l1-fault</property>
 		</condition>
 	</animation>
 	
@@ -33194,10 +32849,7 @@
 		<type>select</type>
 		<object-name>LFuelTank1Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/pump-left-1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-l1-off</property>
 		</condition>
 	</animation>
 	
@@ -33237,7 +32889,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33268,13 +32920,7 @@
 		<type>select</type>
 		<object-name>LFuelTank2Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/failures/fuel/left-tank-pump-2</property>
-					<property>controls/fuel/switches/pump-left-2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-l2-fault</property>
 		</condition>
 	</animation>
 	
@@ -33282,10 +32928,7 @@
 		<type>select</type>
 		<object-name>LFuelTank2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/pump-left-2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-l2-off</property>
 		</condition>
 	</animation>
 	
@@ -33325,7 +32968,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33356,13 +32999,7 @@
 		<type>select</type>
 		<object-name>CFuelTank1Btn1F</object-name>
 		<condition>
-			<or>
-				<and>>
-					<property>systems/failures/fuel/center-tank-pump-1</property>
-					<property>controls/fuel/switches/pump-center-1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-cl-fault</property>
 		</condition>
 	</animation>
 	
@@ -33370,10 +33007,7 @@
 		<type>select</type>
 		<object-name>CFuelTank1Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/pump-center-1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-cl-off</property>
 		</condition>
 	</animation>
 	
@@ -33413,7 +33047,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33444,13 +33078,7 @@
 		<type>select</type>
 		<object-name>FuelModeBtn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fuel/mode-fault</property>
-					<property>controls/fuel/switches/center-mode</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-mode-fault</property>
 		</condition>
 	</animation>
 	
@@ -33458,10 +33086,7 @@
 		<type>select</type>
 		<object-name>FuelModeBtn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/center-mode</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-mode-man</property>
 		</condition>
 	</animation>
 	
@@ -33501,7 +33126,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33532,13 +33157,7 @@
 		<type>select</type>
 		<object-name>FuelXFeedBtn1O</object-name>
 		<condition>
-			<or>
-				<equals>
-					<property>systems/fuel/valves/crossfeed-valve</property>
-					<value>1</value>
-				</equals>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-x-feed-open</property>
 		</condition>
 	</animation>
 	
@@ -33546,10 +33165,7 @@
 		<type>select</type>
 		<object-name>FuelXFeedBtn2O</object-name>
 		<condition>
-			<or>
-				<property>controls/fuel/switches/crossfeed</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-x-feed-on</property>
 		</condition>
 	</animation>
 	
@@ -33589,7 +33205,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33620,13 +33236,7 @@
 		<type>select</type>
 		<object-name>CFuelTank2Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/failures/fuel/center-tank-pump-2</property>
-					<property>controls/fuel/switches/pump-center-2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-cr-fault</property>
 		</condition>
 	</animation>
 	
@@ -33634,10 +33244,7 @@
 		<type>select</type>
 		<object-name>CFuelTank2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/pump-center-2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-cr-off</property>
 		</condition>
 	</animation>
 	
@@ -33677,7 +33284,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33708,13 +33315,7 @@
 		<type>select</type>
 		<object-name>RFuelTank1Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/failures/fuel/right-tank-pump-1</property>
-					<property>controls/fuel/switches/pump-right-1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-r1-fault</property>
 		</condition>
 	</animation>
 	
@@ -33722,10 +33323,7 @@
 		<type>select</type>
 		<object-name>RFuelTank1Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/pump-right-1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-r1-off</property>
 		</condition>
 	</animation>
 	
@@ -33765,7 +33363,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -33796,13 +33394,7 @@
 		<type>select</type>
 		<object-name>RFuelTank2Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/failures/fuel/right-tank-pump-2</property>
-					<property>controls/fuel/switches/pump-right-2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-r2-fault</property>
 		</condition>
 	</animation>
 	
@@ -33810,10 +33402,7 @@
 		<type>select</type>
 		<object-name>RFuelTank2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fuel/switches/pump-right-2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fuel-tank-r2-off</property>
 		</condition>
 	</animation>
 	
@@ -34033,7 +33622,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34118,7 +33707,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34242,7 +33831,7 @@
 					<property>controls/OH/protectors/ramair</property>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34318,7 +33907,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34403,7 +33992,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34482,7 +34071,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34567,7 +34156,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34647,7 +34236,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34699,7 +34288,7 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34727,6 +34316,14 @@
 	</animation>
 	
 	<animation>
+		<type>select</type>
+		<object-name>CommercialBtn2O</object-name>
+		<condition>
+			<property>/controls/indicators/commercial-off</property>
+		</condition>
+	</animation>
+	
+	<animation>
 		<type>translate</type>
 		<object-name>CommercialBtn</object-name>
 		<object-name>CommercialBtn2O</object-name>
@@ -34745,13 +34342,7 @@
 		<type>select</type>
 		<object-name>GalleyPwrBtn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/electrical/light/galley-fault</property>
-					<property>controls/electrical/switches/galley</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/galley-fault</property>
 		</condition>
 	</animation>
 
@@ -34759,10 +34350,7 @@
 		<type>select</type>
 		<object-name>GalleyPwrBtn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/galley</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/galley-off</property>
 		</condition>
 	</animation>
 
@@ -34780,7 +34368,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34827,13 +34415,7 @@
 		<type>select</type>
 		<object-name>BatteryBtn11F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/electrical/light/bat-1-fault</property>
-					<property>controls/electrical/switches/bat-1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/bat1-fault</property>
 		</condition>
 	</animation>
 
@@ -34841,10 +34423,7 @@
 		<type>select</type>
 		<object-name>BatteryBtn12O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/bat-1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/bat1-off</property>
 		</condition>
 	</animation>
 
@@ -34862,7 +34441,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -34909,13 +34488,7 @@
 		<type>select</type>
 		<object-name>BatteryBtn21F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/electrical/light/bat-2-fault</property>
-					<property>controls/electrical/switches/bat-2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/bat2-fault</property>
 		</condition>
 	</animation>
 
@@ -34923,10 +34496,7 @@
 		<type>select</type>
 		<object-name>BatteryBtn22O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/bat-2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/bat2-off</property>
 		</condition>
 	</animation>
 	
@@ -35030,10 +34600,7 @@
 		<type>select</type>
 		<object-name>IDG1Btn1F</object-name>
 		<condition>
-			<or>
-				<property>systems/electrical/light/idg-1-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/idg1-fault</property>
 		</condition>
 	</animation>
 
@@ -35054,7 +34621,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35101,13 +34668,7 @@
 		<type>select</type>
 		<object-name>Gen1Btn1F</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>systems/electrical/light/gen-1-fault</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<property>/systems/electrical/sources/idg-1/gcu-1-powered</property>
-			</and>
+			<property>/controls/indicators/gen1-fault</property>
 		</condition>
 	</animation>
 
@@ -35115,10 +34676,7 @@
 		<type>select</type>
 		<object-name>Gen1Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/gen-1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/gen1-off</property>
 		</condition>
 	</animation>
 
@@ -35148,7 +34706,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35195,10 +34753,7 @@
 		<type>select</type>
 		<object-name>ACESSFeedBtn1F</object-name>
 		<condition>
-			<or>
-				<property>systems/electrical/light/ac-ess-feed-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ac-ess-feed-fault</property>
 		</condition>
 	</animation>
 
@@ -35206,10 +34761,7 @@
 		<type>select</type>
 		<object-name>ACESSFeedBtn2A</object-name>
 		<condition>
-			<or>
-				<property>controls/electrical/switches/ac-ess-feed</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ac-ess-feed-alt</property>
 		</condition>
 	</animation>
 
@@ -35230,7 +34782,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35277,13 +34829,7 @@
 		<type>select</type>
 		<object-name>APUGenBtn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/electrical/light/apu-fault</property>
-					<property>controls/electrical/switches/apu</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/apu-gen-fault</property>
 		</condition>
 	</animation>
 
@@ -35291,10 +34837,7 @@
 		<type>select</type>
 		<object-name>APUGenBtn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/apu</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/apu-gen-off</property>
 		</condition>
 	</animation>
 
@@ -35323,7 +34866,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35369,10 +34912,7 @@
 		<type>select</type>
 		<object-name>BusTieBtn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/bus-tie</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/bustie-off</property>
 		</condition>
 	</animation>
 
@@ -35396,7 +34936,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35443,15 +34983,7 @@
 		<type>select</type>
 		<object-name>ExtPwrBtn1A</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>controls/electrical/switches/ground-cart</property>
-					<not>
-						<property>controls/electrical/switches/ext-pwr</property>
-					</not>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/ext-pwr-avail</property>
 		</condition>
 	</animation>
 	
@@ -35459,16 +34991,7 @@
 		<type>select</type>
 		<object-name>ExtPwrBtn2O</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>systems/electrical/relay/ext-epc/contact-pos</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<greater-than-equals>
-					<property>systems/electrical/bus/ac-ess</property>
-					<value>110</value>
-				</greater-than-equals>
-			</and>
+			<property>/controls/indicators/ext-pwr-on</property>
 		</condition>
 	</animation>
 
@@ -35489,7 +35012,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35536,13 +35059,7 @@
 		<type>select</type>
 		<object-name>Gen2Btn1F</object-name>
 		<condition>
-			<and>
-				<or>
-					<property>systems/electrical/light/gen-2-fault</property>
-					<property>controls/switches/annun-test</property>
-				</or>
-				<property>/systems/electrical/sources/idg-2/gcu-2-powered</property>
-			</and>
+			<property>/controls/indicators/gen2-fault</property>
 		</condition>
 	</animation>
 
@@ -35550,10 +35067,7 @@
 		<type>select</type>
 		<object-name>Gen2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/electrical/switches/gen-2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/gen2-off</property>
 		</condition>
 	</animation>
 	
@@ -35656,10 +35170,7 @@
 		<type>select</type>
 		<object-name>IDG2Btn1F</object-name>
 		<condition>
-			<or>
-				<property>systems/electrical/light/idg-2-fault</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/idg1-fault</property>
 		</condition>
 	</animation>
 	
@@ -35686,7 +35197,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35733,13 +35244,7 @@
 		<type>select</type>
 		<object-name>ELAC1Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/elac1-fault</property>
-					<property>controls/fctl/switches/elac1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/elac1-fault</property>
 		</condition>
 	</animation>
 
@@ -35747,10 +35252,7 @@
 		<type>select</type>
 		<object-name>ELAC1Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/elac1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/elac1-off</property>
 		</condition>
 	</animation>
 
@@ -35775,7 +35277,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35822,13 +35324,7 @@
 		<type>select</type>
 		<object-name>SEC1Btn1F.001</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/sec1-fault</property>
-					<property>controls/fctl/switches/sec1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/sec1-fault</property>
 		</condition>
 	</animation>
 
@@ -35836,10 +35332,7 @@
 		<type>select</type>
 		<object-name>SEC1Btn2O.001</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/sec1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/sec1-off</property>
 		</condition>
 	</animation>
 
@@ -35864,7 +35357,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -35911,13 +35404,7 @@
 		<type>select</type>
 		<object-name>FAC1Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/fac1-fault</property>
-					<property>controls/fctl/switches/fac1</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fac1-fault</property>
 		</condition>
 	</animation>
 
@@ -35925,10 +35412,7 @@
 		<type>select</type>
 		<object-name>FAC1Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/fac1</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fac1-off</property>
 		</condition>
 	</animation>
 
@@ -35953,7 +35437,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36000,13 +35484,7 @@
 		<type>select</type>
 		<object-name>ELAC2Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/elac2-fault</property>
-					<property>controls/fctl/switches/elac2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/elac2-fault</property>
 		</condition>
 	</animation>
 
@@ -36014,10 +35492,7 @@
 		<type>select</type>
 		<object-name>ELAC2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/elac2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/elac2-off</property>
 		</condition>
 	</animation>
 
@@ -36042,7 +35517,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36089,13 +35564,7 @@
 		<type>select</type>
 		<object-name>SEC2Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/sec2-fault</property>
-					<property>controls/fctl/switches/sec2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/sec2-fault</property>
 		</condition>
 	</animation>
 
@@ -36103,10 +35572,7 @@
 		<type>select</type>
 		<object-name>SEC2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/sec2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/sec2-off</property>
 		</condition>
 	</animation>
 
@@ -36131,7 +35597,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36178,13 +35644,7 @@
 		<type>select</type>
 		<object-name>SEC3Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/sec3-fault</property>
-					<property>controls/fctl/switches/sec3</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/sec3-fault</property>
 		</condition>
 	</animation>
 
@@ -36192,10 +35652,7 @@
 		<type>select</type>
 		<object-name>SEC3Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/sec3</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/sec3-off</property>
 		</condition>
 	</animation>
 
@@ -36220,7 +35677,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36267,13 +35724,7 @@
 		<type>select</type>
 		<object-name>FAC2Btn1F</object-name>
 		<condition>
-			<or>
-				<and>
-					<property>systems/fctl/lights/fac2-fault</property>
-					<property>controls/fctl/switches/fac2</property>
-				</and>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fac2-fault</property>
 		</condition>
 	</animation>
 
@@ -36281,10 +35732,7 @@
 		<type>select</type>
 		<object-name>FAC2Btn2O</object-name>
 		<condition>
-			<or>
-				<not><property>controls/fctl/switches/fac2</property></not>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<property>/controls/indicators/fac2-off</property>
 		</condition>
 	</animation>
 	
@@ -36356,7 +35804,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -36407,7 +35855,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36469,7 +35917,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36530,7 +35978,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36591,7 +36039,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<command>property-assign</command>
@@ -36755,7 +36203,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -36804,7 +36252,7 @@
 			</binding>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding><binding>
 				<command>property-assign</command>
 				<property>controls/cockpit/cargo-fire-test-translate</property>
@@ -36879,7 +36327,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -37011,7 +36459,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -37074,7 +36522,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -37136,7 +36584,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -37200,7 +36648,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -37230,6 +36678,22 @@
 			<z2-m>0.949416</z2-m>
 		</axis>
 	</animation>
+
+	<animation>
+		<type>pick</type>
+		<object-name>CargoHotAirBtn2O</object-name>
+		<condition>
+			<property>/controls/indicators/cargo-hot-air-off</property>
+		</condition>
+	</animation>
+
+	<animation>
+		<type>pick</type>
+		<object-name>CargoHotAirBtn1F</object-name>
+		<condition>
+			<property>/controls/indicators/cargo-hot-air-fault</property>
+		</condition>
+	</animation>
 	
 	<animation>
 		<type>pick</type>
@@ -37253,7 +36717,7 @@
 			</mod-up>
 			<binding>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 		</action>
 		<hovered>
@@ -37282,6 +36746,22 @@
 			<y2-m>0.187437</y2-m>
 			<z2-m>0.949416</z2-m>
 		</axis>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>AftCargoIsoBtn1F</object-name>
+		<condition>
+			<property>/controls/indicators/aft-cargo-iso-fault</property>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>select</type>
+		<object-name>AftCargoIsoBtn2O</object-name>
+		<condition>
+			<property>/controls/indicators/aft-cargo-iso-off</property>
+		</condition>
 	</animation>
 	
 	<!-- Manual Start -->
@@ -37384,7 +36864,7 @@
 					</equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -37454,7 +36934,7 @@
 					</equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -37645,7 +37125,7 @@
 					</equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -37715,7 +37195,7 @@
 					</equals>
 				</condition>
 				<command>nasal</command>
-				<script>libraries.pushbutton();</script>
+				<script>core.pushbutton();</script>
 			</binding>
 			<binding>
 				<condition>
@@ -37803,6 +37283,16 @@
 				<property>systems/fadec/control-2/n1-mode-sw</property>
 				<property>controls/switches/annun-test</property>
 			</or>
+		</condition>
+	</animation>
+
+	<!-- Misc Pushbuttons-->
+	
+	<animation>
+		<type>select</type>
+		<object-name>ToiletBtn1O</object-name>
+		<condition>
+			<property>/controls/indicators/toilet-occu</property>
 		</condition>
 	</animation>
 
@@ -44909,4 +44399,9 @@
 		<path>Aircraft/A320-family/Models/FlightDeck/printer-paper.xml</path>
 	</model>
 	
+	<!-- Checklist marker -->
+	<model>
+		<path>Aircraft/Generic/marker.xml</path>
+	</model>
+
 </PropertyList>

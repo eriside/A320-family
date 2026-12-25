@@ -102,7 +102,7 @@ var draw = func{
 	var latNav = (getprop(me.options.lat_ctrl) == me.options.managed_val) or getprop("/it-autoflight/output/lnav-arm");
 	var fplActive = getprop(me.options.fplan_active);
 	var vertM = getprop(me.options.ver_ctrl);
-	var vertManaged = getprop("/it-autoflight/custom/vert-managed") or vertM == 2 or vertM == 6 or vertM == 7;
+	var vertManaged = getprop("/it-autoflight/internal/managed-mode-on") or getprop("/it-autoflight/internal/mng-alt") or vertM == 2 or vertM == 6 or vertM == 7;
 	if(alt > 0){
 		var wp_d = me.model.wp.distance_along_route;
 		var lvl_off_at = getprop(me.options.level_off_alt);
