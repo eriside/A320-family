@@ -18,6 +18,7 @@ var init = func {
 	me.decel_grp = me.element.createChild("group","decel");
 	canvas.parsesvg(me.decel_grp, svg_path);
 	me.decel_grp.set('z-index', 5);
+	me.decel_grp.setTranslation(-24.4, -23.6); # (custom) centre the circle on the decel point (SVG circle centre is at 24.4/23.6)
 }
 
 var draw = func{

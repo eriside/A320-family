@@ -389,12 +389,12 @@ var canvas_pfd = {
 				}
 			}),
 			props.UpdateManager.FromHashList(["hasLocalizer","hasGlideslope","signalQuality","localizerInRange","glideslopeInRange","pfdILS1","pfdILS2"], nil, func(val) {
-				if (((obj.number == 0 and val.pfdILS1) or (obj.number == 1 and val.pfdILS2)) and val.localizerInRange and val.hasLocalizer and val.signalQuality > 0.99) {
+				if (((obj.number == 0 and val.pfdILS1) or (obj.number == 1 and val.pfdILS2)) and val.localizerInRange and val.hasLocalizer and val.signalQuality >= 0.25) {
 					obj["LOC_pointer"].show();
 				} else {
 					obj["LOC_pointer"].hide();
 				}
-				if (((obj.number == 0 and val.pfdILS1) or (obj.number == 1 and val.pfdILS2)) and val.glideslopeInRange and val.hasGlideslope and val.signalQuality > 0.99) {
+				if (((obj.number == 0 and val.pfdILS1) or (obj.number == 1 and val.pfdILS2)) and val.glideslopeInRange and val.hasGlideslope and val.signalQuality >= 0.25) {
 					obj["GS_pointer"].show();
 				} else {
 					obj["GS_pointer"].hide();
@@ -1965,6 +1965,30 @@ var canvas_pfd = {
 			me["FMA_athr_box"].hide();
 		}
 		
+		# Landing capability (CAT 1 / CAT 2 / CAT 3 SINGLE / CAT 3 DUAL)
+		if (fmgc.Modes.PFD.FMA.cat1 != "") {
+			me["FMA_catmode"].setText(fmgc.Modes.PFD.FMA.cat1);
+			me["FMA_catmode"].show();
+			if (fmgc.Modes.PFD.FMA.cat2 != "") {
+				me["FMA_cattype"].setText(fmgc.Modes.PFD.FMA.cat2);
+				me["FMA_cattype"].show();
+			} else {
+				me["FMA_cattype"].hide();
+			}
+			if (fmgc.Modes.PFD.FMA.catBox) {
+				if (fmgc.Modes.PFD.FMA.cat2 != "") { me["FMA_cat_box"].show(); me["FMA_catmode_box"].hide(); }
+				else { me["FMA_catmode_box"].show(); me["FMA_cat_box"].hide(); }
+			} else {
+				me["FMA_cat_box"].hide();
+				me["FMA_catmode_box"].hide();
+			}
+		} else {
+			me["FMA_catmode"].hide();
+			me["FMA_cattype"].hide();
+			me["FMA_cat_box"].hide();
+			me["FMA_catmode_box"].hide();
+		}
+		
 		me["FMA_fd"].setText(sprintf("%s", fmgc.Modes.PFD.FMA.fdMode));
 		if (fmgc.Modes.PFD.FMA.fdModeBox and fmgc.Modes.PFD.FMA.fdMode != " ") {
 			me["FMA_fd_box"].show();
@@ -2337,8 +2361,8 @@ var input = {
 	trackHdgDiff: "/instrumentation/pfd/track-hdg-diff",
 	headingPFD: "/instrumentation/pfd/heading-deg",
 	headingScale: "/instrumentation/pfd/heading-scale",
-	localizer: "/instrumentation/nav[0]/heading-needle-deflection-norm",
-	glideslope: "/instrumentation/nav[0]/gs-needle-deflection-norm",
+	localizer: "/FMGC/internal/ils-loc-defl-norm",
+	glideslope: "/FMGC/internal/ils-gs-defl-norm",
 	dmeInRange: "/instrumentation/nav[0]/dme-in-range",
 	dmeDistance: "/instrumentation/dme[0]/indicated-distance-nm",
 	ilsCrs: "/instrumentation/nav[0]/radials/selected-deg",

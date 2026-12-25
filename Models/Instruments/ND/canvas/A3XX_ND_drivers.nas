@@ -15,16 +15,29 @@ var A3XXRouteDriver = {
 	init: func(){
 		me.update();
 	},
+	# Plan 0 = active F-PLN, plan 1 = temporary F-PLN (MCDU1 first, else MCDU2), drawn yellow dashed (custom)
 	update: func(){
 		me.flightplan = fmgc.flightPlanController.flightplans[2];
+		me.plans = [me.flightplan];
+		me.types = ["current"];
+		foreach (var n; [0, 1]) {
+			if (fmgc.flightPlanController.temporaryFlag[n]) {
+				append(me.plans, fmgc.flightPlanController.flightplans[n]);
+				append(me.types, "temporary");
+				break;
+			}
+		}
 	},
-	getNumberOfFlightPlans: func(){1},
-	getFlightPlanType: func(fpNum){"current"},
-	getFlightPlan: func(fpNum){me.flightplan},
-	getPlanSize: func(fpNum){me.flightplan.getPlanSize()},
-	getWP: func(fpNum, idx){me.flightplan.getWP(idx)},
+	getNumberOfFlightPlans: func(){size(me.plans)},
+	getFlightPlanType: func(fpNum){fpNum < size(me.types) ? me.types[fpNum] : nil},
+	getFlightPlan: func(fpNum){fpNum < size(me.plans) ? me.plans[fpNum] : nil},
+	getPlanSize: func(fpNum){fpNum < size(me.plans) ? me.plans[fpNum].getPlanSize() : 0},
+	getWP: func(fpNum, idx){fpNum < size(me.plans) ? me.plans[fpNum].getWP(idx) : nil},
 	getPlanModeWP: func(plan_wp_idx){me.flightplan.getWP(plan_wp_idx)},
-	hasDiscontinuity: func(fpNum, wptID){0},
+	# no line across a F-PLN discontinuity (custom)
+	hasDiscontinuity: func(fpNum, leg){
+		return (leg != nil and leg.wp_type == "discontinuity") ? 1 : 0;
+	},
 	triggerSignal: func(signal){
 		setprop(me.signalPath(signal),1);
 		setprop(me.signalPath(signal),0);

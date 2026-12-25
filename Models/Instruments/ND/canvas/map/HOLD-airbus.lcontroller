@@ -1,0 +1,51 @@
+# Holding pattern racetracks (custom, FBW style) - points computed by Nasal/FMGC/hold.nas
+# in /FMGC/hold/display/pattern[n]/point[m]/{lat,lon}
+var name = 'HOLD-airbus';
+var parents = [SymbolLayer.Controller];
+var __self__ = caller(0)[0];
+SymbolLayer.Controller.add(name, __self__);
+SymbolLayer.add(name, {
+	parents: [MultiSymbolLayer],
+	type: name,
+	df_controller: __self__,
+	df_options: {
+		version_node: "/FMGC/hold/version",
+	}
+});
+var new = func(layer) {
+	var m = {
+		parents: [__self__],
+		layer: layer,
+		map: layer.map,
+		listeners: [],
+	};
+	layer.searcher._equals = func(l,r) return (l == r);
+	append(m.listeners, setlistener(layer.options.version_node, func m.layer.update(), 0, 0));
+	m.addVisibilityListener();
+	return m;
+};
+var del = func() {
+	foreach (var l; me.listeners)
+		removelistener(l);
+};
+var searchCmd = func {
+	var results = [];
+	var root = props.globals.getNode("/FMGC/hold/display");
+	if (root == nil) return results;
+	var v = getprop("/FMGC/hold/version");
+	foreach (var pat; root.getChildren("pattern")) {
+		var coords = [];
+		foreach (var p; pat.getChildren("point")) {
+			append(coords, {lat: p.getValue("lat"), lon: p.getValue("lon")});
+		}
+		if (size(coords) < 2) continue;
+		append(results, {
+			id: "hold" ~ pat.getIndex() ~ "-" ~ v,
+			type: pat.getValue("type"),
+			exit: pat.getValue("exit"),
+			path: coords,
+			equals: func(o) { me.id == o.id }
+		});
+	}
+	return results;
+};

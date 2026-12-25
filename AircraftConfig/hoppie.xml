@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<!-- A3XX Hoppie ACARS / CPDLC settings (custom) -->
+
+<PropertyList>
+
+	<name>hoppie</name>
+	<layout>vbox</layout>
+
+	<nasal>
+		<close>
+			acconfig.writeSettings();
+		</close>
+	</nasal>
+
+	<group>
+		<layout>hbox</layout>
+		<text>
+			<halign>left</halign>
+			<label>Hoppie ACARS (CPDLC)</label>
+		</text>
+		<button>
+			<halign>right</halign>
+			<pref-width>20</pref-width>
+			<pref-height>20</pref-height>
+			<legend>X</legend>
+			<key>Esc</key>
+			<binding>
+				<command>dialog-close</command>
+			</binding>
+		</button>
+	</group>
+
+	<hrule/>
+
+	<group>
+		<layout>vbox</layout>
+		<text>
+			<halign>left</halign>
+			<label>CPDLC and pre-departure clearance (DEPART REQ) use the Hoppie ACARS network (www.hoppie.nl).</label>
+		</text>
+		<text>
+			<halign>left</halign>
+			<label>1. Enter your personal Hoppie logon code below (it is stored only in your FlightGear settings).</label>
+		</text>
+		<text>
+			<halign>left</halign>
+			<label>2. Enter the flight number (= ATC callsign, e.g. DLH4AB) on MCDU INIT A, the same as on VATSIM/IVAO.</label>
+		</text>
+		<text>
+			<halign>left</halign>
+			<label>3. MCDU ATC COMM > ATC MENU > NOTIFICATION: enter the ATC station (e.g. EDGG), press NOTIFY.</label>
+		</text>
+		<text>
+			<halign>left</halign>
+			<label>4. Answer uplinks on the DCDU (WILCO / UNABLE / STBY, then SEND). Requests: ATC MENU pages, REQ DISPL, SEND on the DCDU.</label>
+		</text>
+		<group>
+			<layout>hbox</layout>
+			<input>
+				<width>200</width>
+				<height>25</height>
+				<label>Logon code</label>
+				<property>/network/hoppie/logon-code</property>
+				<binding>
+					<command>dialog-apply</command>
+				</binding>
+				<live type="bool">true</live>
+			</input>
+			<button>
+				<legend>Test connection</legend>
+				<binding>
+					<command>dialog-apply</command>
+				</binding>
+				<binding>
+					<command>nasal</command>
+					<script>
+						setprop("/network/hoppie/status", "TESTING...");
+						atsu.Hoppie.request("SERVER", "ping", "", nil, nil);
+					</script>
+				</binding>
+			</button>
+		</group>
+		<group>
+			<layout>hbox</layout>
+			<text>
+				<halign>left</halign>
+				<label>Status:</label>
+			</text>
+			<text>
+				<halign>left</halign>
+				<label>MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM</label>
+				<format>%s</format>
+				<property>/network/hoppie/status</property>
+				<live type="bool">true</live>
+			</text>
+		</group>
+		<group>
+			<layout>hbox</layout>
+			<text>
+				<halign>left</halign>
+				<label>Active ATC:</label>
+			</text>
+			<text>
+				<halign>left</halign>
+				<label>MMMMMMMMMM</label>
+				<format>%s</format>
+				<property>/network/cpdlc/link/data-authority</property>
+				<live type="bool">true</live>
+			</text>
+		</group>
+		<checkbox>
+			<halign>left</halign>
+			<label>Log Hoppie traffic to the console (debug)</label>
+			<property>/network/hoppie/debug</property>
+			<binding>
+				<command>dialog-apply</command>
+			</binding>
+		</checkbox>
+
+		<button>
+			<legend>Apply / Exit</legend>
+			<binding>
+				<command>dialog-apply</command>
+			</binding>
+			<binding>
+				<command>dialog-close</command>
+			</binding>
+		</button>
+	</group>
+
+</PropertyList>

@@ -74,6 +74,8 @@ canvas.NDStyles["Airbus"] = {
 			dest_rwy: "/autopilot/route-manager/destination/runway",
 			wp_count: "/autopilot/route-manager/route/num",
 			level_off_alt: "/autopilot/route-manager/vnav/level-off-alt",
+			vert_managed: "/it-autoflight/internal/managed-mode-on",
+			lnav_arm: "/it-autoflight/output/lnav-arm",
 			athr: "/it-autoflight/output/athr",
 			app_mode: "/instrumentation/nd/app-mode",
 			chrono_node: "/instrumentation/ndchrono",
@@ -255,9 +257,7 @@ canvas.NDStyles["Airbus"] = {
 				},
 				init_after_callback: func{
 					var name = me.model.getName();
-					if (name != "td" and name != "sd" and name != "sc") {
-						me.element.getElementById(name~"_symbol").setTranslation(-66,0);
-					} 
+					# (custom) no offset: the SVGs have their bend point at (0,0), so the symbol sits on the route line
 				}
 			}
 		},
@@ -476,6 +476,26 @@ canvas.NDStyles["Airbus"] = {
 			}
 			# end of layer update predicate
 		}, # end of HOLD layer
+		{
+			name:"HOLD-airbus",
+			isMapStructure: 1,
+			update_on:["toggle_range","toggle_display_mode"],
+			predicate: func(nd, layer) {
+				var visible= (nd.in_mode("toggle_display_mode", ["MAP","PLAN"]) and (nd.adirs_property.getValue() == 1 or (adirs_3.getValue()  == 1 and att_switch.getValue() == nd.attitude_heading_setting)));
+				layer.group.setVisible( visible );
+				if (visible) {
+					layer.update();
+				}
+			},
+			options: {
+				listen: ["lat_ctrl"]
+			},
+			style: {
+				line_width: 5,
+				color: [0.4,0.7,0.4],
+				color_temporary: [0.95,0.95,0.21]
+			}
+		}, # end of HOLD-airbus layer
 		{ 
 			name:"RTE", 
 			isMapStructure: 1,
@@ -564,7 +584,9 @@ canvas.NDStyles["Airbus"] = {
 					"wp_count",
 					"dep_rwy",
 					"dest_rwy",
-					"level_off_alt"
+					"level_off_alt",
+					"vert_managed",
+					"lnav_arm"
 				],
 			}
 		}, # end of WPT layer
@@ -1424,7 +1446,7 @@ canvas.NDStyles["Airbus"] = {
 				predicate: func(nd) nd.in_mode("toggle_display_mode", ["APP"]) and (nd.change_phase != 1),
 				is_true: func(nd) {
 					if(getprop("/instrumentation/nav/gs-needle-deflection-norm") != nil)
-						nd.symbols.gsDiamond.setTranslation(getprop("/instrumentation/nav[0]/gs-needle-deflection-norm")*150,0);
+						nd.symbols.gsDiamond.setTranslation(getprop("/FMGC/internal/ils-gs-defl-norm")*150,0);
 				},
 				is_false: func(nd) nd.symbols.gsGroup.hide(),
 			},
@@ -1436,7 +1458,7 @@ canvas.NDStyles["Airbus"] = {
 				predicate: func(nd) (nd.in_mode("toggle_display_mode", ["APP","VOR"]) and !nd.get_switch("toggle_centered") and getprop("/instrumentation/nav/in-range")),
 				is_true: func(nd) {
 					nd.symbols.locPtr.show();
-					var deflection = getprop("/instrumentation/nav[0]/heading-needle-deflection-norm");
+					var deflection = getprop("/FMGC/internal/ils-loc-defl-norm");
 					nd.symbols.locPtr.setTranslation(deflection*150,0);
 				},
 				is_false: func(nd) nd.symbols.locPtr.hide(),

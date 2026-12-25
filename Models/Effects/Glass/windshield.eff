@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A320 windshield (custom): FG glass effect with wiper mask and an aircraft-local rain value
+     (no droplets above the cloud base or below freezing, i.e. not in cruise) -->
+<PropertyList>
+	<name>Aircraft/A320-family/Models/Effects/Glass/windshield</name>
+	<inherits-from>Effects/glass</inherits-from>
+	<parameters>
+		<texture n="2">
+			<image>Aircraft/A320-family/Models/Fuselage/res/windshield-wiper-mask.png</image>
+			<type>2d</type>
+			<filter>linear-mipmap-linear</filter>
+			<wrap-s>clamp</wrap-s>
+			<wrap-t>clamp</wrap-t>
+			<internal-format>normalized</internal-format>
+		</texture>
+		<use-mask type="int">1</use-mask>
+		<rnorm><use>/environment/aircraft-effects/rain-norm-windshield</use></rnorm>
+		<use-wipers><use>/environment/aircraft-effects/use-wipers</use></use-wipers>
+	</parameters>
+</PropertyList>

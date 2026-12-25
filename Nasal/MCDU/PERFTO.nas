@@ -120,6 +120,9 @@ var perfTOInput = func(key, i) {
 				if (int(scratchpad) != nil and scratchpad >= 100 and scratchpad <= 350) {
 					fmgc.FMGCInternal.v2 = scratchpad;
 					fmgc.FMGCInternal.v2set = 1;
+					if (fmgc.FMGCInternal.phase == 0 and !fmgc.Custom.Input.spdManaged.getBoolValue()) {
+						fcu.FCUController.SPDPush(); # Managed SPD (custom): speed is managed as soon as V2 is inserted, like the real FMGC
+					}
 					fmgc.setFmaText("pitchMode2Armed", fmgc.FMGCInternal.v2set ? "CLB" : " ", fmgc.genericCallback, "pitchMode2ArmedTime");
 					mcdu_scratchpad.scratchpads[i].empty();
 
@@ -151,7 +154,7 @@ var perfTOInput = func(key, i) {
 		if (scratchpad == "CLR") {
 			setprop("/systems/fadec/clbreduc-ft", 1500);
 			setprop("/FMGC/internal/accel-agl-ft", 1500);
-			setprop("MCDUC/thracc-set", 0);
+			setprop("MCDUC/thracc-set", 0); fmgc.updateDefaultThrAcc(); # custom: back to field elevation + 1500
 			mcdu_scratchpad.scratchpads[i].empty();
 		} else {
 			var tfs = size(scratchpad);
@@ -176,12 +179,14 @@ var perfTOInput = func(key, i) {
 					}
 				} else if (thrreds == 0 and int(acc) != nil and (accs >= 3 and accs <= 5) and acc >= 400 and acc <= 39000) {
 					setprop("/FMGC/internal/accel-agl-ft", int(acc / 10) * 10);
+					setprop("MCDUC/thracc-set", 1); # custom: keep pilot entry
 					mcdu_scratchpad.scratchpads[i].empty();
 				} else {
 					mcdu_message(i, "NOT ALLOWED");
 				}
 			} else if (num(scratchpad) != nil and (tfs >= 3 and tfs <= 5) and scratchpad >= 400 and scratchpad <= 39000) {
 				setprop("/systems/fadec/clbreduc-ft", int(scratchpad / 10) * 10);
+				setprop("MCDUC/thracc-set", 1); # custom: keep pilot entry
 				mcdu_scratchpad.scratchpads[i].empty();
 			} else {
 				mcdu_message(i, "NOT ALLOWED");

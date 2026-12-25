@@ -101,17 +101,16 @@ var canvas_DCDU_base = {
 	},
 };
 
-var CPDLCstatusNode = props.globals.getNode("/network/cpdlc/link/status");
-var CPDLCauthority = props.globals.getNode("/network/cpdlc/link/data-authority");
+var CPDLCstatusNode = props.globals.getNode("/network/cpdlc/link/status", 1);
+var CPDLCauthority = props.globals.getNode("/network/cpdlc/link/data-authority", 1);
 
 var canvas_DCDU = {
 	showingMessage: 0,
 	new: func(canvas_group, file) {
 		var m = {parents: [canvas_DCDU, canvas_DCDU_base]};
 		m.init(canvas_group, file);
-		m.updateActiveATC();
-		m["MessageTimeStamp"].hide();
 		m.hideResponses();
+		m.refresh();
 		return m;
 	},
 	getKeys: func() {
@@ -124,64 +123,17 @@ var canvas_DCDU = {
 	},
 	currentMessage: nil,
 	update: func() {
-		me["RecallMode"].hide();
 		me["LinkLost"].hide();
 		me["Recall"].hide();
-		
 		if (!me.showingMessage) {
-			if (atsu.ADS.getCount() != me.cache.adsCount or atsu.ADS.state != me.cache.adsState) {
-				me.cache.adsCount = atsu.ADS.getCount();
-				me.cache.adsState = atsu.ADS.state;
-				# FANS A+: status of ADS seems to be independent of connection to CPDLC: confirm in GTG document
-				if (atsu.ADS.state == 2) {
-					me["ADSConnection"].setText("ADS CONNECTED(" ~ atsu.ADS.getCount() ~ ")");
-					me["ADSConnection"].show();
-				} else {
-					me["ADSConnection"].hide();
-				}
+			if (atsu.ADS.state == 2) {
+				me["ADSConnection"].setText("ADS CONNECTED(" ~ atsu.ADS.getCount() ~ ")");
+				me["ADSConnection"].show();
+			} else {
+				me["ADSConnection"].hide();
 			}
 		} else {
 			me["ADSConnection"].hide();
-		}
-	},
-	replyOpts: 0,
-	showNextMessage: func() {
-		me.showingMessage = 1;
-		me.currentMessage = atsu.DCDUBuffer.popMessage();
-		me["MessageTimeStamp"].show();
-		me["MessageTimeStamp"].setText(me.currentMessage.receivedTime ~ " FROM " ~ CPDLCauthority.getValue() ~ " CTL");
-		if (size(me.currentMessage.text) > 28) {
-			var tempStore = left(me.currentMessage.text,28);
-			me["Line1"].setText(tempStore);
-			me["Line1"].show();
-			me["Line2"].show();
-		} else {
-			me["Line1"].setText(me.currentMessage.text);
-			me["Line1"].show();
-			me["Line2"].hide();
-			me["Line3"].hide();
-			me["Line4"].hide();
-		}
-		
-		me.replyOpts = std.Vector.new(me.currentMessage.responses);
-		if (me.replyOpts.contains("w")) {
-			me["WILCO"].show();
-			me["Close"].hide();
-		} else {
-			me["WILCO"].hide();
-			me["Close"].show();
-		}
-		
-		if (me.replyOpts.contains("s")) {
-			me["STBY"].show();
-		} else {
-			me["STBY"].hide();
-		}
-		
-		if (me.replyOpts.contains("u")) {
-			me["UNABLE"].show();
-		} else {
-			me["UNABLE"].hide();
 		}
 	},
 	hideResponses: func() {
@@ -190,44 +142,156 @@ var canvas_DCDU = {
 		me["STBY"].hide();
 		me["UNABLE"].hide();
 		me["OTHER"].hide();
+		me["RecallMode"].hide();
 	},
-	clearMessage: func() {
-		if (me.showingMessage) {
-			me.currentMessage = nil;
-			me.hideResponses();
-			me["MessageTimeStamp"].hide();
-			me.updateActiveATC();
-			me.showingMessage = 0;
+	# (custom) Hoppie CPDLC display: L1 = left upper, L2 = left lower, R1 = right upper, R2 = right lower
+	opts: {L1: nil, L2: nil, R1: nil, R2: nil},
+	setOpt: func(key, elem, label) {
+		me.opts[key] = label;
+		if (label == nil) {
+			me[elem].hide();
+		} else {
+			var isLeft = (key == "L1" or key == "L2");
+			me[elem].setText(isLeft ? ("*" ~ label) : (label ~ "*"));
+			me[elem].show();
 		}
 	},
+	setStatus: func(text) {
+		if (text == nil or text == "") {
+			me["RecallMode"].hide();
+		} else {
+			me["RecallMode"].setText(text);
+			me["RecallMode"].show();
+		}
+	},
+	refresh: func() {
+		var m = atsu.CPDLC.currentMsg();
+		me.hideResponses();
+		me["Close"].hide();
+		me.opts = {L1: nil, L2: nil, R1: nil, R2: nil};
+		if (m == nil) {
+			me.showingMessage = 0;
+			me.currentMessage = nil;
+			me["MessageTimeStamp"].hide();
+			me.updateActiveATC();
+			return;
+		}
+		me.showingMessage = 1;
+		me.currentMessage = m;
+		var n = size(atsu.CPDLC.dcdu);
+		var head = m.time ~ (m.dir == "UP" ? " FROM " : " TO ") ~ (m.kind == "system" ? "ATSU" : m.station ~ (m.kind == "telex" ? "" : " CTL"));
+		if (n > 1) head ~= "   MSG " ~ (atsu.CPDLC.current + 1) ~ "/" ~ n;
+		me["MessageTimeStamp"].setText(head);
+		me["MessageTimeStamp"].show();
+		var pages = math.max(math.floor((size(m.lines) + 3) / 4), 1);
+		for (var k = 0; k < 4; k += 1) {
+			var idx = m.page * 4 + k;
+			if (idx < size(m.lines)) {
+				me["Line" ~ (k + 1)].setText(m.lines[idx]);
+				me["Line" ~ (k + 1)].show();
+			} else {
+				me["Line" ~ (k + 1)].hide();
+			}
+		}
+		var status = "";
+		if (pages > 1) status = "PGE " ~ (m.page + 1) ~ "/" ~ pages ~ "  ";
+		if (m.dir == "UP") {
+			if (m.status == "SENDING") {
+				status ~= "SENDING";
+			} elsif (m.status == "FAILED") {
+				status ~= "SEND FAILED";
+				me.setOpt("R2", "WILCO", "CLOSE");
+			} elsif (m.status == "RESPONDED") {
+				status ~= m.response ~ " SENT";
+				me.setOpt("R2", "WILCO", "CLOSE");
+			} elsif (m.selected != nil) {
+				status ~= (m.sendFailed ? "SEND FAILED " : "") ~ m.selected;
+				me.setOpt("L1", "UNABLE", "CANCEL");
+				me.setOpt("R2", "WILCO", "SEND");
+			} elsif (m.needsResponse() and (m.status == "OPEN" or m.status == "STBY")) {
+				if (m.status == "STBY") status ~= "STBY SENT";
+				if (m.ra == "WU") {
+					me.setOpt("L1", "UNABLE", "UNABLE");
+					me.setOpt("R2", "WILCO", "WILCO");
+				} elsif (m.ra == "AN") {
+					me.setOpt("L1", "UNABLE", "NEGATIVE");
+					me.setOpt("R2", "WILCO", "AFFIRM");
+				} else {
+					me.setOpt("L1", "UNABLE", "UNABLE");
+					me.setOpt("R2", "WILCO", "ROGER");
+				}
+				if (m.status != "STBY") me.setOpt("R1", "STBY", "STBY");
+			} else {
+				me.setOpt("R2", "WILCO", "CLOSE");
+			}
+		} else {
+			if (m.status == "DRAFT") {
+				status ~= "DRAFT";
+				me.setOpt("L1", "UNABLE", "CANCEL");
+				me.setOpt("R2", "WILCO", "SEND");
+			} elsif (m.status == "SENDING") {
+				status ~= "SENDING";
+			} elsif (m.status == "FAILED") {
+				status ~= (atsu.CPDLC.status() != 2 and m.kind == "cpdlc") ? "NO ACTIVE ATC" : "SEND FAILED";
+				me.setOpt("L1", "UNABLE", "CANCEL");
+				me.setOpt("R2", "WILCO", "SEND");
+			} else {
+				status ~= (m.answer != nil) ? "ANSWERED" : "SENT";
+				me.setOpt("R2", "WILCO", "CLOSE");
+			}
+		}
+		me.setStatus(status);
+	},
+	press: func(key) {
+		var m = atsu.CPDLC.currentMsg();
+		var label = me.opts[key];
+		if (m == nil or label == nil) return;
+		if (label == "CLOSE") {
+			atsu.CPDLC.closeCurrent();
+		} elsif (label == "SEND") {
+			if (m.dir == "UP") {
+				atsu.CPDLC.sendResponse(m);
+			} else {
+				atsu.CPDLC.sendDraft(m);
+			}
+		} elsif (label == "CANCEL") {
+			if (m.dir == "UP") {
+				m.selected = nil;
+				me.refresh();
+			} else {
+				m.status = "CLOSED";
+				atsu.CPDLC.closeCurrent();
+			}
+		} else { # response selection
+			m.selected = label;
+			me.refresh();
+		}
+	},
+	showNextMessage: func() {}, # old FG-internal CPDLC path, not used with Hoppie
+	clearMessage: func() {
+		atsu.CPDLC.closeCurrent();
+	},
 	updateActiveATC: func() {
+		if (me.showingMessage) return;
+		me["Line2"].hide();
+		me["Line3"].hide();
+		me["Line4"].hide();
 		if (CPDLCstatusNode.getValue() == 2) {
 			me["Line1"].setText("ACTIVE ATC : " ~ CPDLCauthority.getValue() ~ " CTL");
 			me["Line1"].show();
-			me["Line2"].hide();
-			me["Line3"].hide();
-			me["Line4"].hide();
+		} elsif (CPDLCstatusNode.getValue() == 1) {
+			me["Line1"].setText("NOTIFIED TO " ~ CPDLCauthority.getValue());
+			me["Line1"].show();
 		} else {
 			me["Line1"].hide();
-			me["Line2"].hide();
-			me["Line3"].hide();
-			me["Line4"].hide();
 		}
 	},
-	btnL1: func() {
-	
-	},
-	btnL2: func() {
-	
-	},
-	btnR1: func() {
-	
-	},
-	btnR2: func() {
-		if (me.showingMessage) {
-			me.clearMessage();
-		}
-	},
+	btnL1: func() { me.press("L1"); },
+	btnL2: func() { me.press("L2"); },
+	btnR1: func() { me.press("R1"); },
+	btnR2: func() { me.press("R2"); },
+	btnMsg: func(d) { atsu.CPDLC.msgStep(d); },
+	btnPge: func(d) { atsu.CPDLC.pageStep(d); },
 };
 
 setlistener("/network/cpdlc/link/status", func() {

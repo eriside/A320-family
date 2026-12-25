@@ -203,6 +203,8 @@ var setMode = func(will) {
 
 var lskbutton = func(btn, i) {
 	page = pageNode[i].getValue();
+	if (atsu.AtcReq.handleKey(i, "L", btn)) { return; } # (custom) Hoppie CPDLC pages
+	if (atsu.PrinterPages.handleKey(i, "L", btn)) { return; } # (custom) printer
 	if (btn == "1") {
 		if (page == "MCDU") {
 			if (getprop("/MCDU[" ~ i ~ "]/atsu-active") == 1) {
@@ -545,12 +547,12 @@ var lskbutton = func(btn, i) {
 		} else if (page == "DIRTO") {
 			canvas_mcdu.myDirTo[i].leftFieldBtn(3);
 		} else if (page == "LATREV") {
-			if (canvas_mcdu.myLatRev[i].type != 0 and canvas_mcdu.myLatRev[i].type != 1) {
+			if (canvas_mcdu.myLatRev[i].type == 3) {
 				if (canvas_mcdu.myHold[i] != nil) {
 					canvas_mcdu.myHold[i].del();
 				}
 				canvas_mcdu.myHold[i] = nil;
-				canvas_mcdu.myHold[i] = holdPage.new(i, canvas_mcdu.myLatRev[i].wpt);
+				canvas_mcdu.myHold[i] = holdPage.new(i, canvas_mcdu.myLatRev[i].wpt, canvas_mcdu.myLatRev[i].index);
 				pageNode[i].setValue("HOLD");
 			} else {
 				mcdu_message(i, "NOT ALLOWED");
@@ -903,6 +905,12 @@ var lskbutton = func(btn, i) {
 
 var rskbutton = func(btn, i) {
 	page = pageNode[i].getValue();
+	if (atsu.AtcReq.handleKey(i, "R", btn)) { return; } # (custom) Hoppie CPDLC pages
+	if (atsu.PrinterPages.handleKey(i, "R", btn)) { return; } # (custom) printer
+	if (page == "HOLD" and canvas_mcdu.myHold[i] != nil) {
+		canvas_mcdu.myHold[i].pushbuttonRight(num(btn));
+		return;
+	}
 	if (btn == "1") {
 		if (page == "INITA") {
 			initInputA("R1",i);
@@ -1156,6 +1164,8 @@ var rskbutton = func(btn, i) {
 			} else {
 				mcdu_message(i, "NOT ALLOWED");
 			}
+		} else if (page == "DIRTO") {
+			canvas_mcdu.myDirTo[i].radialEntry("in");
 		} else {
 			mcdu_message(i, "NOT ALLOWED");
 		}
@@ -1263,6 +1273,8 @@ var rskbutton = func(btn, i) {
 			}
 		} else if (page == "AOCMENU") {
 			pageNode[i].setValue("AOCCONFIG");
+		} else if (page == "DIRTO") {
+			canvas_mcdu.myDirTo[i].radialEntry("out");
 		} else {
 			mcdu_message(i, "NOT ALLOWED");
 		}

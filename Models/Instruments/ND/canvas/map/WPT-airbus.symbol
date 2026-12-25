@@ -91,8 +91,18 @@ var draw = func{
 	var wp_group = me.element;
 	var alt = me.model.alt;
 	var i = me.model.idx;
-	var vnav_actv = getprop(me.options.spd_ctrl) == 1;
 	var curwp = getprop(me.options.current_wp);
+	if (curwp == nil) curwp = 0;
+	var notPassed = (i >= curwp);
+	# FBW EfisSymbols logic:
+	#  - constraint circle (no CSTR needed): NAV engaged/armed, waypoint not yet passed, F-PLN active.
+	#    Managed vertical: all constraints ahead, magenta (amber if predicted missed).
+	#    Selected vertical: only the active waypoint's constraint, white.
+	#  - constraint text (altitude/speed): only with CSTR pushed, waypoints not yet passed.
+	var latNav = (getprop(me.options.lat_ctrl) == me.options.managed_val) or getprop("/it-autoflight/output/lnav-arm");
+	var fplActive = getprop(me.options.fplan_active);
+	var vertM = getprop(me.options.ver_ctrl);
+	var vertManaged = getprop("/it-autoflight/internal/managed-mode-on") or getprop("/it-autoflight/internal/mng-alt") or vertM == 2 or vertM == 6 or vertM == 7;
 	if(alt > 0){
 		var wp_d = me.model.wp.distance_along_route;
 		var lvl_off_at = getprop(me.options.level_off_alt);
@@ -104,15 +114,20 @@ var draw = func{
 			arcSmallCW(22,22,0,44,0).
 			arcSmallCW(22,22,0,-44,0);
 		}
-		if(vnav_actv){
-			if(lvl_off_at and (lvl_off_at - wp_d) > 0.5 and curwp == i)
-				me.alt_path.setColor(me.missed_constraint_color);
-			else
-				me.alt_path.setColor(me.active_constraint_color);
+		var showCircle = 0;
+		if (latNav and fplActive and notPassed) {
+			if (vertManaged) {
+				showCircle = 1;
+				if(lvl_off_at and (lvl_off_at - wp_d) > 0.5 and curwp == i)
+					me.alt_path.setColor(me.missed_constraint_color);
+				else
+					me.alt_path.setColor(me.active_constraint_color);
+			} elsif (i == curwp) {
+				showCircle = 1;
+				me.alt_path.setColor(me.constraint_color);
+			}
 		}
-		else
-			me.alt_path.setColor(me.constraint_color);
-		if(me.layer.toggle_cstr)
+		if(showCircle)
 			me.alt_path.show();
 		else
 			me.alt_path.hide();
@@ -120,12 +135,16 @@ var draw = func{
 		if(me.alt_path != nil) me.alt_path.hide();
 	}
 	wp_group.set("z-index",4);
-	#var sym = me.element.getElementById('wp-' ~ me.model.idx);
-	if(alt > 0 and me.text_alt != nil){
-		if(vnav_actv)
-			me.text_alt.setColor(me.active_constraint_color);
-		else
-			me.text_alt.setColor(me.constraint_color);
+	if(me.text_alt != nil){
+		if(me.layer.toggle_cstr and notPassed){
+			me.text_alt.show();
+			if(latNav and vertManaged)
+				me.text_alt.setColor(me.active_constraint_color);
+			else
+				me.text_alt.setColor(me.constraint_color);
+		} else {
+			me.text_alt.hide();
+		}
 	}
 	if(i == curwp) {
 		me.wp_sym.setColor(me.current_wp_color);

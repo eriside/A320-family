@@ -1975,6 +1975,22 @@
 			</volume>
 		</announcements>
 		
+		<printer> <!-- (custom) cockpit printer -->
+			<name>printer</name>
+			<path>Aircraft/A320-family/Sounds/Cockpit/printer.wav</path>
+			<mode>looped</mode>
+			<type>avionics</type>
+			<condition>
+				<property>/instrumentation/printer/printing</property>
+			</condition>
+			<volume>
+				<property>/sim/current-view/internal</property>
+				<factor>0.35</factor>
+			</volume>
+			<reference-dist>5</reference-dist>
+			<max-dist>30</max-dist>
+		</printer>
+		
 		<atc-msg>
 			<name>ATC MSG</name>
 			<path>Aircraft/A320-family/Sounds/Cockpit/ATC-msg-ring.wav</path>

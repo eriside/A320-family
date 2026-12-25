@@ -1,0 +1,24 @@
+# Holding pattern racetrack (custom, FBW style)
+var name = 'HOLD-airbus';
+var parents = [LineSymbol];
+var __self__ = caller(0)[0];
+LineSymbol.makeinstance( name, __self__ );
+
+SymbolLayer.get(name).df_style = {
+	line_width: 5,
+	color: [0.4,0.7,0.4],
+	color_temporary: [0.95,0.95,0.21],
+};
+
+var init = func {
+	var type = me.model.type;
+	var col = (type == "temporary") ? me.getStyle("color_temporary", [0.95,0.95,0.21]) : me.getStyle("color", [0.4,0.7,0.4]);
+	me.element.setColor(col).setStrokeLineWidth(me.getStyle("line_width", 5));
+	# dashed when not in NAV or temporary, solid when managed NAV
+	var nav = getprop("/it-autoflight/output/lat") == 1;
+	if (type == "temporary" or !nav or me.model.exit) {
+		me.element.setStrokeDashArray([32, 16]);
+	} else {
+		me.element.setStrokeDashArray([1, 0]);
+	}
+};

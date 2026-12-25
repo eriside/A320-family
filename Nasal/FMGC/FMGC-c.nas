@@ -51,6 +51,10 @@ var Modes = {
 			throttleMode: " ",
 			throttleModeBox: 0,
 			throttleModeTime: 0,
+			cat1: "",
+			cat2: "",
+			catBox: 0,
+			catTime: 0,
 		},
 	},
 };
@@ -99,9 +103,10 @@ var throttleModeCallback = func(modeNode, timerNode) {
 
 var fma_init = func() {
 	Internal.alt.setValue(10000);
-	setFmaText("apMode", " ", genericCallback, "apModeTime");
-	setFmaText("athrMode", " ", athrCallback, "athrModeTime");
-	setFmaText("fdMode", " ", genericCallback, "fdModeTime");
+	# Sync AP/A-THR/FD columns with the actual switch state (FDs are ON at startup, no change listener would fire)
+	fmaAp();
+	fmaAthr();
+	fmaFd();
 	setFmaText("pitchMode", " ", genericCallback, "pitchModeTime");
 	setFmaText("pitchModeArmed", " ", genericCallback, "pitchModeArmedTime");
 	setFmaText("pitchMode2Armed", " ", genericCallback, "pitchMode2ArmedTime");
@@ -133,6 +138,46 @@ var fma_init = func() {
 };
 
 # Master Thrust
+# Landing capability (FBW FmgcComputer / FCOM): shown when APPR (LAND) armed or active
+#  CAT3 DUAL  : both AP engaged + A/THR active
+#  CAT3 SINGLE: one AP engaged + A/THR active
+#  CAT2       : one AP engaged
+#  CAT1       : FD only
+# Below 100 ft RA the CAT3 capability is latched (as FBW pLand3FailOp/Pass).
+var landCapLatch = "";
+var updateLandCap = func() {
+	var vertM = Output.vert.getValue();
+	var landMode = Output.gsArm.getBoolValue() or vertM == 2 or vertM == 6;
+	var c1 = ""; var c2 = "";
+	if (landMode and (Output.ap1.getBoolValue() or Output.ap2.getBoolValue() or Output.fd1.getBoolValue() or Output.fd2.getBoolValue())) {
+		var a1 = Output.ap1.getBoolValue(); var a2 = Output.ap2.getBoolValue();
+		var athrOn = Output.athr.getBoolValue();
+		var ra = pts.Position.gearAglFt.getValue();
+		var cap = "CAT1";
+		if (a1 and a2 and athrOn) cap = "DUAL";
+		else if ((a1 or a2) and athrOn) cap = "SINGLE";
+		else if (a1 or a2) cap = "CAT2";
+		if (ra < 100 and !pts.Gear.wow[0].getValue()) {
+			if (landCapLatch == "DUAL" and (a1 or a2)) cap = "DUAL";
+			else if (landCapLatch == "SINGLE" and (a1 or a2) and cap != "DUAL") cap = "SINGLE";
+		}
+		landCapLatch = cap;
+		if (cap == "DUAL") { c1 = "CAT 3"; c2 = "DUAL"; }
+		else if (cap == "SINGLE") { c1 = "CAT 3"; c2 = "SINGLE"; }
+		else if (cap == "CAT2") { c1 = "CAT 2"; }
+		else { c1 = "CAT 1"; }
+	} else {
+		landCapLatch = "";
+	}
+	if (c1 != Modes.PFD.FMA.cat1 or c2 != Modes.PFD.FMA.cat2) {
+		Modes.PFD.FMA.cat1 = c1;
+		Modes.PFD.FMA.cat2 = c2;
+		Modes.PFD.FMA.catTime = (c1 != "") ? pts.Sim.Time.elapsedSec.getValue() : 0;
+	}
+	Modes.PFD.FMA.catBox = (c1 != "" and Modes.PFD.FMA.catTime + 10 >= pts.Sim.Time.elapsedSec.getValue());
+};
+
+
 var loopFMA = maketimer(0.05, func() {
 	state1 = systems.FADEC.detentText[0].getValue();
 	state2 = systems.FADEC.detentText[1].getValue();
@@ -203,6 +248,8 @@ var loopFMA = maketimer(0.05, func() {
 			}
 		}
 	}
+	
+	updateLandCap();
 	
 	# Boxes
 	elapsedtime = pts.Sim.Time.elapsedSec.getValue();
@@ -379,13 +426,13 @@ var altvert = func() {
 			if (Internal.altManaged.getBoolValue() == 0) {
 				setFmaText("pitchMode", "ALT", genericCallback, "pitchModeTime");
 			} else {
-				setFmaText("pitchMode", "ALT CSTR", genericCallback, "pitchModeTime");
+				setFmaText("pitchMode", "ALT CST", genericCallback, "pitchModeTime");
 			}
 		} else if (vertText == "ALT CAP") {
 			if (Internal.altManaged.getBoolValue() == 0) {
 				setFmaText("pitchMode", "ALT*", genericCallback, "pitchModeTime");
 			} else {
-				setFmaText("pitchMode", "ALT CSTR*", genericCallback, "pitchModeTime");
+				setFmaText("pitchMode", "ALT CST*", genericCallback, "pitchModeTime");
 			}
 		}
 	}

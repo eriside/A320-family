@@ -74,7 +74,11 @@ var flightPlanController = {
 		setprop("/autopilot/route-manager/vnav/ec/longitude-deg", 0); 
 		setprop("/autopilot/route-manager/vnav/ed/longitude-deg", 0);
 		setprop("/autopilot/route-manager/vnav/ec/show", 0); 
-		setprop("/autopilot/route-manager/vnav/ed/show", 0); 
+		setprop("/autopilot/route-manager/vnav/ed/show", 0);
+		setprop("/autopilot/route-manager/vnav/td/latitude-deg", 0); # T/D (custom)
+		setprop("/autopilot/route-manager/vnav/td/longitude-deg", 0);
+		setprop("/autopilot/route-manager/vnav/td/show", 0);
+
 		me.flightplans[2].activate();
 	},
 	
@@ -96,6 +100,7 @@ var flightPlanController = {
 		me.resetFlightplan(n);
 		me.flightplans[n] = me.flightplans[2].clone();
 		me.temporaryFlag[n] = 1;
+		HoldDB.copyPlan(2, n);
 		if (canvas_mcdu.myDirTo[n] != nil) {
 			canvas_mcdu.myDirTo[n].updateTmpy();
 		}
@@ -129,6 +134,7 @@ var flightPlanController = {
 			me.resetFlightplan(2);
 			me.flightplans[2] = me.flightplans[n].clone();
 			me.flightplans[2].activate();
+			if (n != 3) { HoldDB.copyPlan(n, 2); } else { HoldDB.clear(2); }
 			if (n != 3) {
 				if (mcdu.isNoSid[n] == 1) {
 					mcdu.isNoSid[2] = 1;
@@ -170,6 +176,7 @@ var flightPlanController = {
 		me.temporaryFlag[n] = 0;
 		me.flightPlanChanged(2);
 		me.resetFlightplan(n);
+		HoldDB.clear(n);
 		if (canvas_mcdu.myDirTo[n] != nil) {
 			canvas_mcdu.myDirTo[n].updateTmpy();
 		}
@@ -1023,7 +1030,7 @@ var flightPlanController = {
 		for (var i = me.currentToWptIndex.getValue(); i < me.flightplans[2].getPlanSize(); i += 1) {
 			if (me.flightplans[2].getWP(i).wp_role == "star" or me.flightplans[2].getWP(i).wp_role == "approach") {
 				return [1000000000000000,0];
-			} else if (me.flightplans[2].getWP(i).alt_cstr_type != "above" and me.flightplans[2].getWP(i).alt_cstr != nil and me.flightplans[2].getWP(i).alt_cstr != 0 and (me.flightplans[2].getWP(i).wp_role == "sid" or me.flightplans[2].getWP(i).wp_role == "missed")) {
+			} else if (me.flightplans[2].getWP(i).alt_cstr_type != "above" and me.flightplans[2].getWP(i).alt_cstr != nil and me.flightplans[2].getWP(i).alt_cstr >= Position.indicatedAltitudeFt.getValue() - 250 and me.flightplans[2].getWP(i).alt_cstr != 0 and (me.flightplans[2].getWP(i).wp_role == "sid" or me.flightplans[2].getWP(i).wp_role == "missed")) {
 				return [me.flightplans[2].getWP(i).alt_cstr,i];
 			} 
 		}
@@ -1031,7 +1038,7 @@ var flightPlanController = {
 	},
 	#Find the next speed constraint in managed climb mode
 	getNextClbSpdConst: func(wp_type) {
-		for (var i = me.currentToWptIndex.getValue(); i < me.flightplans[2].getPlanSize(); i += 1) {
+		for (var i = math.max(me.currentToWptIndex.getValue(), 0); i < me.flightplans[2].getPlanSize(); i += 1) {
 			var spdCstr = me.flightplans[2].getWP(i).speed_cstr;
 			var wp_role = me.flightplans[2].getWP(i).wp_role;
 			if (wp_role == "star" or me.flightplans[2].getWP(i).wp_role == "approach" or me.flightplans[2].getWP(i).wp_type == "runway") {
@@ -1044,7 +1051,7 @@ var flightPlanController = {
 	},
 	#Find the next speed constraint in approach mode
 	getNextDecelSpdConst: func(wp_type) {
-		for (var i = me.currentToWptIndex.getValue(); i < me.flightplans[2].getPlanSize(); i += 1) {
+		for (var i = math.max(me.currentToWptIndex.getValue(), 0); i < me.flightplans[2].getPlanSize(); i += 1) {
 			var spdCstr = me.flightplans[2].getWP(i).speed_cstr;
 			var wp_role = me.flightplans[2].getWP(i).wp_role;
 			if (spdCstr != 0 and spdCstr != nil and (wp_role == "approach" or wp_role == "star") and !wp_type) {
@@ -1096,6 +1103,104 @@ var flightPlanController = {
 			setprop("/autopilot/route-manager/vnav/ed/show", 1);
 		}
 	},
+	
+	# calculateTodPoint (custom) - top of descent for the ND (/autopilot/route-manager/vnav/td)
+	# Walks backwards from the destination along the active flight plan with a 3 deg path
+	# (318 ft/NM), respecting F-PLN altitude constraints, until cruise altitude is reached.
+	# 5 NM are added for the deceleration at the descent speed limit altitude.
+	# Shown in takeoff/climb/cruise phases only; hidden once it is behind the aircraft.
+	todPoint: nil,
+	todDistNm: -1,
+	calculateTodPoint: func() {
+		var fp = me.flightplans[2];
+		var arr = me.arrivalIndex[2];
+		var cur = me.currentToWptIndex.getValue();
+		var phase = fmgc.FMGCInternal.phase;
+		if (!me.active.getBoolValue() or fp.destination == nil or arr <= 0 or cur < 1 or cur > arr or phase < 1 or phase > 3) {
+			return me.hideTod();
+		}
+		var crz = fmgc.FMGCInternal.crzSet ? fmgc.FMGCInternal.crzFt : fmgc.Input.alt.getValue();
+		var alt = fp.destination.elevation * M2FT + 50;
+		if (crz - alt < 2000) {
+			return me.hideTod();
+		}
+		var grad = 318.0;
+		var extra = (crz > fmgc.FMGCInternal.desSpdLimAlt + 1000) ? 5 : 0;
+		var distToActive = me.distToWpt.getValue();
+		var legDistTo = func(i) { # distance flown to wp i (from aircraft for the active leg)
+			var w = fp.getWP(i);
+			if (w == nil or w.wp_name == "DISCONTINUITY") return 0;
+			var d = (i == cur) ? distToActive : w.leg_distance;
+			return (d == nil) ? 0 : d;
+		};
+		var todIdx = -1;
+		var before = 0;
+		for (var i = arr; i >= cur; i -= 1) {
+			var w = fp.getWP(i);
+			if (w.alt_cstr != nil and w.alt_cstr > 0 and w.alt_cstr_type != nil) {
+				if (w.alt_cstr_type == "at") {
+					alt = w.alt_cstr;
+				} elsif (w.alt_cstr_type == "above" and alt < w.alt_cstr) {
+					alt = w.alt_cstr;
+				} elsif (w.alt_cstr_type == "below" and alt > w.alt_cstr) {
+					alt = w.alt_cstr;
+				}
+			}
+			if (alt >= crz) {
+				alt = crz; # level at cruise here, keep the T/D found further downstream
+				continue;
+			}
+			# below cruise at wp i: the descent must have started on the leg to wp i or earlier
+			var legDist = legDistTo(i);
+			var need = (crz - alt) / grad;
+			if (need <= legDist) {
+				todIdx = i;
+				before = need;
+				alt = crz;
+			} else {
+				todIdx = -1; # not yet found (an earlier ceiling constraint moves T/D back)
+				alt += legDist * grad;
+			}
+		}
+		if (todIdx == -1) {
+			return me.hideTod(); # already past T/D (or above the profile)
+		}
+		before += extra;
+		while (before > legDistTo(todIdx)) {
+			if (todIdx <= cur) {
+				return me.hideTod();
+			}
+			before -= legDistTo(todIdx);
+			todIdx -= 1;
+		}
+		var legFull = fp.getWP(todIdx).leg_distance;
+		if (legFull == nil) legFull = 0;
+		me.todPoint = fp.pathGeod(todIdx - 1, math.max(legFull - before, 0));
+		if (me.todPoint == nil) {
+			return me.hideTod();
+		}
+		# distance from aircraft to T/D along the route
+		var dist = me.distToWpt.getValue();
+		for (var i = cur + 1; i <= todIdx; i += 1) {
+			dist += legDistTo(i);
+		}
+		me.todDistNm = math.max(dist - before, 0);
+		setprop("/autopilot/route-manager/vnav/td/latitude-deg", me.todPoint.lat);
+		setprop("/autopilot/route-manager/vnav/td/longitude-deg", me.todPoint.lon);
+		setprop("/autopilot/route-manager/vnav/td/dist-nm", me.todDistNm);
+		setprop("/autopilot/route-manager/vnav/td/show", 1);
+	},
+	hideTod: func() {
+		me.todPoint = nil;
+		me.todDistNm = -1;
+		if (getprop("/autopilot/route-manager/vnav/td/latitude-deg") == nil) { # ND symbol needs lat/lon, else canvas error spam
+			setprop("/autopilot/route-manager/vnav/td/latitude-deg", 0);
+			setprop("/autopilot/route-manager/vnav/td/longitude-deg", 0);
+		}
+		setprop("/autopilot/route-manager/vnav/td/show", 0);
+		return nil;
+	},
+
 	#Set the climb symbol on the ND from getClbAltConst method
 	calculateClbPoint: func(isMng) {
 		if (me.currentToWptIndex.getValue() < 0) {
@@ -1204,6 +1309,13 @@ var flightPlanController = {
 	
 	# runDecel - used to ensure that only flightplanchanged will update the decel point
 	updatePlans: func(runDecel = 0) {
+		# (custom) after a fly-over / >90 deg turn, draw (and predict) one turn followed by a direct leg to the next fix,
+		# like the GPS leg controller actually flies it, instead of FG's S-shaped "compensation turn" back onto the old leg line
+		foreach (var fpn; [0, 1, 2]) {
+			if (me.flightplans[fpn] != nil and me.flightplans[fpn].followLegTrackToFix) {
+				me.flightplans[fpn].followLegTrackToFix = 0;
+			}
+		}
 		if (fmgc.FMGCInternal.toFromSet and me.flightplans[2].departure != nil and me.flightplans[2].destination != nil) { # check if flightplan exists
 			if (!me.active.getBoolValue()) {
 				if (me.currentToWptIndex.getValue() < 1) {
@@ -1270,3 +1382,13 @@ var flightPlanController = {
 };
 
 var flightPlanTimer = maketimer(0.1, flightPlanController, flightPlanController.updatePlans);
+
+# Top of descent (custom): recalculated every 2 s
+var todTimer = maketimer(2, func {
+	call(flightPlanController.calculateTodPoint, nil, flightPlanController, nil, var err = []);
+	if (size(err)) {
+		debug.printerror(err);
+		flightPlanController.hideTod();
+	}
+});
+setlistener("/sim/signals/fdm-initialized", func { todTimer.start(); });

@@ -554,6 +554,34 @@
 	</filter>
 	
 	<filter>
+		<name>LNAV XTK Select (hold)</name>
+		<type>gain</type>
+		<gain>1.0</gain>
+		<input>
+			<condition>
+				<property>/FMGC/hold/active</property>
+			</condition>
+			<property>/FMGC/hold/xtk-nm</property>
+		</input>
+		<input>/instrumentation/gps/wp/wp[1]/course-error-nm</input>
+		<output>/FMGC/internal/lnav-xtk-nm</output>
+	</filter>
+	
+	<filter>
+		<name>LNAV Course Select (hold)</name>
+		<type>gain</type>
+		<gain>1.0</gain>
+		<input>
+			<condition>
+				<property>/FMGC/hold/active</property>
+			</condition>
+			<property>/FMGC/hold/crs-deg</property>
+		</input>
+		<input>/instrumentation/gps/wp/leg-true-course-deg</input>
+		<output>/FMGC/internal/lnav-crs-deg</output>
+	</filter>
+	
+	<filter>
 		<name>LNAV Course Correction</name>
 		<type>gain</type>
 		<gain>
@@ -565,7 +593,7 @@
 				</table>
 			</expression>
 		</gain>
-		<input>/instrumentation/gps/wp/wp[1]/course-error-nm</input>
+		<input>/FMGC/internal/lnav-xtk-nm</input>
 		<output>/it-autoflight/internal/course-error-deg</output>
 		<min>-45</min>
 		<max>45</max>
@@ -597,7 +625,7 @@
 			</condition>
 			<expression>
 				<sum>
-					<property>/instrumentation/gps/wp/leg-true-course-deg</property>
+					<property>/FMGC/internal/lnav-crs-deg</property>
 					<property>/it-autoflight/internal/course-error-deg</property>
 					<product>
 						<property>/it-autoflight/internal/drift-angle-deg</property>
@@ -693,11 +721,51 @@
 		</period>
 	</filter>
 	
+	<!-- Custom: FG scales LOC/GS deflection with signal quality beyond 18 NM; undo that so the
+	     A320 can use the LOC/GS out to ~25 NM with correct deviations (see FMGC-b checkLoc) -->
+	<filter>
+		<name>ILS LOC Deflection Corrected</name>
+		<type>gain</type>
+		<gain>1.0</gain>
+		<input>
+			<expression>
+				<div>
+					<property>/instrumentation/nav[0]/heading-needle-deflection-norm</property>
+					<max>
+						<property>/instrumentation/nav[0]/signal-quality-norm</property>
+						<value>0.2</value>
+					</max>
+				</div>
+			</expression>
+		</input>
+		<output>/FMGC/internal/ils-loc-defl-norm</output>
+		<min>-1.0</min>
+		<max>1.0</max>
+	</filter>
+	
+	<filter>
+		<name>ILS GS Deflection Corrected</name>
+		<type>gain</type>
+		<gain>1.0</gain>
+		<input>
+			<expression>
+				<div>
+					<property>/instrumentation/nav[0]/gs-needle-deflection-norm</property>
+					<max>
+						<property>/instrumentation/nav[0]/signal-quality-norm</property>
+						<value>0.2</value>
+					</max>
+				</div>
+			</expression>
+		</input>
+		<output>/FMGC/internal/ils-gs-defl-norm</output>
+	</filter>
+	
 	<filter>
 		<name>Nav Deflection</name>
 		<type>gain</type>
 		<gain>1.0</gain>
-		<input>/instrumentation/nav[0]/heading-needle-deflection-norm</input>
+		<input>/FMGC/internal/ils-loc-defl-norm</input>
 		<output>/it-autoflight/internal/nav-deflection-norm</output>
 	</filter>
 	

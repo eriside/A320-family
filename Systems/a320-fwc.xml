@@ -2532,15 +2532,15 @@
 					/instrumentation/radar-altimeter-difference-ft gt 15
 					<test logic="AND">
 						<test logic="OR">
-							/instrumentation/nav[0]/gs-needle-deflection-norm gt 0.5
-							/instrumentation/nav[0]/gs-needle-deflection-norm lt -0.5
+							/FMGC/internal/ils-gs-defl-norm gt 0.5
+							/FMGC/internal/ils-gs-defl-norm lt -0.5
 						</test>
 						/position/gear-agl-ft ge 100
 					</test>
 					<test logic="AND">
 						<test logic="OR">
-							/instrumentation/nav[0]/heading-needle-deflection-norm gt 0.125
-							/instrumentation/nav[0]/heading-needle-deflection-norm lt -0.125
+							/FMGC/internal/ils-loc-defl-norm gt 0.125
+							/FMGC/internal/ils-loc-defl-norm lt -0.125
 						</test>
 						/position/gear-agl-ft ge 15
 					</test>
