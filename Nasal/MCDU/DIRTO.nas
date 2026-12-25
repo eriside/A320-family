@@ -145,6 +145,7 @@ var dirTo = {
 		canvas_mcdu.pageSwitch[me.computer].setBoolValue(0);
 	},
 	fieldL1: func(text, override = 0, overrideIndex = -1) {
+		me.restartIfRadials();
 		me.makeTmpy();
 		me.L1[0] = text;
 		if (size(text) == 16) {
@@ -233,6 +234,7 @@ var dirTo = {
 		mcdu_scratchpad.scratchpads[me.computer].empty();
 	},
 	leftFieldBtn: func(index) {
+		me.restartIfRadials();
 		me.makeTmpy();
 		me.L1[0] = me.vector[index - 2].wp_name;
 		fmgc.flightPlanController.directTo(me.vector[index - 2], me.computer);
@@ -252,6 +254,7 @@ var dirTo = {
 			fmgc.flightPlanController.destroyTemporaryFlightPlan(me.computer, 0);
 			me.L1 = [" [       ]", " WAYPOINT", "blu"];
 			me.R1 = ["----   ---  ", "UTC   DIST  ", "wht"];
+			me.resetRadials();
 		} else {
 			mcdu_message(me.computer, "NOT ALLOWED");
 		}
@@ -262,6 +265,7 @@ var dirTo = {
 			fmgc.flightPlanController.destroyTemporaryFlightPlan(me.computer, 1);
 			me.L1 = [" [       ]", " WAYPOINT", "blu"];
 			me.R1 = ["----   ---  ", "UTC   DIST  ", "wht"];
+			me.resetRadials();
 			setprop("MCDU[" ~ me.computer ~ "]/page", "F-PLNA"); # todo - remember horizontal srcoll of f-plna?
 		} else {
 			mcdu_message(me.computer, "NOT ALLOWED");
@@ -269,5 +273,133 @@ var dirTo = {
 	},
 	updateDist: func(dist) {
 		me.R1 = ["----   " ~ sprintf("%.0f", dist) ~ "  ", "UTC   DIST  ", "wht"];
+	},
+
+	# --- RADIAL IN / RADIAL OUT (custom) ---
+	# RADIAL IN:  entry = magnetic course flown TO the DIR TO waypoint. An "INTCPT" point is put on that
+	#             inbound course so the aircraft intercepts it at about 45 deg (at least 5 NM before the fix).
+	# RADIAL OUT: entry = magnetic course flown FROM the waypoint. A point "Rxxx" 50 NM out on that radial
+	#             is put after the waypoint, followed by a discontinuity.
+	# Entries are made in the DIR TO temporary flight plan, after selecting the waypoint; CLR removes them.
+	radialIn: nil,
+	radialOut: nil,
+	radialOutName: nil,
+	radialOutAddedDiscon: 0,
+	resetRadials: func() {
+		me.radialOutAddedDiscon = 0;
+		me.radialIn = nil;
+		me.radialOut = nil;
+		me.radialOutName = nil;
+		me.R4 = ["[   ]  ", "RADIAL IN   ", "blu"];
+		me.R5 = ["[   ]  ", "RADIAL OUT  ", "blu"];
+	},
+	removeRadial: func(type) {
+		var fpc = fmgc.flightPlanController;
+		var plan = me.computer;
+		var fp = fpc.flightplans[plan];
+		if (type == "in" and me.radialIn != nil) {
+			var i = fpc.DirToIndex - 1;
+			if (fp.getWP(i) != nil and fp.getWP(i).wp_name == "INTCPT") {
+				fp.deleteWP(i);
+				fmgc.windController.deleteWind(plan, i);
+				fpc.DirToIndex -= 1;
+			}
+			me.radialIn = nil;
+			me.R4 = ["[   ]  ", "RADIAL IN   ", "blu"];
+		} elsif (type == "out" and me.radialOut != nil) {
+			var i = fpc.DirToIndex + 1;
+			if (fp.getWP(i) != nil and fp.getWP(i).wp_name == me.radialOutName) {
+				fp.deleteWP(i);
+				fmgc.windController.deleteWind(plan, i);
+				# remove the discontinuity we added (not one that was there before)
+				if (me.radialOutAddedDiscon and fp.getWP(i) != nil and fp.getWP(i).wp_name == "DISCONTINUITY") {
+					fp.deleteWP(i);
+				}
+			}
+			me.radialOutAddedDiscon = 0;
+			me.radialOut = nil;
+			me.radialOutName = nil;
+			me.R5 = ["[   ]  ", "RADIAL OUT  ", "blu"];
+		}
+	},
+	radialEntry: func(type) {
+		var fpc = fmgc.flightPlanController;
+		var plan = me.computer;
+		var sp = mcdu_scratchpad.scratchpads[plan].scratchpad;
+		if (!dirToFlag or !fpc.temporaryFlag[plan] or fpc.DirToIndex == nil) {
+			mcdu_message(plan, "NOT ALLOWED"); # select the DIR TO waypoint first
+			return;
+		}
+		var fp = fpc.flightplans[plan];
+		var fix = fp.getWP(fpc.DirToIndex);
+		if (fix == nil or fix.wp_name == "DISCONTINUITY") {
+			mcdu_message(plan, "NOT ALLOWED");
+			return;
+		}
+		if (sp == "CLR") {
+			me.removeRadial(type);
+			mcdu_scratchpad.scratchpads[plan].empty();
+			fpc.flightPlanChanged(plan);
+			canvas_mcdu.pageSwitch[plan].setBoolValue(0);
+			return;
+		}
+		if (size(sp) < 1 or size(sp) > 3 or num(sp) == nil or find(".", sp) != -1) {
+			mcdu_message(plan, "FORMAT ERROR");
+			return;
+		}
+		var crsMag = num(sp);
+		if (crsMag < 0 or crsMag > 360) {
+			mcdu_message(plan, "ENTRY OUT OF RANGE");
+			return;
+		}
+		if (crsMag == 360) { crsMag = 0; }
+		var fixPos = geo.Coord.new().set_latlon(fix.wp_lat, fix.wp_lon);
+		var crsTrue = geo.normdeg(crsMag + magvar(fix.wp_lat, fix.wp_lon));
+
+		if (type == "in") {
+			me.removeRadial("in");
+			var acft = geo.aircraft_position();
+			var back = geo.normdeg(crsTrue + 180); # direction from the fix back along the inbound course
+			var distNm = fixPos.distance_to(acft) / 1852;
+			var ang = (fixPos.course_to(acft) - back) * D2R;
+			var along = distNm * math.cos(ang);
+			var xtrk = math.abs(distNm * math.sin(ang));
+			var d = math.max(along - xtrk, 5); # 45 deg intercept, never closer than 5 NM to the fix
+			var ip = geo.Coord.new(fixPos).apply_course_distance(back, d * 1852);
+			var idx = fpc.DirToIndex;
+			fp.insertWP(createWP(ip.lat(), ip.lon(), "INTCPT"), idx);
+			fmgc.windController.insertWind(plan, idx, 0, "INTCPT");
+			fpc.DirToIndex += 1;
+			me.radialIn = crsMag;
+			me.R4 = [sprintf("%03d", crsMag) ~ "  ", "RADIAL IN   ", "yel"];
+		} else {
+			me.removeRadial("out");
+			var op = geo.Coord.new(fixPos).apply_course_distance(crsTrue, 50 * 1852);
+			var name = sprintf("R%03d", crsMag);
+			var idx = fpc.DirToIndex + 1;
+			var rwp = createWP(op.lat(), op.lon(), name);
+			rwp.fly_type = "flyOver"; # straight radial out to its end (no turn anticipation to the leg after the discontinuity)
+			fp.insertWP(rwp, idx);
+			fmgc.windController.insertWind(plan, idx, 0, name);
+			var sizeBefore = fp.getPlanSize();
+			fpc.addDiscontinuity(idx + 1, plan);
+			me.radialOutAddedDiscon = fp.getPlanSize() > sizeBefore;
+			me.radialOut = crsMag;
+			me.radialOutName = name;
+			me.R5 = [sprintf("%03d", crsMag) ~ "  ", "RADIAL OUT  ", "yel"];
+		}
+		mcdu_scratchpad.scratchpads[plan].empty();
+		fpc.flightPlanChanged(plan);
+		canvas_mcdu.pageSwitch[plan].setBoolValue(0);
+	},
+	# a new DIR TO waypoint while radials are set: start again from a fresh temporary flight plan
+	restartIfRadials: func() {
+		if (me.radialIn != nil or me.radialOut != nil) {
+			if (fmgc.flightPlanController.temporaryFlag[me.computer]) {
+				fmgc.flightPlanController.destroyTemporaryFlightPlan(me.computer, 0);
+			}
+			dirToFlag = 0;
+		}
+		me.resetRadials();
 	},
 };

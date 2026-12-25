@@ -645,18 +645,19 @@ var masterFMGC = maketimer(0.2, func {
 			systems.PNEU.pressMode.setValue("CR");
 		}
 	} elsif (FMGCInternal.phase == 3) {
-		if (FMGCInternal.crzFl >= 200) {
-			if ((flightPlanController.arrivalDist.getValue() <= 200 or altSel < 20000)) {
-				newphase = 4;
-				systems.PNEU.pressMode.setValue("DE");
-			}
-		} else {
-			if ((flightPlanController.arrivalDist.getValue() <= 200 or altSel < (FMGCInternal.crzFl * 100))) { # todo - not sure about crzFl condition, investigate what happens!
-				newphase = 4;
-				systems.PNEU.pressMode.setValue("DE");
-			}
+		# Custom (FBW logic): DES phase only when a descent mode is engaged and canInitiateDes(),
+		# no longer automatically at 200 NM to destination (that kicked short flights out of CRZ)
+		if (crzDescentActive() and canInitiateDes()) {
+			newphase = 4;
+			systems.PNEU.pressMode.setValue("DE");
 		}
 	} elsif (FMGCInternal.phase == 4) {
+		# Custom (FBW DescentPhase): back to CRZ when level at CRZ FL with FCU at CRZ FL
+		var curFl = math.round(alt / 100);
+		if (FMGCInternal.crzSet and curFl == FMGCInternal.crzFl and int(altSel / 100) == curFl) {
+			newphase = 3;
+			systems.PNEU.pressMode.setValue("CR");
+		}
 		if (FMGCInternal.decel) {
 			newphase = 5;
 		}
@@ -905,6 +906,140 @@ var updateAirportRadios = func {
 setlistener(FMGCNodes.phase, updateAirportRadios, 0, 0);
 setlistener(flightPlanController.changed, updateAirportRadios, 0, 0);
 
+# Default THR RED / ACC (custom): field elevation + 1500 ft like the real FMGC (was a fixed 1500 ft MSL,
+# which at high airports ended SRS almost right after liftoff). Pilot entries (thracc-set) are kept.
+# Takeoff uses the departure airport, descent/approach/go-around the destination (PERF GA).
+var defaultThrAccPhase = -1;
+var updateDefaultThrAcc = func() {
+	var ph = FMGCInternal.phase;
+	if (ph >= 4 and ph <= 6 and (defaultThrAccPhase < 4 or defaultThrAccPhase > 6)) {
+		setprop("/MCDUC/thracc-set", 0); # PERF GA starts with default values again
+	}
+	defaultThrAccPhase = ph;
+	if (getprop("/MCDUC/thracc-set")) {
+		return;
+	}
+	var icao = nil;
+	if (ph <= 1) {
+		if (!pts.Gear.wow[0].getBoolValue()) {
+			return; # Don't move the values while taking off
+		}
+		icao = FMGCInternal.depApt;
+	} elsif (ph >= 4 and ph <= 6) {
+		icao = FMGCInternal.arrApt;
+	}
+	if (icao == nil or icao == "") {
+		return;
+	}
+	var apt = airportinfo(icao);
+	if (apt == nil) {
+		return;
+	}
+	var ft = math.round(apt.elevation * M2FT + 1500, 10);
+	setprop("/systems/fadec/clbreduc-ft", ft);
+	setprop("/FMGC/internal/accel-agl-ft", ft);
+};
+setlistener(FMGCNodes.phase, updateDefaultThrAcc, 0, 0);
+setlistener(flightPlanController.changed, updateDefaultThrAcc, 0, 0);
+
+# --- REC MAX / OPT FL and CRZ FL handling (custom, logic from FBW A32NX) ---
+var MAX_CERT_FL = 398;    # max certified FL (REC MAX cap)
+var MAX_CRZ_FL = 390;     # max enterable CRZ FL
+
+# Gross weight in tonnes from entered ZFW + FOB, nil if ZFW not entered
+var getGrossWeightT = func() {
+	if (!FMGCInternal.zfwSet) { return nil; }
+	return (FMGCInternal.zfw + FMGCInternal.fob) * LB2KG;
+}
+
+var getIsaDeviation = func() {
+	var alt = getprop("/instrumentation/altimeter/pressure-alt-ft");
+	if (alt == nil) { alt = pts.Position.altitudeFt.getValue(); }
+	var sat = getprop("/environment/temperature-degc") or 0;
+	return sat - (15 - 0.0019812 * math.min(alt, 36089));
+}
+
+# REC MAX FL as FBW getMaxFlCorrected(): fit of FCOM max alt vs GW / ISA dev
+var getRecMaxFl = func() {
+	var gw = getGrossWeightT();
+	if (gw == nil) { return nil; }
+	var t = getIsaDeviation();
+	var fl = (t <= 10) ? (-2.778 * gw + 578.667) : ((t * -0.039 - 2.389) * gw + t * -0.667 + 585.334);
+	return math.min(math.round(fl), MAX_CERT_FL);
+}
+
+# OPT FL as FBW PROG page: REC MAX rounded down to 5, needs ZFW + block, all engines on or on ground
+var getOptFl = func() {
+	var rec = getRecMaxFl();
+	if (rec == nil or !FMGCInternal.blockSet) { return nil; }
+	var onGround = pts.Gear.wow[0].getBoolValue();
+	var allEng = pts.Engines.Engine.n1Actual[0].getValue() >= 15 and pts.Engines.Engine.n1Actual[1].getValue() >= 15;
+	if (!onGround and !allEng) { return nil; }
+	return math.floor(rec / 5) * 5;
+}
+
+# FBW handleFcuAltKnobTurn(): descent modes that can start the DES phase from CRZ
+var crzDescentActive = func() {
+	var pm = Modes.PFD.FMA.pitchMode;
+	return (pm == "DES" or pm == "OP DES" or (pm == "V/S" and Input.vs.getValue() < 0) or (pm == "FPA" and Input.fpa.getValue() < 0));
+}
+
+# FBW canInitiateDes(): normal descent (< 200 NM or below FL200) or early descent (FCU <= FL200)
+var canInitiateDes = func() {
+	if (!FMGCInternal.crzSet or FMGCInternal.crzFl <= 0) { return 0; }
+	var dist = flightPlanController.arrivalDist.getValue() or 0;
+	var fl = math.round(pts.Instrumentation.Altimeter.indicatedFt.getValue() / 100);
+	var fcuFl = Input.alt.getValue() / 100;
+	var crz = FMGCInternal.crzFl;
+	return (((dist < 200 or fl < 200) and fcuFl < crz and fcuFl < fl) or (dist >= 200 and fl > 200 and fcuFl <= 200));
+}
+
+var newCrzAltMsg = func(ft) {
+	var msg = mcdu_scratchpad.TypeIIMessage.new("NEW CRZ ALT - " ~ ft);
+	mcdu_scratchpad.messageQueues[0].addNewMsg(msg);
+	mcdu_scratchpad.messageQueues[1].addNewMsg(msg);
+}
+
+# Set new CRZ FL everywhere (INIT A, PROG, VERT REV, route manager)
+var setCruiseLevel = func(fl) {
+	fl = int(fl);
+	FMGCInternal.crzFt = fl * 100;
+	FMGCInternal.crzFl = fl;
+	FMGCInternal.crzProg = fl;
+	FMGCInternal.crzSet = 1;
+	altvert();
+	updateRouteManagerAlt();
+	mcdu.updateCrzLvlCallback();
+	if (FMGCInternal.blockConfirmed) {
+		FMGCInternal.fuelCalculating = 0;
+		fuelCalculating.setValue(0);
+		FMGCInternal.fuelCalculating = 1;
+		fuelCalculating.setValue(1);
+	}
+}
+
+# FBW checkCruiseLevelChangeDueToFcu(): in CLB (FCU above CRZ FL) or CRZ (FCU != CRZ FL) with
+# CLB/OP CLB/DES/OP DES/VS/FPA engaged for 3 s -> CRZ FL = FCU altitude, msg NEW CRZ ALT
+var crzChangeTime = 0;
+var crzChangeCheck = maketimer(0.5, func() {
+	var ph = FMGCInternal.phase;
+	var fcuFl = int(Input.alt.getValue() / 100);
+	var crz = FMGCInternal.crzSet ? FMGCInternal.crzFl : 0;
+	var pm = Modes.PFD.FMA.pitchMode;
+	var modeOk = (pm == "CLB" or pm == "OP CLB" or pm == "DES" or pm == "OP DES" or pm == "V/S" or pm == "FPA");
+	if (fcuFl > 0 and fcuFl <= MAX_CRZ_FL and modeOk and ((ph == 2 and fcuFl > crz) or (ph == 3 and fcuFl != crz))) {
+		crzChangeTime += 0.5;
+		if (crzChangeTime >= 3) {
+			crzChangeTime = 0;
+			setCruiseLevel(fcuFl);
+			newCrzAltMsg(fcuFl * 100);
+		}
+	} else {
+		crzChangeTime = 0;
+	}
+});
+crzChangeCheck.start();
+
 var reset_FMGC = func {
 	FMGCInternal.phase = 0;
 	FMGCNodes.phase.setValue(0);
@@ -957,8 +1092,9 @@ var reset_FMGC = func {
 var ktsToMach = func(val) { return val * FMGCNodes.ktsToMachFactor.getValue(); }
 var machToKts = func(val) { return val * FMGCNodes.machToKtsFactor.getValue(); }
 
+var mngPhase = 0;
 var ManagedSPD = maketimer(0.25, func {
-	if (FMGCInternal.crzSet and FMGCInternal.costIndexSet) {
+	if (1) { # Managed SPD (custom): was "crzSet and costIndexSet" - without them speed silently reverted to selected after takeoff
 		if (Custom.Input.spdManaged.getBoolValue()) {
 			altitude = pts.Instrumentation.Altimeter.indicatedFt.getValue();
 			ktsmach = Input.ktsMach.getValue();
@@ -980,10 +1116,16 @@ var ManagedSPD = maketimer(0.25, func {
 				constraintSpeed = flightPlanController.flightplans[2].getWP(FPLN.currentWP.getValue()).speed_cstr;
 			}
 			
+			# Takeoff phase after SRS has ended (e.g. CLB/OP CLB engaged before the phase switch): use climb speeds (custom)
+			mngPhase = FMGCInternal.phase;
+			if (mngPhase == 1 and Modes.PFD.FMA.pitchMode != " " and Modes.PFD.FMA.pitchMode != "SRS") {
+				mngPhase = 2;
+			}
+			
 			if ((Modes.PFD.FMA.pitchMode == " " or Modes.PFD.FMA.pitchMode == "SRS") and (FMGCInternal.phase == 0 or FMGCInternal.phase == 1)) {
 				FMGCInternal.mngKtsMach = 0;
-				FMGCInternal.mngSpdCmd = FMGCInternal.v2;
-			} elsif ((FMGCInternal.phase == 2 or FMGCInternal.phase == 3) and altitude <= FMGCInternal.clbSpdLimAlt) {
+				FMGCInternal.mngSpdCmd = FMGCInternal.v2set ? FMGCInternal.v2 : math.max(FMGCNodes.vls.getValue() + 15, 120);
+			} elsif ((mngPhase == 2 or mngPhase == 3) and altitude <= FMGCInternal.clbSpdLimAlt) {
 				# Speed is maximum of greendot / climb speed limit
 				FMGCInternal.mngKtsMach = 0;
 				
@@ -992,7 +1134,7 @@ var ManagedSPD = maketimer(0.25, func {
 				} else {
 					FMGCInternal.mngSpdCmd = FMGCInternal.decel ? FMGCInternal.minspeed : math.clamp(FMGCInternal.clbSpdLim, FMGCInternal.clean, 999);
 				}
-			} elsif ((FMGCInternal.phase == 2 or FMGCInternal.phase == 3) and altitude > (FMGCInternal.clbSpdLimAlt + 20)) {
+			} elsif ((mngPhase == 2 or mngPhase == 3) and altitude > (FMGCInternal.clbSpdLimAlt + 20)) {
 				FMGCInternal.mngKtsMach = FMGCInternal.machSwitchover ? 1 : 0;
 				
 				if (constraintSpeed != nil and constraintSpeed != 0) {
@@ -1023,9 +1165,20 @@ var ManagedSPD = maketimer(0.25, func {
 				}
 			}
 			
+			# Holding speed (custom, FBW): approaching / in a hold
+			if (mngPhase >= 2 and !FMGCInternal.decel and holdSpeedActive()) {
+				var holdSpd = holdSpeedKt();
+				if (FMGCInternal.mngKtsMach) {
+					FMGCInternal.mngKtsMach = 0;
+					FMGCInternal.mngSpdCmd = holdSpd;
+				} else {
+					FMGCInternal.mngSpdCmd = math.min(FMGCInternal.mngSpdCmd, holdSpd);
+				}
+			}
+			
 			# Clamp to maneouvering speed of current configuration and maxspeed
 			# Use minspeed node rather than variable, because we don't want to take GS MINI into account
-			if (FMGCInternal.phase >= 2) {
+			if (mngPhase >= 2) {
 				if (!FMGCInternal.mngKtsMach) {
 					FMGCInternal.mngSpd = math.clamp(FMGCInternal.mngSpdCmd, FMGCNodes.minspeed.getValue(), FMGCInternal.maxspeed);
 				} else {

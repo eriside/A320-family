@@ -8,7 +8,7 @@ var perfGAInput = func(key, i) {
 		if (scratchpad == "CLR") {
 			setprop("/systems/fadec/clbreduc-ft", 1500);
 			setprop("/FMGC/internal/accel-agl-ft", 1500);
-			setprop("MCDUC/thracc-set", 0);
+			setprop("MCDUC/thracc-set", 0); fmgc.updateDefaultThrAcc(); # custom: back to field elevation + 1500
 			mcdu_scratchpad.scratchpads[i].empty();
 		} else {
 			var tfs = size(scratchpad);

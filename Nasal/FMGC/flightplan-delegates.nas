@@ -259,6 +259,7 @@ var A320GPSDelegate = {
 		if (!me.flightplan.active)
             return;
 			
+        if (fmgc.Hold.blocksSequencing()) return; # hold at TO waypoint (hold.nas sequences after exit)
         if (me._modeProp.getValue() == 'leg') {
             if (me.flightplan.current + 1 >= me.flightplan.numWaypoints()) {
 				#logprint(LOG_INFO, "default GPS sequencing, finishing flightplan");

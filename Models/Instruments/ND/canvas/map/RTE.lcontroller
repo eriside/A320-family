@@ -70,6 +70,10 @@ var searchCmd = func {
 			var leg = driver.getWP(idx, i);
 			if(leg == nil) continue;
 			var path = nil;
+			if(leg.wp_type == "discontinuity") {
+				discontinuity = 1;
+				continue;
+			}
 			if(discontinuity)
 				path = [{},{lon:leg.wp_lon, lat:leg.wp_lat}];
 			else

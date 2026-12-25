@@ -59,13 +59,14 @@ var Position = {
 };
 
 var Radio = {
-	gsDefl: props.globals.getNode("/instrumentation/nav[0]/gs-needle-deflection-norm", 1),
+	gsDefl: props.globals.getNode("/FMGC/internal/ils-gs-defl-norm", 1),
 	gsDeflTemp: 0,
 	inRange: props.globals.getNode("/instrumentation/nav[0]/in-range", 1),
-	locDefl: props.globals.getNode("/instrumentation/nav[0]/heading-needle-deflection-norm", 1),
+	locDefl: props.globals.getNode("/FMGC/internal/ils-loc-defl-norm", 1),
 	locDeflTemp: 0,
 	signalQuality: props.globals.getNode("/instrumentation/nav[0]/signal-quality-norm", 1),
 	signalQualityTemp: 0,
+	isLoc: props.globals.getNode("/instrumentation/nav[0]/nav-loc", 1), # ILS tuned (FBW: APPR/LOC armable as soon as an ILS is tuned)
 };
 
 var Velocities = {
@@ -183,6 +184,8 @@ var Custom = {
 	ndTrkSel: [props.globals.getNode("/instrumentation/efis[0]/trk-selected", 1), props.globals.getNode("/instrumentation/efis[1]/trk-selected", 1)],
 	showHdg: props.globals.initNode("/it-autoflight/custom/show-hdg", 1, "BOOL"),
 	trkFpa: props.globals.initNode("/it-autoflight/custom/trk-fpa", 0, "BOOL"),
+	vertManaged: props.globals.initNode("/it-autoflight/custom/vert-managed", 0, "BOOL"), # Managed CLB/DES (custom)
+	mngAltTgt: props.globals.initNode("/it-autoflight/custom/managed-alt-target", 10000, "INT"),
 	Input: {
 		spdManaged: props.globals.getNode("/it-autoflight/input/spd-managed", 1),
 	},
@@ -221,6 +224,7 @@ var ITAF = {
 		Input.trueCourse.setBoolValue(0);
 		Input.toga.setBoolValue(0);
 		Custom.Input.spdManaged.setBoolValue(0);
+		Custom.vertManaged.setBoolValue(0);
 		Output.ap1.setBoolValue(0);
 		Output.ap2.setBoolValue(0);
 		Output.athr.setBoolValue(0);
@@ -345,9 +349,19 @@ var ITAF = {
 			me.checkFlch(Settings.accelFt.getValue());
 		}
 		
+		# Managed CLB/DES needs NAV - revert to selected (OP CLB/OP DES) otherwise
+		if (Custom.vertManaged.getBoolValue() and Output.latTemp != 1) {
+			me.cancelManagedVert();
+			Output.vertTemp = Output.vert.getValue();
+		}
+
 		# Altitude Capture/Sync Logic
 		if (Output.vertTemp != 0) {
-			Internal.alt.setValue(Input.alt.getValue());
+			if (Custom.vertManaged.getBoolValue()) {
+				Internal.alt.setValue(Custom.mngAltTgt.getValue());
+			} else {
+				Internal.alt.setValue(Input.alt.getValue());
+			}
 		}
 		Internal.altTemp = Internal.alt.getValue();
 		Internal.altDiff = Internal.altTemp - Position.indicatedAltitudeFtTemp;
@@ -394,7 +408,15 @@ var ITAF = {
 		Velocities.trueAirspeedKtTemp = Velocities.trueAirspeedKt.getValue();
 		FPLN.activeTemp = FPLN.active.getValue();
 		FPLN.currentWPTemp = FPLN.currentWP.getValue();
-		
+
+		# Managed CLB/DES: update target, resume CLB/DES after an ALT CST level-off
+		if (Custom.vertManaged.getBoolValue()) {
+			Custom.mngAltTgt.setValue(me.getManagedAlt());
+			if (Output.vert.getValue() == 0 and Text.vert.getValue() == "ALT HLD" and abs(Custom.mngAltTgt.getValue() - Internal.alt.getValue()) >= 250) {
+				me.setVertMode(4);
+			}
+		}
+
 		# Waypoint Advance Logic
 		if (flightPlanController.num[2].getValue() > 0 and FPLN.activeTemp == 1 and FPLN.currentWPTemp != -1) {
 			if ((FPLN.currentWPTemp + 1) < flightPlanController.num[2].getValue()) {
@@ -427,7 +449,9 @@ var ITAF = {
 				# TODO - if in HDG mode, if no distance, then crosstrack error must be less than 5nm
 				# TODO - if in nav, no distance condition applies, but DEST course error must be less than 30 (CONFIRM)
 				
-				if (abs(FPLN.deltaAngle) < 120 and FPLN.wp0Dist.getValue() <= FPLN.turnDist and !Gear.wow1.getBoolValue() and fmgc.flightPlanController.flightplans[2].getWP(FPLN.currentWPTemp).fly_type == "flyBy") {
+				if (Hold.blocksSequencing()) {
+					# Hold at the TO waypoint: the hold guidance (hold.nas) sequences after the exit
+				} elsif (abs(FPLN.deltaAngle) < 120 and FPLN.wp0Dist.getValue() <= FPLN.turnDist and !Gear.wow1.getBoolValue() and fmgc.flightPlanController.flightplans[2].getWP(FPLN.currentWPTemp).fly_type == "flyBy") {
 					flightPlanController.autoSequencing();
 				} elsif (FPLN.wp0Dist.getValue() <= 0.15 and !Gear.wow1.getBoolValue()) {
 					flightPlanController.autoSequencing();
@@ -618,6 +642,11 @@ var ITAF = {
 	},
 	setVertMode: func(n) {
 		Input.altDiff = Input.alt.getValue() - Position.indicatedAltitudeFt.getValue();
+		if (n != 3 and n != 4) { # Any other vertical mode ends managed CLB/DES
+			Custom.vertManaged.setBoolValue(0);
+		} else if (n == 3 and Custom.vertManaged.getBoolValue() and abs(Internal.alt.getValue() - Input.alt.getValue()) < 50) {
+			Custom.vertManaged.setBoolValue(0); # Capturing FCU altitude: managed mode ends like on the real aircraft
+		}
 		if (n == 0) { # ALT HLD
 			Internal.flchActive = 0;
 			Internal.altCaptureActive = 0;
@@ -650,20 +679,28 @@ var ITAF = {
 			Internal.altCaptureActive = 1;
 			me.updateVertText("ALT CAP");
 			me.updateThrustMode();
-		} else if (n == 4) { # FLCH
+		} else if (n == 4) { # FLCH (or managed CLB/DES if Custom.vertManaged)
+			var flchTgt = Input.alt.getValue();
+			if (Custom.vertManaged.getBoolValue()) {
+				flchTgt = me.getManagedAlt();
+				Custom.mngAltTgt.setValue(flchTgt);
+			}
 			me.updateGsArm(0);
 			Output.vert.setValue(1);
-			Internal.alt.setValue(Input.alt.getValue());
+			Internal.alt.setValue(flchTgt);
 			Internal.altDiff = Internal.alt.getValue() - Position.indicatedAltitudeFt.getValue();
 			if (abs(Internal.altDiff) >= 250) { # SPD CLB or SPD DES
 				Internal.altCaptureActive = 0;
 				Output.vert.setValue(4);
 				Internal.flchActive = 1;
-				Internal.alt.setValue(Input.alt.getValue());
+				Internal.alt.setValue(flchTgt);
 				me.updateThrustMode();
 			} else { # ALT CAP
+				if (abs(flchTgt - Input.alt.getValue()) < 50) {
+					Custom.vertManaged.setBoolValue(0);
+				}
 				Internal.flchActive = 0;
-				Internal.alt.setValue(Input.alt.getValue());
+				Internal.alt.setValue(flchTgt);
 				Internal.altCaptureActive = 1;
 				Output.vert.setValue(0);
 				me.updateVertText("ALT CAP");
@@ -713,14 +750,16 @@ var ITAF = {
 			if (Internal.alt.getValue() >= Position.indicatedAltitudeFt.getValue()) {
 				Output.thrMode.setValue(2);
 				Text.spd.setValue("PITCH");
-				if (Internal.flchActive and Text.vert.getValue() != "SPD CLB") {
-					me.updateVertText("SPD CLB");
+				var clbText = Custom.vertManaged.getBoolValue() ? "CLB" : "SPD CLB";
+				if (Internal.flchActive and Text.vert.getValue() != clbText) {
+					me.updateVertText(clbText);
 				}
 			} else {
 				Output.thrMode.setValue(1);
 				Text.spd.setValue("PITCH");
-				if (Internal.flchActive and Text.vert.getValue() != "SPD DES") {
-					me.updateVertText("SPD DES");
+				var desText = Custom.vertManaged.getBoolValue() ? "DES" : "SPD DES";
+				if (Internal.flchActive and Text.vert.getValue() != desText) {
+					me.updateVertText(desText);
 				}
 			}
 		} else if (Output.vertTemp == 7) {
@@ -773,7 +812,83 @@ var ITAF = {
 	},
 	checkFlch: func(a) {
 		if (!Gear.wow1.getBoolValue() and !Gear.wow2.getBoolValue() and Position.indicatedAltitudeFt.getValue() >= a and a != 0) {
+			# SRS -> managed CLB if NAV is engaged/armed with an active flightplan, else OP CLB
+			if (FPLN.active.getBoolValue() and flightPlanController.num[2].getValue() > 0 and (Output.lat.getValue() == 1 or Output.lnavArm.getBoolValue())) {
+				Custom.vertManaged.setBoolValue(1);
+			}
 			me.setVertMode(4);
+		}
+	},
+	# Managed CLB/DES target: FCU altitude, limited by the F-PLN altitude constraints ahead
+	getManagedAlt: func() {
+		var fcuAlt = Input.alt.getValue();
+		var n = flightPlanController.num[2].getValue();
+		var cur = FPLN.currentWP.getValue();
+		if (!FPLN.active.getBoolValue() or n == 0 or cur == nil or cur < 0) {
+			return fcuAlt;
+		}
+		var curAlt = Position.indicatedAltitudeFt.getValue();
+		var climb = fcuAlt >= curAlt;
+		var tgt = fcuAlt;
+		var fp = flightPlanController.flightplans[2];
+		for (var i = cur; i < n; i += 1) {
+			var wp = fp.getWP(i);
+			if (wp == nil) {
+				continue;
+			}
+			var role = wp.wp_role;
+			if (climb and FMGCInternal.phase != 6 and (role == "star" or role == "approach" or role == "missed")) {
+				break; # Arrival constraints don't limit the climb (except in go-around: missed approach constraints count)
+			}
+			var c = wp.alt_cstr;
+			var t = wp.alt_cstr_type;
+			if (c == nil or t == nil or c <= 0) {
+				continue;
+			}
+			if (climb) {
+				if ((t == "at" or t == "below") and c >= curAlt - 250 and c < tgt) {
+					tgt = c;
+				}
+			} else {
+				if ((t == "at" or t == "above") and c <= curAlt + 250 and c > tgt) {
+					tgt = c;
+				}
+			}
+		}
+		return math.round(tgt);
+	},
+	engageManagedVert: func() { # FCU ALT knob pushed
+		if (Gear.wow1.getBoolValue() or Gear.wow2.getBoolValue()) {
+			return;
+		}
+		if (!Output.ap1.getBoolValue() and !Output.ap2.getBoolValue() and !Output.fd1.getBoolValue() and !Output.fd2.getBoolValue()) {
+			return;
+		}
+		if (Output.lat.getValue() != 1 or !FPLN.active.getBoolValue()) {
+			return; # Managed vertical modes need NAV
+		}
+		var vt = Output.vert.getValue();
+		if (vt == 2 or vt == 6 or (vt == 7 and Text.vert.getValue() != "G/A CLB")) {
+			return; # Not from G/S, LAND/FLARE, T/O SRS (G/A SRS -> CLB is allowed)
+		}
+		Custom.vertManaged.setBoolValue(1);
+		Custom.mngAltTgt.setValue(me.getManagedAlt());
+		if (abs(Custom.mngAltTgt.getValue() - Position.indicatedAltitudeFt.getValue()) < 250) {
+			if (vt != 0) {
+				Input.vert.setValue(4); # Goes to ALT CAP
+			} else {
+				Custom.vertManaged.setBoolValue(0); # Already level at target
+			}
+			return;
+		}
+		Input.vert.setValue(4);
+	},
+	cancelManagedVert: func() {
+		Custom.vertManaged.setBoolValue(0);
+		if (Output.vert.getValue() == 4) {
+			me.setVertMode(4); # Becomes OP CLB / OP DES to FCU altitude
+		} else {
+			UpdateFma.vert();
 		}
 	},
 	checkLoc: func(t) {
@@ -781,7 +896,7 @@ var ITAF = {
 			Internal.navHeadingErrorDegTemp = Internal.navHeadingErrorDeg.getValue();
 			Radio.locDeflTemp = Radio.locDefl.getValue();
 			Radio.signalQualityTemp = Radio.signalQuality.getValue();
-			if (abs(Radio.locDeflTemp) <= 0.95 and Radio.locDeflTemp != 0 and Radio.signalQualityTemp >= 0.99) {
+			if (abs(Radio.locDeflTemp) <= 0.95 and Radio.locDeflTemp != 0 and Radio.signalQualityTemp >= 0.25) {
 				if (abs(Radio.locDeflTemp) <= 0.25) {
 					me.activateLoc();
 				} else if (Radio.locDeflTemp >= 0 and Internal.navHeadingErrorDegTemp <= 0) {
@@ -801,8 +916,12 @@ var ITAF = {
 				}
 			}
 		} else {
-			Radio.signalQuality.setValue(0); # Prevent bad behavior due to FG not updating it when not in range
-			me.updateLocArm(0);
+			if (Radio.isLoc.getBoolValue()) { # ILS tuned but beam not yet received: arm, capture later # (no signal-quality reset here: FG low-passes it)
+				if (t != 1 and Output.lat.getValue() != 2) { me.updateLnavArm(0); me.updateLocArm(1); }
+			} else {
+				Radio.signalQuality.setValue(0); # Prevent bad behavior due to FG not updating it when not in range
+				me.updateLocArm(0);
+			}
 		}
 	},
 	checkGs: func(t) {
@@ -816,8 +935,12 @@ var ITAF = {
 				}
 			}
 		} else {
-			Radio.signalQuality.setValue(0); # Prevent bad behavior due to FG not updating it when not in range
-			me.updateGsArm(0);
+			if (Radio.isLoc.getBoolValue()) { # (no signal-quality reset here: FG low-passes it)
+				if (t != 1 and Output.vert.getValue() != 2) { me.updateGsArm(1); }
+			} else {
+				Radio.signalQuality.setValue(0); # Prevent bad behavior due to FG not updating it when not in range
+				me.updateGsArm(0);
+			}
 		}
 	},
 	checkRadioReversion: func(l, v) { # Revert mode if signal lost

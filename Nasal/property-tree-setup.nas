@@ -235,8 +235,8 @@ var Instrumentation = {
 		Radials: {
 			selectedDeg: [props.globals.getNode("/instrumentation/nav[0]/radials/selected-deg"), props.globals.getNode("/instrumentation/nav[1]/radials/selected-deg"), props.globals.getNode("/instrumentation/nav[2]/radials/selected-deg"), props.globals.getNode("/instrumentation/nav[3]/radials/selected-deg")],
 		},
-		gsDeflection: props.globals.getNode("/instrumentation/nav[0]/gs-needle-deflection-norm"),
-		locDeflection: props.globals.getNode("/instrumentation/nav[0]/heading-needle-deflection-norm"),
+		gsDeflection: props.globals.getNode("/FMGC/internal/ils-gs-defl-norm", 1),
+		locDeflection: props.globals.getNode("/FMGC/internal/ils-loc-defl-norm", 1),
 	},
 	PFD: {
 		windDirection: props.globals.getNode("/instrumentation/pfd/wind-direction"),

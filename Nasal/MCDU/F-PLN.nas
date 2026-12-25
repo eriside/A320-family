@@ -363,6 +363,51 @@ var pseudoItem = {
 	},
 };
 
+# HOLD row shown after a waypoint with a hold (custom, FBW style)
+var holdItem = {
+	new: func(computer, wp, index, planIndex, colour) {
+		var hI = {parents:[holdItem]};
+		hI.computer = computer;
+		hI.wpt = wp;
+		hI.index = index;
+		hI.planIndex = planIndex;
+		hI.colour = colour;
+		hI.wp = "PSEUDO";
+		return hI;
+	},
+	hold: func() {
+		return fmgc.HoldDB.get(me.planIndex, me.wpt.id);
+	},
+	updateLeftText: func() {
+		var h = me.hold();
+		if (h == nil) return [nil, nil, "ack"];
+		return ["HOLD " ~ (h.left ? "L" : "R"), sprintf(" C%03.0f°", h.crs), me.colour];
+	},
+	updateCenterText: func() {
+		if (fmgc.Hold.activeNode.getBoolValue() and fmgc.Hold.ident == me.wpt.id and me.planIndex == 2) {
+			return [fmgc.Hold.exitRequested ? "EXIT  " : "----   ", fmgc.Hold.exitRequested ? nil : "IMM EXIT", "amb"];
+		}
+		return ["----   ", nil, "wht"];
+	},
+	updateRightText: func() {
+		var h = me.hold();
+		if (h == nil) return [nil, nil, "ack"];
+		var gs = math.max(pts.Velocities.groundspeedKt.getValue(), 150);
+		var d = h.isDist ? h.dist : h.time / 60 * gs;
+		return [sprintf("%3d/------", fmgc.holdSpeedKt()), sprintf("%2.0f", d) ~ "NM    ", me.colour];
+	},
+	pushButtonLeft: func() {
+		if (canvas_mcdu.myHold[me.computer] != nil) {
+			canvas_mcdu.myHold[me.computer].del();
+		}
+		canvas_mcdu.myHold[me.computer] = holdPage.new(me.computer, me.wpt, me.index);
+		setprop("MCDU[" ~ me.computer ~ "]/page", "HOLD");
+	},
+	pushButtonRight: func() {
+		mcdu_message(me.computer, "NOT ALLOWED");
+	},
+};
+
 var fplnPage = { # this one is only created once, and then updated - remember this
 	L1: [nil, nil, "ack"], # content, title, colour
 	L2: [nil, nil, "ack"],
@@ -456,6 +501,10 @@ var fplnPage = { # this one is only created once, and then updated - remember th
 				} else {
 					append(me.planList, fplnItem.new(me.plan.getWP(i), i, me.planIndex, me.computer, colour));
 				}
+			}
+			var holdWp = me.plan.getWP(i);
+			if (holdWp != nil and fmgc.HoldDB.get(me.planIndex, holdWp.id) != nil) {
+				append(me.planList, holdItem.new(me.computer, holdWp, i, me.planIndex, colour));
 			}
 		}
 		

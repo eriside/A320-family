@@ -108,6 +108,9 @@ var FCUController = {
 	ATHR: func() {
 		if (me.FCUworking) {
 			if (!fmgc.Output.athr.getBoolValue() and !pts.FMGC.CasCompare.casRejectAll.getBoolValue() and fbw.FBW.apOff == 0) {
+				# FBW FmgcComputer: A/THR pb engages only above 100 ft RA. On ground A/THR engages automatically
+				# when the thrust levers are set to FLX/TOGA (takeoff), so it cannot be (dis)armed by taxi thrust.
+				if (pts.Position.gearAglFt.getValue() < 100) { return; }
 				fmgc.Input.athr.setValue(1);
 			} else {
 				athrOff("hard");
@@ -213,7 +216,8 @@ var FCUController = {
 	},
 	SPDPush: func() {
 		if (me.FCUworking) {
-			if (fmgc.FMGCInternal.crzSet and fmgc.FMGCInternal.costIndexSet) {
+			# Managed SPD (custom): no longer needs CRZ FL + cost index (CI defaults to 0); on ground V2 is needed
+			if (fmgc.FMGCInternal.v2set or (!pts.Gear.wow[1].getBoolValue() and !pts.Gear.wow[2].getBoolValue())) {
 				fmgc.Custom.Input.spdManaged.setBoolValue(1);
 				fmgc.ManagedSPD.start();
 			}
@@ -373,11 +377,12 @@ var FCUController = {
 	},
 	ALTPush: func() {
 		if (me.FCUworking) {
-			# setprop("/it-autoflight/input/vert", 8); # He don't work yet m8
+			fmgc.ITAF.engageManagedVert(); # Managed CLB/DES (custom)
 		}
 	},
 	ALTPull: func() {
 		if (me.FCUworking) {
+			fmgc.Custom.vertManaged.setBoolValue(0);
 			fmgc.Input.vert.setValue(4);
 		}
 	},

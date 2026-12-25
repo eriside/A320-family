@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!-- (custom) paper coming out of the cockpit printer on the aft pedestal (right of PARK BRK).
+     Geometry is in flightdeck coordinates; the front face gets a canvas with the printout (Printer.nas). -->
+<PropertyList>
+
+	<path>printer-paper.ac</path>
+
+	<animation>
+		<type>select</type>
+		<object-name>printerPaperFront</object-name>
+		<object-name>printerPaperBack</object-name>
+		<condition>
+			<greater-than>
+				<property>/instrumentation/printer/paper-out-m</property>
+				<value>0.001</value>
+			</greater-than>
+		</condition>
+	</animation>
+
+	<!-- paper feeds out of the slot (leaning 18 deg forward) -->
+	<animation>
+		<type>translate</type>
+		<object-name>printerPaperFront</object-name>
+		<object-name>printerPaperBack</object-name>
+		<property>/instrumentation/printer/paper-out-m</property>
+		<axis>
+			<x>-0.309017</x>
+			<y>0</y>
+			<z>0.951057</z>
+		</axis>
+	</animation>
+
+	<animation>
+		<type>pick</type>
+		<object-name>printerPaperFront</object-name>
+		<object-name>printerPaperBack</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>nasal</command>
+				<script>atsu.PrinterDialog.takePaper();</script>
+			</binding>
+		</action>
+		<hovered>
+			<binding>
+				<command>set-tooltip</command>
+				<tooltip-id>printer-paper</tooltip-id>
+				<label>Ausdruck nehmen (ansehen)</label>
+			</binding>
+		</hovered>
+	</animation>
+
+</PropertyList>

@@ -1,0 +1,40 @@
+AC3Db
+MATERIAL "paper" rgb 1 1 1  amb 1 1 1  emis 0.05 0.05 0.05  spec 0.05 0.05 0.05  shi 4  trans 0
+OBJECT world
+kids 2
+OBJECT poly
+name "printerPaperFront"
+texture "printer-paper.png"
+crease 30.000000
+numvert 4
+0.245720 -0.345537 -0.062000
+0.245720 -0.345537 -0.174000
+0.176500 -0.132500 -0.174000
+0.176500 -0.132500 -0.062000
+numsurf 1
+SURF 0x10
+mat 0
+refs 4
+0 0.0000 0.0000
+1 1.0000 0.0000
+2 1.0000 1.0000
+3 0.0000 1.0000
+kids 0
+OBJECT poly
+name "printerPaperBack"
+texture "printer-paper.png"
+crease 30.000000
+numvert 4
+0.245339 -0.345660 -0.062000
+0.176120 -0.132624 -0.062000
+0.176120 -0.132624 -0.174000
+0.245339 -0.345660 -0.174000
+numsurf 1
+SURF 0x10
+mat 0
+refs 4
+0 0.0000 0.0200
+1 0.0000 0.0200
+2 0.0200 0.0200
+3 0.0200 0.0200
+kids 0

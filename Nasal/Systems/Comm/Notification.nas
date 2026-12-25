@@ -169,9 +169,9 @@ var AOC = {
 		
 		var serverString = "";
 		if (me.server.getValue() == "vatsim") {
-			serverString = "https://api.flybywiresim.com/metar/" ~ airport ~ "?source=vatsim";
+			serverString = "https://metar.vatsim.net/metar.php?id=" ~ airport; # (custom) FBW API blocks FG
 		} else {
-			serverString = defaultServer ~ airport;
+			serverString = "https://aviationweather.gov/api/data/metar?format=raw&ids=" ~ airport; # (custom) ADDS retired
 		}
 		
 		http.load(serverString)
@@ -197,8 +197,8 @@ var AOC = {
 			me.sent = 0;
 			return 1;
 		}
-		http.load("https://www.aviationweather.gov/adds/dataserver_current/httpparam?dataSource=tafs&requestType=retrieve&format=xml&timeType=issue&mostRecent=true&hoursBeforeNow=12&stationString=" ~ airport)
-			.fail(func(r) me.downloadFail(i))
+		http.load("https://aviationweather.gov/api/data/taf?format=raw&ids=" ~ airport) # (custom) ADDS retired
+			.fail(func(r) me.downloadFail(i, r))
 			.done(func(r) {
 				var errs = [];
 				call(me.processTAF, [r, i], me, {}, errs); 
@@ -220,17 +220,15 @@ var AOC = {
 			return;
 		}
 		
-		if (me.server.getValue() == "vatsim") {
-			if (find("metar", raw) != -1) {
-				raw = split('"metar":"', raw)[1];
-				raw = split('","source":"Vatsim"}', raw)[0];
-			} else {
-				me.received = 0;
-				me.sent = 0;
-				mcdu.mcdu_message(i, "BAD SERVER RESPONSE");
-				return;
-			}
-			me.lastMETAR = raw;
+		var plain = string.trim(raw ~ ""); # (custom) raw text from aviationweather.gov data API / metar.vatsim.net
+		if (plain == "") {
+			me.received = 0;
+			me.sent = 0;
+			mcdu.mcdu_message(i, "NO METAR AVAILABLE");
+			return;
+		}
+		if (find("<", plain) == -1 and find("{", plain) == -1) {
+			me.lastMETAR = string.uc(split("\n", plain)[0]);
 		} else if (find("<raw_text>", raw) != -1) {
 			raw = split("<raw_text>", raw)[1];
 			raw = split("</raw_text>", raw)[0];
@@ -249,11 +247,26 @@ var AOC = {
 			me.receivedTime = split(":", receivedTime)[0] ~ "." ~ split(":", receivedTime)[1] ~ "Z";
 			var message = mcdu.ACARSMessage.new(me.receivedTime, me.lastMETAR);
 			mcdu.ReceivedMessagesDatabase.addMessage(message);
+			autoPrintUplink("WX UPLINK " ~ me.receivedTime ~ " METAR", me.lastMETAR); # (custom) printer
 		}, math.max(rand()*6, 2.25));
 	},
 	processTAF: func(r, i) {
 		var raw = r.response;
-		if (find("<raw_text>", raw) != -1) {
+		var plain = string.trim(raw ~ ""); # (custom) raw text from aviationweather.gov data API
+		if (plain == "") {
+			me.received = 0;
+			me.sent = 0;
+			mcdu.mcdu_message(i, "NO TAF AVAILABLE");
+			return;
+		}
+		if (find("<", plain) == -1 and find("{", plain) == -1) {
+			raw = "";
+			foreach (var tl; split("\n", plain)) {
+				tl = string.trim(tl);
+				if (tl != "") raw ~= (raw == "" ? "" : " ") ~ tl;
+			}
+			me.lastTAF = string.uc(raw);
+		} else if (find("<raw_text>", raw) != -1) {
 			raw = split("<raw_text>", raw)[1];
 			raw = split("</raw_text>", raw)[0];
 			me.lastTAF = raw;
@@ -263,7 +276,7 @@ var AOC = {
 			mcdu.mcdu_message(i, "BAD SERVER RESPONSE");
 			return;
 		}
-		me.lastTAF = raw;
+		if (find("<raw_text>", r.response) != -1) me.lastTAF = raw;
 		settimer(func() {
 			me.received = 1;
 			mcdu.mcdu_message(i, "WX UPLINK");
@@ -272,6 +285,7 @@ var AOC = {
 			me.receivedTime = split(":", receivedTime)[0] ~ "." ~ split(":", receivedTime)[1] ~ "Z";
 			var message = mcdu.ACARSMessage.new(me.receivedTime, me.lastTAF);
 			mcdu.ReceivedMessagesDatabase.addMessage(message);
+			autoPrintUplink("WX UPLINK " ~ me.receivedTime ~ " TAF", me.lastTAF); # (custom) printer
 		}, math.max(rand()*6, 2.25));
 	},
 };
@@ -324,7 +338,7 @@ var ATIS = {
 			return 4;
 		}
 	},
-	fetchATIS: func(airport, i) {
+	fetchATIS: func(airport, i, source = nil) {
 		if (!ATSU.working) {
 			me.sent = 0;
 			return 2;
@@ -334,7 +348,9 @@ var ATIS = {
 			return 1;
 		}
 		
-		var serverString = "https://api.flybywiresim.com/atis/" ~ airport ~ "?source=" ~ me.serverSel.getValue();
+		if (source == nil) source = me.serverSel.getValue();
+		me.source = source;
+		var serverString = "https://api.flybywiresim.com/atis/" ~ airport ~ "?source=" ~ source;
 		
 		http.load(serverString)
 			.fail(func(r) return 3)
@@ -353,7 +369,11 @@ var ATIS = {
 	},
 	processATIS: func(r, i) {
 		var raw = r.response;
-		if (raw == "FBW_ERROR: D-ATIS not available at this airport" or find("atis not avail",raw) != -1 or find('"statusCode":404',raw) != -1) {
+		if (raw == "FBW_ERROR: D-ATIS not available at this airport" or find("atis not avail",raw) != -1 or find("ATIS not avail",raw) != -1 or find('"statusCode":404',raw) != -1) {
+			if (me.source != "vatsim") { # (custom) FAA D-ATIS only covers US airports: try VATSIM
+				me.fetchATIS(me.station, i, "vatsim");
+				return;
+			}
 			me.received = 0;
 			me.sent = 0;
 			mcdu.mcdu_message(i,"NO D-ATIS AVAILABLE");
@@ -373,7 +393,10 @@ var ATIS = {
 		}
 		
 		var code = "";
-		if (find("INFO ", raw) != -1) {
+		if (find("ATIS " ~ me.station ~ " ", raw) != -1) { # (custom) "ARR-ATIS EDDF B ..."
+			code = split("ATIS " ~ me.station ~ " ", raw)[1];
+			code = split(" ", code)[0];
+		} else if (find("INFO ", raw) != -1) {
 			code = split("INFO ", raw)[1];
 			code = split(" ", code)[0];
 		} else if (find("information ", raw) != -1) {
@@ -408,7 +431,9 @@ var ATIS = {
 		me.receivedCode = code;
 		
 		var time = "";
-		if (find("Time ", raw) != -1) {
+		if (find(" METAR ", raw) != -1 and size(split(" ", split(" METAR ", raw)[1])[0]) == 6) { # (custom) "METAR 141450"
+			time = right(split(" ", split(" METAR ", raw)[1])[0], 4);
+		} else if (find("Time ", raw) != -1) {
 			time = split("Time ", raw)[1];
 			time = split(" ", time)[0];
 		} else if (find("time ", raw) != -1) {
@@ -468,6 +493,9 @@ var ATIS = {
 			me.received = 1;
 			me.receivedTime = time;
 			me.lastATIS = raw;
+			forindex (var k; ATISInstances) { # (custom) printer: auto print
+				if (ATISInstances[k] == me) autoPrintAtis(k);
+			}
 		}, math.max(rand()*10, 4.5));
 	},
 };

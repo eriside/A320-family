@@ -42,6 +42,10 @@ var SimbriefParser = {
 					me.failure(i);
 				} else {
 					mcdu.mcdu_message(i, "AOC ACT F-PLN UPLINK");
+					# custom: hand payload + fuel to the ground operations (Bodenabfertigung)
+					var ofpNode = data.getChild("OFP");
+					call(func { systems.GroundOps.onSimbrief(ofpNode); }, [], nil, {}, var gerr = []);
+					if (size(gerr)) print("GroundOps SimBrief: " ~ gerr[0]);
 				}
 			}
 		} else {

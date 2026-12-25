@@ -4186,15 +4186,26 @@ var canvas_MCDU_base = {
 				pageSwitch[i].setBoolValue(1);
 			}
 			
-			if (fmgc.FMGCInternal.crzSet and page != "PROGDES") {
-				if (getprop("/it-autoflight/input/alt") > fmgc.FMGCInternal.crzProg * 100) {
-					me["Simple_L1"].setText(sprintf("%s", "FL" ~ getprop("/it-autoflight/input/alt") / 100));
+			# CRZ / OPT / REC MAX (custom, logic from FBW A32NX progress page)
+			if (page == "PROGPREF" or page == "PROGTO" or page == "PROGCLB" or page == "PROGCRZ") {
+				if (fmgc.FMGCInternal.crzSet) {
+					me["Simple_L1"].setText(sprintf("FL%03d", fmgc.FMGCInternal.crzFl));
+				} else if (page == "PROGCLB") {
+					me["Simple_L1"].setText(sprintf("FL%03d", int(getprop("/it-autoflight/input/alt") / 100)));
 				} else {
-					me["Simple_L1"].setText(sprintf("%s", "FL" ~ fmgc.FMGCInternal.crzProg));
+					me["Simple_L1"].setText("-----");
 				}
 			} else {
 				me["Simple_L1"].setText("-----");
 			}
+			me["Simple_L1"].setColor(BLUE);
+			var recMaxFl = fmgc.getRecMaxFl();
+			var optFl = fmgc.getOptFl();
+			me["Simple_R1"].setText(recMaxFl != nil ? sprintf("FL%03d ", recMaxFl) : "----- ");
+			me["Simple_R1"].setColor(recMaxFl != nil ? MAGENTA : WHITE);
+			me["Simple_C1"].setText(optFl != nil ? sprintf("FL%03d", optFl) : "-----");
+			me["Simple_C1"].setColor(optFl != nil ? GREEN : WHITE);
+			me["Simple_C1"].setFontSize(normal);
 			me["Simple_L2"].setText(" REPORT");
 			if (page == "PROGCRZ") {
 				me["Simple_L3"].setText(" -----.--/-----.--");
@@ -4211,9 +4222,7 @@ var canvas_MCDU_base = {
 			me["Simple_L4S"].setText("  BRG /DIST");
 			me["Simple_L5S"].setText(" PREDICTIVE");
 			me["Simple_L6S"].setText("REQUIRED");
-			if (page != "PROGDONE") {			
-				me["Simple_R1"].setText("FL398 ");
-			} else {
+			if (page == "PROGDONE") {
 				me["Simple_L1"].setText("_____");
 				me["Simple_R1"].setText("----- ");				
 				me["Simple_L1"].setColor(AMBER);
@@ -4248,7 +4257,6 @@ var canvas_MCDU_base = {
 			me["Simple_R6"].setText("----");
 			me["Simple_R1S"].setText("REC MAX ");
 			me["Simple_R6S"].setText("ESTIMATED");
-			me["Simple_C1"].setText("-----");
 			me["Simple_C1S"].setText("OPT");
 			me["Simple_C3S"].setText("CONFIRM UPDATE AT");
 			me["Simple_C4"].setText("      TO");
@@ -5699,6 +5707,10 @@ var canvas_MCDU_base = {
 				}
 				pageSwitch[i].setBoolValue(1);
 			}
+		} else if (atsu.PrinterPages.ownsPage(page)) { # (custom) printer PRINT FUNCTION page
+			atsu.PrinterPages.renderPage(me, i, page);
+		} else if (atsu.AtcReq.ownsPage(page)) { # (custom) Hoppie CPDLC pages
+			atsu.AtcReq.renderPage(me, i, page);
 		} else {
 			if (!pageSwitch[i].getBoolValue()) {
 				me["Simple"].hide();
@@ -5720,6 +5732,8 @@ var canvas_MCDU_base = {
 				pageSwitch[i].setBoolValue(1);
 			}
 		}
+		atsu.AtcReq.overlay(me, i, page); # (custom) Hoppie CPDLC entries
+		atsu.PrinterPages.overlay(me, i, page); # (custom) printer PRINT labels
 	},
 	# ack = ignore, wht = white, grn = green, blu = blue, amb = amber, yel = yellow, mag = magenta
 	colorLeft: func(a, b, c, d, e, f) {
