@@ -1294,6 +1294,11 @@ var managedClb = func {
 		Internal.altManaged.setValue(0);
 	}
 	Internal.alt.setValue(alt);
+	if (Internal.altManaged.getBoolValue() and abs(alt - Position.indicatedAltitudeFt.getValue()) < 250) { # Already at the constraint: hold it, CLB stays armed (custom)
+		ITAF.setVertMode(3);
+		armClb();
+		return;
+	}
 	Output.vert.setValue(4);
 	Internal.flchActive = 1;
 	ITAF.updateVertText("CLB");
